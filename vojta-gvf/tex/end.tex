@@ -1,0 +1,115 @@
+\subj{交代性と判別式の係数一}\label{sec:finish}
+\src{\vv\ \S11. 主定理には最高次だけで足りるので、任意階数の Grassmann 束を経由せずに示す。}
+
+\begin{prop}\label{prop:asymptotic}
+定理\ref{thm:short} の仮定で
+\begin{equation}\label{eq:asymp}
+ h_{K_X+D}(x)\leH N^{(1)}_{S,F}(D,x)+d(F).
+\end{equation}
+\end{prop}
+\begin{proof}
+$S_0$ の下の有理素数とモデルが揃わない素数を良い素数から除く。
+各添字で基底 $v_1,\ldots,v_n$ を定理\ref{thm:short} からとり
+$0\ne q\in\det B_x$、$a=q(v_1,\ldots,v_n)\in F^\times$ とする。
+\eqref{eq:hnorm} と積公式から
+\begin{equation}\label{eq:detprod}
+ h_{K_X+D}(x)=\sum_w n_w\log\frac{|a|_w}{\|q\|_w}+O(1).
+\end{equation}
+無限素点の寄与は上から $o(H)$、除外した有限素点では $O(1)$ である。
+
+良い $w\mid p$ で整な持ち上げ $t$ を $\theta_w$ に一つ選ぶ。
+$R=\cO_{F_w}$、$\varpi$ を素元とする。合同式から $v_i=u_i+p^{-1}\widetilde c_i t$ と
+書ける。ここで $u_i\in T_w^0$, $\widetilde c_i\in R$。外積を展開すると
+\[
+ \bigwedge_{i=1}^n v_i
+ =\bigwedge_{i=1}^n u_i+
+   p^{-1}\sum_{i=1}^n\widetilde c_i\,
+   u_1\wedge\cdots\wedge u_{i-1}\wedge t\wedge u_{i+1}\wedge\cdots\wedge u_n .
+\]
+同じ $t$ が二回入る項はすべて消えた。従って分母は高々 $\varpi^{e_w}$。
+境界と接触しないなら \eqref{eq:euler} により $t\in\varpi T_w^0$ で、
+分母は高々 $\varpi^{e_w-1}$ となる。$I_w$ を一度でも接触する指示関数とすると
+\begin{equation}\label{eq:cost}
+ n_w\log\frac{|a|_w}{\|q\|_w}
+ \le n_w\frac{e_w-1+I_w}{e_w}\log p
+ =(e_w-1)c_w+I_wc_w .
+\end{equation}
+ここで $e_w=1$ の非接触素点の寄与は非正である。
+
+馴分岐では不同イデアル（different）の指数は $e_w-1$ である。
+不分岐部分を除いて素元の Eisenstein 多項式を $f$ とすれば、
+different は $f'(\varpi)$ で生成される \cite[Ch.~III]{Serre}。
+最高次項の微分の位数が $e_w-1$、残りは $e_w$ 以上である。
+different の絶対ノルムは $|\Disc F|$ であり、除外素点の指数も非負なので
+$\sum_{w\text{ 良い}}(e_w-1)c_w\le d(F)$。
+\eqref{eq:detprod} に \eqref{eq:cost} を代入すればよい。
+\end{proof}
+
+\step{同じファイバーでの比較}
+\eqref{eq:counter} の列なら左辺の高さの上界により $d(F)$ と $N^{(1)}_{S,F}$ は
+いずれも $\Ow(H)$ である。$B_\nu$ を良い場所で分岐するか境界に接触する $w$ の集合とする。
+$s_\nu(B)\le d(F)+N^{(1)}_{S,F}$ であるから、命題\ref{prop:jointspace} を使える。
+点の座標、高さを計算する二組の生成切断列の値の比を可算体に入れる。
+$D$ の射影方程式の係数も入れる。良い有限素点で $e_w$、他で $1$ となる関数は
+次数の上界から有限個の値しかとらない。その連続延長を $e(\xi)$ とする。
+$(e_w-1)f_B$（良い素点以外では零）も \eqref{eq:envelope} のリストに加える。
+その密度は補題\ref{lem:step-size} により $e(\xi)>1$ なら $(e(\xi)-1)\gamma(\xi)$、
+それ以外なら零である。後者では $0\cdot\infty=0$ と約束する。
+従って \eqref{eq:cost} と \eqref{eq:cutoff} により
+\begin{equation}\label{eq:final-fiber}
+\begin{aligned}
+ \htw_{K_X+D}(x)
+ &\le \int_{X_\omega}\left((e(\xi)-1)\gamma(\xi)
+           +\min\{\lambda_D(x,\xi),\gamma(\xi)\}\right)\dd\mu(\xi)\\
+ &=\limw\frac{d(F)}{H}+\nw^{(1)}_{S,F}(D,x).
+\end{aligned}
+\end{equation}
+左辺は \eqref{eq:joint-height} の二つの積分の差である。$D$ が空なら $\lambda_D=0$ とする。
+右辺の等号では、除外した有限個の有理素数での不同の寄与は $O(1)$ であることを使った。
+実際、不分岐部分の上の Eisenstein 多項式の微分の各非零項は、素元に代入した位数が
+$e_w$ を法として相異なる。従って最小の位数は最高次項からの
+$e_w-1+e_w\ord_p(e_w)$ 以下である。次数は有界なので十分である。
+判別式にも境界にも次元の係数は掛からない。
+
+\Needspace{8\baselineskip}
+\begin{proof}[定理\ref{thm:marked} から主定理を導く証明]
+まず滑らかな射影幾何学的整多様体と SNC 境界、超平面束の場合、
+\eqref{eq:counter} の列に対して命題\ref{prop:asymptotic} を適用する。
+$h_0(x_\nu)/H_\nu\to1$ なので、差を $H_\nu$ で割った超極限が $\eps$ 以上となり矛盾。
+これでこの場合は、任意の正の誤差係数に対して例外集合と加法定数の存在が従った。
+
+\step{一般の固有多様体}
+次元零の場合は点が有限個である。正次元の場合、Chow の補題と解消により
+射影的な滑らかな双有理モデル $f:Y\to X$ をとり、
+$E=(f^{-1}D)_{\red}$ を SNC とする。$E$ に、$D$ に写らない例外因子は付け加えない。
+$K'$ を $K(Y)$ における $K$ の相対代数閉包とすれば $K'/K$ は有限で
+$Y/K'$ は幾何学的整である。定数拡大はエタールなので標準束は変わらない。
+同型開集合に制限し $x$ の持ち上げを $y$ とする。定数体の埋め込みもこの点で定まり
+$K'(y)=K(x)=F$、従って $[F:K']\le b$ である。必要なら $K'$ の有限個の
+埋め込みについて共役な主張を用いる。
+
+エタール局所の境界方程式を単項式と単元の積に引き戻し、最高外積をとると
+$f^*(K_X+D)\to K_Y+E$ は非零である。その零因子の像を避けて
+\[
+ h_{K_X+D}(x)\le h_{K_Y+E}(y)+O(1),\qquad
+ N^{(1)}_{S,F}(D,x)=N^{(1)}_{S',F}(E,y)+O(1).
+\]
+前者は高さの関手性と有効性、後者は固定の有限個の素数を除いて台が一致することによる。
+固有多様体の高さを別の射影修正上で表示した場合にも、共通の射影修正で比較すればよい。
+$S'$ は $S$ の上の場所を含む適当な固定有限集合である。
+
+$Y$ の超平面束を $A_0$ とすると、$f^*A$ は巨大なので Kodaira の補題で
+$m f^*A-A_0$ はある $m>0$ で有効因子と線形同値である。その台の外で
+$h_{A_0}(y)\le m h_A(x)+O(1)$。先の射影の場合を $\eps/m$ で適用すれば
+\eqref{eq:target} を得る。除いた閉集合の像と同型開集合の補集合、$D$ の和集合を
+例外とすればよい。各像は固有性と次元から真閉である。
+\end{proof}
+
+\step{定数を指定したい場合}
+正次元なら $\eps/2$ で示した後、$\eps h_A/2$ によって吸収できない点は、
+上の例外を除けば $h_{A_0}$ が有界だから Northcott により有限個である。
+それらの閉点を加えれば任意の指定定数を使える。ここでも計算手続きは得ていない。
+
+ここまで仮定した同時計数の定理\ref{thm:marked} の証明に移る。
+以下ではその証明のため、点の列を一度離れて有限行列の比較を定式化する。
+

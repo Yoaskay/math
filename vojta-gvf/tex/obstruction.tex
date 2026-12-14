@@ -1,0 +1,126 @@
+\subj{一つの標的を識別する有限行列の問題}\label{sec:finite}
+\src{\vv\ Theorem 3.1. ここから定理\ref{thm:marked} を証明する。}
+
+\step{積公式に反するように見える数}
+有理数体の場所 $v$ ごとに行列の成分の絶対値の最大を $\|\,\|_v$ と書く。
+二つの非零整数行列 $S_1,S_2$ の成分の最大公約数を $g_1,g_2>0$ とすると
+\[
+ \sum_v\min_{a=1,2}\log\|S_a\|_v
+ =\log\frac{\min_a\|S_a\|_\infty}{\operatorname{lcm}(g_1,g_2)} .
+\]
+無限素点で $S_1$ が小さく、有限素点で $S_2$ がよく割れれば、この量は負になる。
+例えば $S_1=(1,0)^\top$, $S_2=(0,M)^\top$ で $M>1$ なら $-\log M$ である。
+両行列に同じ非零数が成分として現れれば、積公式が負になるのを妨げる。
+以下では二つの行列が別々の行に支えられている。それでも差を多数の素数で模倣でき、
+かつある多項式で標的を識別できるなら、この負の値の大きさに制限がある。
+
+\step{三種類の素数}
+\begin{center}
+\begin{tabular}{@{}p{.15\linewidth}p{.74\linewidth}@{}}
+\toprule
+記号 & 役割と選ぶ順序\\ \midrule
+$q$ & 元の点が標点に接触する素数。重複度をまとめて共通因子を作る。\\
+$\ell$ & 整数行列の差を、より小さな補助データで高い精度まで再現する素数。\\
+$p$ & すべての整数データを固定した後、任意に大きくとる検査用の素数。\\
+\bottomrule
+\end{tabular}
+\end{center}
+同じ記号を使う局所的な別の整数も後で現れる。それぞれ導入時に定める。
+$W_s$ は長さ $s$ の $p$ 典型 Witt ベクトルで、各ベクトルの第 $j$ 座標の重みを
+$p^j$ とする。$P=p^{s-1}$ とおく。行列の合同式で「重み $u$ まで」とは、
+各成分を指定した中心からの Witt 増分で展開し、重みが $u$ 以下のすべての係数が
+一致することをいう。詳細は \Sect{sec:witt} に与える。
+
+\begin{thm}[有限行列の障害定理]\label{thm:obs}
+整数 $s\ge2$、有理数 $C_*\ge1,\ \rho>0,\ 0<\zeta\le1$ を固定する。
+次の順にパラメータをとり、「十分大」は各段階より前のものにだけ依存させる。
+\[
+ B\gg1,\qquad K\gg1,\qquad Q\ge2\ \text{任意の $2$ 冪},\qquad
+ Q^2\mid n,\ n\gg1,\qquad H_*\gg1 .
+\]
+$B,K,n$ は正整数。$K$ は以下では桁数を制御する整数である。
+任意の整数 $H_*\le T\le2H_*$ に対し
+\[
+ X=nB,\qquad b_{\mathrm{sim}}=\floor{e^{-10X}T},\qquad
+ 1\le f\le Q,\quad 1\le d\le r,\quad
+ \log r\le H_*,\quad \log(r/d)\le n
+\]
+とする。以下の $r\times d$ 整数行列を検査の対象とする。
+次の四条件は同時には成り立たない。
+
+\begin{enumerate}[label=(\roman*)]
+\item 標的 $z_*\in\Z^f$, $\|z_*\|_\infty\le\exp(2H_*/K)$ と、
+階数 $d$ で非零行の集合が互いに素な $S_1,S_2$ があり、
+\begin{equation}\label{eq:saving}
+ \log\max_a\|S_a\|_\infty\le3TH_*,
+ \qquad \sum_v\min_a\log\|S_a\|_v\le-\zeta TH_* .
+\end{equation}
+$D_*=S_1-S_2$ と書く。
+\item $*$ と異なるラベルの集合 $I$ があり、$\#I\le e^{999X}$。
+$i\in I$ ごとに $z_i\in\Z^f$ と整数行列 $D_i$ があって
+\[
+ \|z_i\|_\infty\le\exp(e^{-390X}H_*),\qquad
+ \|D_i\|_\infty\le\exp(e^{-150X}TH_*).
+\]
+ラベル間で $z_i$ の重複を許す。$D_i$ の階数は問わない。
+\item $e^{-400X}H_*\le\log\ell\le e^{-399X}H_*$ の範囲にある少なくとも
+$e^{900X}$ 個の素数 $\ell\in\cP_{\mathrm{sim}}$ と、互いに交わらない
+$I_\ell\subset I$ があり
+\begin{equation}\label{eq:sim}
+ z_i\equiv z_*\pmod{\ell^s}\ (i\in I_\ell),\qquad
+ D_*\equiv\sum_{i\in I_\ell}D_i\pmod{\ell^{b_{\mathrm{sim}}}}.
+\end{equation}
+\item 任意に大きな素数 $p\equiv1\bmod4$ に対し（すなわちそのような素数が無限にあり）、
+$W_s^f$ の座標の重み付き次数 $\le C_*TP$ の $\F_p$ 係数多項式からなる
+$d\times r$ 行列 $G$ が存在し、重み $\rho TP$ まで
+\begin{equation}\label{eq:cert}
+ GS_1\equiv I_d\ \ (z_*\text{ で}),\qquad
+ GD_i\equiv0\ \ (z_i\text{ で、全 }i\in I)
+\end{equation}
+が成り立つ。中心には整数から $W_s(\F_p)$ への環準同型を使う。
+行列 $S_a,D_i$ の成分は $p$ で還元する。
+\end{enumerate}
+\end{thm}
+
+\step{二方向からの証明}
+\Sect{sec:witt} から \Sect{sec:probes} で、\eqref{eq:joint} に反する列のうち
+一つの添字で (i)--(iv) が成立することを示す。特に $\ell$ ごとに補助ラベルは一つで足りる。
+\Sect{sec:transport} から \Sect{sec:errors} では、有限行列の仮定だけから矛盾を導く。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,box/.style={draw=ink!70,rounded corners=2pt,inner sep=5pt,align=center,font=\small,fill=ink!3},
+  arr/.style={->,semithick,draw=sea}]
+\node[box] (s) at (0,0) {標的\\$z_*,\,S_1-S_2$};
+\node[box] (h1) at (4,.9) {$\ell_1$ で模倣\\$(z_i,D_i)_{i\in I_{\ell_1}}$};
+\node[box] (h2) at (4,-.9) {$\ell_a$ で模倣\\$(z_i,D_i)_{i\in I_{\ell_a}}$};
+\node at (4,0) {$\vdots$};
+\node[box,fill=pale,draw=sea] (g) at (9,0) {一つの行列 $G$\\標的で恒等写像\\全補助ラベルで零};
+\draw[arr] (s.east)--(h1.west);\draw[arr] (s.east)--(h2.west);
+\draw[arr] (h1.east)--(g.west);\draw[arr] (h2.east)--(g.west);
+\draw[dashed,slate] (6.32,-1.65)--(6.32,1.65);
+\node[font=\small\gtfamily,text=ink] at (2.1,1.87) {固定した整数データ};
+\node[font=\small\gtfamily,text=sea] at (9,1.87) {$p$ とともに変わる};
+\end{tikzpicture}
+\end{center}
+\eqref{eq:sim} の二つの法に注意する。中心を合わせるコストの対数は $O(H_*)$、
+行列を合わせる精度の対数は $H_*^2$ のオーダーである。
+この差を生むのが Taylor 展開の余分な列である。さらに $G$ の作用を共通の入力から
+復元する際にも、この高い精度を保持することが必要になる。
+
+\subsection*{一変数の例で見る精度の差}
+整数係数多項式 $P$ と $z_*=z_\ell+a$、$a\in\ell^s\Z$ を考える。
+$P(z_\ell+U)=\sum_j c_jU^j$ と書くと、移動先での係数は
+\[
+ [U^h]P(z_*+U)=\sum_{j\ge h}\binom jh c_j a^{j-h}.
+\]
+したがって $h\le j_0$ の係数を求めるとき、$z_\ell$ で $J$ 次までの係数を
+持っていれば、$J\ge j_0$ として残りは全て $\ell^{s(J+1-j_0)}$ で割れる。
+例えば $s=2$, $J=5$, $j_0=2$ とすると、中心が $\ell^2$ を法として合同なだけで、
+二次までの係数は $\ell^8$ を法として復元できる。
+
+\Sect{sec:probes} で $J-j_0$ を $T$ に比例させ、この計算を多変数に拡げると、
+$\log\ell$ の大きさの入力から $T\log\ell$ の精度を得られる。
+ここで整数環の Taylor 係数を使うのが (iii) である。一方、(iv) の検査では
+標数 $p$ で微分の情報を残すため、同じ中心を長さ $s$ の Witt 環に写してから
+別の増分を考える。二つの増分を結ぶのは補題\ref{lem:pairing} である。
+

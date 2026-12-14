@@ -1,0 +1,102 @@
+\subsection{一つの Berkovich スペクトルで両方を見る}\label{sec:jointspace}
+ここまでは付値の一段をそろえた。今度は高さを与える全ての場所も含めて、
+一つの積環の上に両方の量を実現する。以下はこの再構成で使う具体的な補題である。
+選んだ可算個のデータには同じ積環を使い、データを増やしたら作り直してよい。
+
+\begin{prop}[局所的な規格化を動かす]\label{prop:jointspace}
+$E_0\subset L(E_\bullet)$ を可算部分体とする。全素点の離散和
+$I=\coprod_\nu\{\nu\}\times M_{E_\nu}$ 上に可算個の実関数 $f_j$ を与え
+\[
+ \sum_w n_w |f_j(\nu,w)|=\Ow(H)\qquad(\text{各固定 }j)
+\]
+とする。ある正数 $s_{\nu,w}$ を用いた完備体の有界直積
+\[
+ \mathscr A=\left\{a=(a_{\nu,w})\in\prod_{I}E_{\nu,w}:
+ \|a\|=\sup_I |a_{\nu,w}|_w^{1/s_{\nu,w}}<\infty\right\}
+\]
+をとれる。$\cM(\mathscr A)\simeq\beta I$ の $\omega$ 上のファイバーを $X_\omega$ とする。
+このファイバーには有限正則測度 $\mu$ があり、各 $\xi\in X_\omega$ の完備剰余体
+$\cH(\xi)$ は非アルキメデス的で、$E_0$ の埋め込みを持つ。
+そこから来る絶対値を $|\ |_\xi$ とすると、非零タプルに対して
+\begin{equation}\label{eq:joint-height}
+ \htw(a_0,\ldots,a_m)
+    =\int_{X_\omega}\log\max_i |a_i|_\xi\,\dd\mu(\xi),\qquad
+ \int_{X_\omega}\log |a|_\xi\,\dd\mu=0\quad(a\in E_0^\times).
+\end{equation}
+さらに $f_j/s$ は $\omega$ 上で有界な連続関数 $\ell_j$ を定め、
+\begin{equation}\label{eq:density}
+ \limw H_\nu^{-1}\sum_w n_w f_j(\nu,w)=\int_{X_\omega}\ell_j\,\dd\mu .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+$E_0^\times$ の各元 $a$ を、各項で非零な代表列で表す。
+関数のリストに $\log|a_\nu|_w$ を全て加える。積公式によりその絶対値の加重和は
+$2h(1,a_\nu)$ である。各 $j$ について別々に $\omega$ に属する添字集合の外で
+$f_j$ を零に替え、ある $C_j\ge1$ に対して全 $\nu$ で絶対値の加重和を
+$C_jH_\nu$ 以下にする。体の元の場合は外で代表を $1$ に替える。
+一斉に可算交叉をとる操作はしていない。
+
+$H_\nu\ge1$ として、場所ごとに
+\begin{equation}\label{eq:envelope}
+ s_{\nu,w}=s^0_{\nu,w}+\sum_{j\ge1}2^{-j} C_j^{-1}|f_j(\nu,w)|,
+ \qquad
+ s^0_{\nu,w}=
+ \begin{cases}
+ \sqrt{H_\nu}&w\mid\infty,\\
+ 2^{-p}&w\mid p
+ \end{cases}
+\end{equation}
+とおく。$\sum_{w\mid v}n_w=1$ だから $\sum_w n_ws_{\nu,w}\le3H_\nu$。
+各 $s_{\nu,w}$ は有限正数で、$|f_j|/s\le2^jC_j$。
+無限素点で $s\ge1$、有限素点では指数がどんな正数でも絶対値になる。
+有界直積は上限ノルムで完備で、命題\ref{prop:measure} の冪等元と局所逆元の証明が
+そのまま使える。
+
+測度は全ての有界実関数 $\varphi$ について
+\[
+ \int_{X_\omega}\tilde\varphi\,\dd\mu
+ =\limw H_\nu^{-1}\sum_w n_w s_{\nu,w}\varphi(\nu,w)
+\]
+で定める。右辺でまず $\beta I$ 上に構成すれば、前と同じく $X_\omega$ に集中する。
+無限素点の和に関する三角不等式の最大値に対する係数は $2^{1/\sqrt{H_\nu}}$ 以下で、
+有限素点では $1$ である。従ってファイバー上の半ノルムは強三角不等式を満たす。
+各 $a\in E_0^\times$ の対角列と逆列は $\log|a_\nu|_w/s_{\nu,w}$ が有界なので
+$\mathscr A$ の単元である。加法と乗法の各関係はある $\omega$ に属する集合上で
+全素点で同時に成立し、その集合の逆像の閉包は $X_\omega$ 全体を含む。
+よって各 $\xi$ で関係が全て成り立ち、体の埋め込みを得る。
+
+$f_j/s$ の有界な代表を連続延長して制限すれば \eqref{eq:density} が出る。
+$\log|a_\nu|_w/s_{\nu,w}$ の延長はちょうど $\log|a|_\xi$。有限個の最大と
+連続延長は可換であり、零成分を除けば \eqref{eq:joint-height} を得る。
+\end{proof}
+
+\step{切断計数は密度を掛けた質量}
+$B_\nu$ が \eqref{eq:window} を満たすとき、リストに
+$f_B=\one_{B_\nu}(w)(\log p)/e(w/p)$ を入れる（無限素点は零）。
+$n_w f_B=\one_{B_\nu}c_w$ だから $\ell_B=\widetilde{f_B/s}|_{X_\omega}$ に対し
+\begin{equation}\label{eq:mass-density}
+ \mu_B(\widehat T)=\int_{\widehat T\cap X_\omega}\ell_B\,\dd\mu
+       \qquad (T\subset I_B).
+\end{equation}
+$\beta I_B$ は $I_B\subset I$ によって $\beta I$ の開閉部分集合と同一視した。
+任意の有界関数を掛けても同じ式が成り立つ。従って $m_{\nu,w}$ が大きくなる場合も
+$\sum_{B_\nu}c_wm_{\nu,w}=\Ow(H)$ なら $m f_B$ も最初からリストに入れればよい。
+その連続密度は $\ell_B=0$ の所でも正になり得る。以上の \eqref{eq:joint-height} と
+\eqref{eq:mass-density} が、単一の退化空間で高さと切断計数を見る公式である。
+
+\step{定数体と素点の読み方}
+$a\in E_0^\times$ について $\int|\log |a|_\xi|\,\dd\mu=2\htw(1,a)$。
+従って高さゼロの元はほとんど至る所で絶対値が $1$ であり、$E_0$ が可算なので
+そのような元の全てについて同じ零集合を捨てられる。
+しかし $\ell_B$ はこの体の絶対値だけに還元されない。
+例えば $a_\nu=2^\nu$ の例では重複度を含む密度が残っても、
+$\ell_B$ によるその素点の切断質量は消える。
+また $\mathscr A$ は場所別の冪を用いた上限有界な直積である。
+通常のアデールのように、ほとんど全ての成分で整であることを要求する制限直積とは
+条件が異なる。
+
+以後は \eqref{eq:mass-density} の右辺を $\mu_B$ で略記する。
+有限個の評価なら、その都度それらの元が生成する可算体をとって上の表示を使える。
+全ての $k$ を一度に入れた可算体は想定しない。
+

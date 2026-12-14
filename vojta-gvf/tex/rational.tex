@@ -1,0 +1,131 @@
+\subj{代数関数と有理点の不等式}\label{sec:rat}
+\src{\vv\ Lemma 8.6, Proposition 8.7, Theorem 8.8.}
+
+\subsection{代数関数を有限個の有理関数で抑える}
+\begin{lem}\label{lem:dominate}
+代数関数の座標系 $f$ にも \eqref{eq:jac} が成り立つ。より正確には、前節で扱った
+座標系の有限リスト $\cG$ をとって
+$|J_f(x)|_v\le C_v\max_{g\in\cG}|J_g(x)|_v$
+とできる。$C_v$ は固定定数以下で、無限素点と固定有限個の素数の外で $1$ である。
+\end{lem}
+\begin{proof}
+$B=k(X_1,\ldots,X_n)$ とする。代数的な $f\ne0$ について
+$\dlog f=\sum A_i\,\dlog r_i,\ r_i\in B^\times$ という表示を有限個作り、
+場所ごとに $|A_i|_v\le C_v$ となる表示を選べることを次数 $d=[B(f):B]$ の帰納法で示す。
+$d=1$ は明らか。$P$ を最小多項式とし、$0$ と $P'$ の根の中で $f$ に最も近い
+$\alpha$ を選ぶ。$R=|f-\alpha|_v$ は $0<R\le |f|_v$ を満たす。
+$P(\alpha+T)=\sum c_iT^i$ と書けば
+\[
+ |c_i|_v R^i\le C_v|P'(f)|_vR .
+\]
+実際、$P'(f+T)=P'(f)\prod_{P'(\beta)=0}(1+T/(f-\beta))$ を積分し、
+$P(f)=0$ を使って $\alpha-f$ だけ平行移動する。有限素点では
+$\max_{1\le j\le d}|1/j|_v$ だけ失う。無限素点で係数の絶対値に $R^i$ を掛けた和を
+使えば、積に $2^{d-1}$、平行移動に $2^d$ で足りる。関数体での微分により
+\[
+ \dlog f=\frac{\alpha}{f}\dlog\alpha
+   -\sum_i\frac{c_i(f-\alpha)^i}{fP'(f)}\dlog c_i .
+\]
+対数の引数がゼロの項は落とす。係数は所要の範囲で、$\alpha,c_i$ はすべて
+$B$ 上次数 $<d$ の共通の体にある。選択肢は有限だから帰納できる。
+外積を展開すれば有理関数の組に帰着する。
+
+次元に関しても帰納する。一次元の有理関数は分離している。
+一般の次元では線形変換で全分子・分母を定数倍を除き最終変数 $U$ のモニック多項式にする。
+最高次斉次部の零点を有限個避ければよい。残る変数を $u$ とし、$k(u)$ の有限拡大で
+一次因子 $U-\alpha$ に分解する。異なる二根に対し $s=U-\alpha,t=U-\beta$ とおけば
+\[
+ \dlog s\wedge\dlog t=(\dlog s-\dlog t)\wedge\dlog(t-s).
+\]
+右端は基底変数だけの微分なので、反復により $U$ を含む因子が一つになる。
+その $\dd\alpha$ 部分は外積で消える。ヤコビアンは基底の代数関数の組 $\theta$ を用いた
+$J_\theta(u)/(U-\alpha)$ の整数係数和となる。
+$J_\theta$ に次元の帰納法を使い、分母は $\alpha$ を根とする元のモニック多項式 $P$ と
+補題\ref{lem:root} により $P^{(j+1)}(U)/P^{(j)}(U)$ たちで抑える。
+$P^{(j)}$ のモニック化で $U$ を置換してから基底の変換をすれば、この積を実現できる。
+零である外積を捨て、すべての有限個の候補をとる。最初の線形変換による行列式は
+比較の両辺に同じく掛かる。$\sum_v\log C_v=O(1)$ なので \eqref{eq:jac} が従う。
+\end{proof}
+
+\subsection{小さい係数体上での評価}
+\begin{prop}\label{prop:rat-k}
+$Z/k$ は滑らかな射影幾何学的整多様体、$D$ は被約 SNC 因子とする。
+$z\in Z(L)$ が $k$ 上 generic、すなわち $k$ 上のどの真閉集合も避けるなら
+\[
+ \htw_{K_Z+D}(z)\le\nw^{(1)}_{\Q}(D,z).
+\]
+下付きの $\Q$ は、各項で有理数の素点を数えるという意味である。
+\end{prop}
+\begin{proof}
+零次元は明らか。$V\subset Z\setminus D$ 上でエタール座標 $X_1,\ldots,X_n$ をとり、
+$x=X(z)$、$\xi=\dd X_1\wedge\cdots\wedge\dd X_n$ とする。
+$k(Z)/k(X)$ は有限分離拡大である。$F=K_Z+D$ の局所枠を対数微分の外積
+$J_i\xi$ で与える有限開被覆がある。実際、境界の局所方程式の微分を座標の一部とし、
+残余は適当な関数の微分で補い、定数を加えて単元にしてから対数微分にすればよい。
+被覆を射影空間の標準的な主開集合で細分し、次数をそろえた高い冪で極を払うと、
+ある $A$ の生成列 $c_i$ と $A\otimes F$ の生成列 $c_iJ_i\xi$ が得られる。
+従って
+\[
+ h_F(z)=\sum_v\log R_v+o(H),\qquad
+ R_v=\frac{\max_i|c_i(z)J_i(z)|_v}{\max_i|c_i(z)|_v}
+ \le\max_i|J_i(z)|_v.
+\]
+良い素点で $\xi(z)=a$ 倍の整な枠と書くと $R_p=|a|_p^{-1}$。
+特に還元が $V$ にあれば $R_p=1$。
+
+$S$ に無限素点、悪い素数、$V$ の外に還元する良い素数を入れる。
+$Z\setminus V$ は固定有効因子に含まれるから補題\ref{lem:height} により $s(S)=\Ow(H)$。
+余分に数えた $(Z\setminus V)\setminus D$ を滑らかな局所閉集合に有限成層する。
+各層の近傍で層上消える関数 $g$ と単元 $u_2,\ldots,u_n$ をとり
+$\dd g\wedge\dlog u_2\wedge\cdots\wedge\dlog u_n$ を $F$ の枠にできる。
+これは余法束の完全列による。有限個で覆い、$(g,u_2,\ldots,u_n)$ をリストに加える。
+それらのデータも拡げて悪い素数を調整する。余分な良い素点 $p$ では、ある追加の組で
+$|J|_p=R_p/|g(z)|_p\ge pR_p$。その集合を $S_0$ とすると
+\[
+ h_F(z)+s(S_0)\leH s(S)
+ \eqH N^{(1)}_\Q(D,z)+s(S_0)
+\]
+となる。ここで最初の不等式は補題\ref{lem:dominate} と \eqref{eq:jac} による。
+余分な素点の分を消せばよい。
+\end{proof}
+
+\subsection{係数を微分して失った次元を回復する}
+\begin{thm}[有理点]\label{thm:rat}
+$\Q$ 上滑らかな射影幾何学的整多様体 $Y$ と被約 SNC 因子 $E$ に対し、
+$y\in Y(L)$ が $\Q$ 上 generic なら
+$\htw_{K_Y+E}(y)\le\nw^{(1)}_{\Q}(E,y)$。
+\end{thm}
+\begin{proof}
+$Y_k$ 内の $y$ の閉包を被約構造で $W$ とする。
+$k$ は $L$ の中で相対代数閉だから $W$ は幾何学的整である。
+解消と主イデアル化 \cite{Kol} により滑らかな射影モデル
+$Z\to W$ と $\pi:Z\to Y_k$, $D=(\pi^{-1}E)_{\red}$ をとり $D$ を SNC とする。
+$y$ の持ち上げ $z$ は $k$ 上 generic である。
+$a=\dim Y$, $b=\dim Z$ とする。$b<a$ でも
+\begin{equation}\label{eq:dcoeff}
+ \pi^*(K_Y+E)\longrightarrow K_Z+D
+\end{equation}
+という非零準同型が存在することが要点である。
+
+データを $\Q$ 上有限生成の部分体 $k_0\subset k$ に降ろして $Z_0,D_0$ と書く。
+$Z_0\to Y$ は $y$ が経由するため $\Q$ 上優越的である。対数微分の列
+\[
+ 0\longrightarrow\Omega^1_{k_0/\Q}\otimes\cO_{Z_0}
+ \longrightarrow\Omega^1_{Z_0/\Q}(\log D_0)
+ \longrightarrow\Omega^1_{Z_0/k_0}(\log D_0)\longrightarrow0
+\]
+は境界に適合するエタール座標と分離超越基底から従う。
+$Y$ から引き戻した対数微分は中央項に正則に入る。
+各境界方程式の引き戻しが単元と境界の単項式の積だからである。
+像の生成点での階数は分離性により $a$、右への射影の階数は像への生成有限性により $b$。
+$a$ 次外積を、相対因子が $b$ 個の商
+$(K_{Z_0}+D_0)\otimes_{k_0}\bigwedge^{a-b}\Omega^1_{k_0/\Q}$
+へ射影する。右に基底を与える $b$ 本と、像と左項との交わりの基底をとれば
+この射影の非消滅が分かる。定数ベクトル空間への成分を一つ選び $k$ に戻すと
+\eqref{eq:dcoeff} を得る。
+
+この写像の零因子は有効で $z$ はその外にある。従って
+$\htw_{K_Y+E}(y)\le\htw_{K_Z+D}(z)$。
+$D$ と $\pi^*E$ は台が一致するので切断計数は等しい。命題\ref{prop:rat-k} を適用する。
+\end{proof}
+

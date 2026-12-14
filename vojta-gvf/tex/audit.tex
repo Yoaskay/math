@@ -1,0 +1,94 @@
+\subj{論証の依存関係と原稿の対応表}\label{sec:audit}
+\tagline{参照する番号のうち、角括弧付きの文献名の直後にある番号はその文献のもの。}
+
+\subsection{どこを先に読むか}
+まず \Sect{sec:limit} と \Sect{sec:measure} で $\htw$ と $\nw^{(1)}$ を区別し、
+定理\ref{thm:marked} を読む。次に最終段階の \eqref{eq:cost} を見ると、
+上からの評価に必要な接ベクトルの局所条件が決まる。そこから逆に
+\Sect{sec:lift}、\Sect{sec:vectors}、\Sect{sec:slopes} とたどれば、
+なぜ有理点に対する最高次の評価だけで有界次数まで進めるのかがわかる。
+\Sect{sec:charts} と \Sect{sec:rat} はその最高次の評価を証明する。
+
+残る定理\ref{thm:marked} の証明は、次の両端から読むことができる。
+整数の側からなら \eqref{eq:excess-integral}、\eqref{eq:P1}、\eqref{eq:gain} で
+重複度の余剰が共通因子の冪に変わる所から読む。テンソルの側からなら
+\eqref{eq:mm}、\eqref{eq:ach}、\eqref{eq:detours}、\eqref{eq:testideal} で
+共有番号の値がどう使われるかを確かめる。両者の間の仕様が定理\ref{thm:obs} である。
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{.18\linewidth}p{.33\linewidth}p{.43\linewidth}@{}}
+\toprule
+本稿 & 対応箇所（無印は \vv） & そこで得ること \\ \midrule
+\Sect{sec:limit}--\Sect{sec:measure} & \S2、補題 2.2 & 反例列の体、係数の特殊化、素点集合の測度 \\
+\Sect{sec:marked} & 定理 2.3、補題 6.1 & 同時計数の主張、補助変数の独立性 \\
+\Sect{sec:charts}--\Sect{sec:rat} & 命題 8.3--定理 8.8 & 座標ごとの局所最大から有理点の評価へ \\
+\Sect{sec:slopes} & 定理 9.1、系 9.2 & 対数余接部分層の次数と留数 \\
+\Sect{sec:vectors}--\Sect{sec:lift} & 補題 10.1、定理 10.2(1)、命題 10.4 & 双対格子の評価、共役を分離した上での引き戻し \\
+\Sect{sec:finish} & 補題 11.1、\S11 の最高次 & 判別式、固有対への降下、主定理 \\
+\Sect{sec:finite} & 定理 3.1 & 有限行列についての矛盾の条件 \\
+\Sect{sec:witt}--\Sect{sec:vanish} & \S6、補題 6.2--6.3 & 同時整除と微分による消去 \\
+\Sect{sec:digits}--\Sect{sec:probes} & \S7、命題 7.3、補題 7.4 & 二つの表示から検査行列を作る \\
+\Sect{sec:transport} & 命題 4.1、補題 4.2 & 低次数の補間と整数合同を保つ行列 \\
+\Sect{sec:tensors}--\Sect{sec:errors} & \S5、補題 5.1--5.3 & テンソルの局所値、誤差、標的の識別 \\
+\ref{sec:polar}、\ref{sec:convex} & \abc\ \S5、命題 10.1、補題 10.2 & 偏極、凸性、共有番号の複製 \\
+\ref{sec:finitetest} & 本稿での帰結（\S\S6--11 に基づく） & 有限次数版と部分列による別証明 \\
+\ref{sec:spectrum}--\ref{sec:prices} & \cite{ACH} \S\S A.2--A.9 & 算術的な平面、テンソルの高さ評価、局所値の分布 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\step{論理的な順序}
+定理\ref{thm:ach} と \Sect{sec:witt} の公式、 \ref{sec:polar}、\ref{sec:convex} を
+使うと \Sect{sec:transport}--\Sect{sec:errors} により定理\ref{thm:obs} が出る。
+この部分は反例列を用いない。次に \Sect{sec:vanish}--\Sect{sec:probes} から
+定理\ref{thm:marked} が出る。それを使って初めて
+定理\ref{thm:rat}、定理\ref{thm:slope}、定理\ref{thm:short}、
+命題\ref{prop:asymptotic} の順に進む。\abc\ の有効な $abc$ の結論は使っていない。
+
+\clearpage
+\subsection{退化を使って置き換えた操作}
+\begin{description}[style=nextline,leftmargin=1.2em,font=\gtfamily\bfseries\color{ink}]
+\item[論理的コンパクト性から通常の列へ]
+\eqref{eq:counter} の反例は、可算な閉集合のうち初めの有限個を除くだけで選べる。
+ここで使った仮定は、どの例外集合と定数でも成り立たないという数学的な否定である。
+証明を探索して見つけられないという仮定からこの列を選ぶことはできない。
+\item[内部の有理数と標準部から、体と実数値の高さへ]
+体の演算は \eqref{eq:gvf} で行い、有限表示の特殊化は補題\ref{lem:height} で行う。
+素点ごとの対数の和は各添字でとる。正規化した極限は選んだ可算個のデータごとに
+\eqref{eq:joint-height}、\eqref{eq:cutoff} で一つの空間に実現できる。
+切断の閾値は完備剰余体の値群から求める。
+この記述は本稿で与えたものであり、\cite{FG,Yap} から Vojta の不等式を引用しているわけではない。
+\item[可算飽和性から次数ごとの有限回避へ]
+補題\ref{lem:avoid} で候補の個数を数え、各添字で有限な次数 $d_\nu$ まで避ける。
+係数体 $k$ の元を可算個と仮定していない。各固定次数で許す係数の高さの上限は
+$\lambda_D H_\nu$ であり、任意の特定の $o(H)$ の係数列はこの範囲に入る。
+\item[内部有限集合から通常の有限集合へ]
+局所最大を指定する中国剰余定理、素因数の分類、格子の逐次極小は
+$\nu$ を止めて使う。高い次数での関係を検出する格子の行は、検査素数 $p$ に依存させない。
+\Sect{sec:probes} で $\nu$ を一つ選び終えた後に、無限に多くの $p$ を動かす。
+この順序により $\nu$ と $p$ で二重に極限を交換する必要がなくなる。
+\end{description}
+
+\step{残している選択}
+本文では非単項超フィルターを使用する。Berkovich スペクトルの境界点によって同じ選択を
+表現している。通常の列の商、超極限、有限個ずつの回避で十分であり、モデル理論の
+完全性定理、飽和モデル、移行原理は用いない。単一の局所体で全素点の情報を
+回復する主張も、抽象 GVF のみで切断計数が定義できるという主張もしていない。
+通常の部分列だけで反例列を処理する経路は \S\ref{sec:sequential} 以下に記した。
+
+\subsection{外部から用いる主な定理}
+\begin{itemize}
+\item 代数幾何と数論の基礎として、標数零の解消と主イデアル化、Chow の補題、
+Kodaira の補題、Northcott の有限性、Minkowski の第二定理、different の公式、
+Abhyankar の補題、純性を使う。解析ではコンパクト空間上の Riesz 表現定理を使う。
+\item \Sect{sec:slopes} の可動類の傾き \cite{GKP}、正の最小傾きからの葉層の代数的
+可積分性 \cite{CP}、非代数閉体上の弱トロイダル化 \cite{ADK} は引用する。
+複素数を使う箇所では、必要な有理第一積分までの降下を本文で行った。
+\item \Sect{sec:tensors} の定理\ref{thm:ach} は \cite{ACH} Theorem A.1 の一部である。
+\ref{sec:spectrum}--\ref{sec:prices} ではこの部分を導く際、Strassen の双対定理
+\cite{WZ}、スペクトル空間の幾何 \cite{EG,ATG}、とくに \cite{ATG} の
+有理数上の算術的平面の存在（定理 5.8）と二元線形符号の評価（定理 A.1）を引用した。
+Hodge 濾過への応用、行列乗算指数の値、Nevanlinna 理論は使わない。
+\end{itemize}

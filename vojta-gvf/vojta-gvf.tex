@@ -1,0 +1,5286 @@
+% !TeX program = lualatex
+% LuaLaTeX (TeX Live 2023 以降) で相互参照が収束するまで組版。
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{booktabs,array,enumitem,graphicx,xcolor,tikz,fancyhdr,needspace}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{193956}
+\definecolor{sea}{HTML}{006962}
+\definecolor{pale}{HTML}{E8F4F2}
+\definecolor{linecol}{HTML}{B1C8C8}
+\definecolor{slate}{HTML}{455969}
+\usepackage[unicode,bookmarksnumbered,linktoc=all,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={高さの退化と Vojta の切断高さ不等式},pdfsubject={GVF・素点の測度・有界次数の代数的点},pdfauthor={研究用再構成ノート}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{高さの退化と Vojta の切断高さ不等式}}
+\fancyhead[R]{\small\color{slate}\leftmark}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headfont}{\sffamily\bfseries\gtfamily\color{ink}}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{文献と使用箇所}
+\renewcommand{\proofname}{証明}
+\newtheoremstyle{jp}{7pt}{6pt}{\normalfont}{}{\gtfamily\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{jp}
+\newtheorem{thm}{定理}[section]
+\newtheorem{prop}[thm]{命題}
+\newtheorem{lem}[thm]{補題}
+\newtheorem{cor}[thm]{系}
+\newtheorem{defn}[thm]{定義}
+\newtheorem{ex}[thm]{例}
+\newtheorem{obs}[thm]{注意}
+\newtheorem*{goal}{主定理}
+\newcommand{\step}[1]{\par\smallskip\Needspace{3\baselineskip}\noindent{\gtfamily\bfseries\color{sea}#1}\quad\ignorespaces}
+\newcommand{\tagline}[1]{\noindent{\small\gtfamily\color{sea}#1}\par\nobreak\smallskip}
+\newcommand{\src}[1]{\par\smallskip\noindent{\small\color{slate}対応箇所\quad #1}\par\smallskip}
+\newcommand{\Sect}[1]{\S\ref{#1}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}\newcommand{\AAf}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\cA}{\mathcal A}\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}\newcommand{\cM}{\mathcal M}
+\newcommand{\cO}{\mathcal O}\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}\newcommand{\cX}{\mathcal X}\newcommand{\cY}{\mathcal Y}
+\newcommand{\eps}{\varepsilon}\newcommand{\ol}{\overline}
+\newcommand{\wt}{\mathrm{wt}}\newcommand{\red}{\mathrm{red}}
+\newcommand{\id}{\mathrm{id}}\newcommand{\dlog}{\mathrm d\!\log}
+\newcommand{\dd}{\mathrm d}\newcommand{\one}{\mathbf 1}
+\newcommand{\htw}{\overline h}\newcommand{\nw}{\overline N}
+\newcommand{\limw}{\lim_{\omega}}\newcommand{\ow}{o_{\omega}}
+\newcommand{\Ow}{O_{\omega}}\newcommand{\leH}{\preccurlyeq_H}
+\newcommand{\eqH}{\sim_H}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}\newcommand{\ceil}[1]{\lceil #1\rceil}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\rank}{rk}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\trdeg}{tr.deg}\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Supp}{Supp}\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\Gr}{Gr}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\length}{length}\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\vv}{\cite{V}}\newcommand{\abc}{\cite{ABC}}
+\newcommand{\subj}[1]{\clearpage\section{#1}}
+\setlength{\emergencystretch}{2.5em}
+\setlist{nosep,topsep=4pt,leftmargin=2.2em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{表題と主定理}{title}
+\noindent{\gtfamily\small\color{sea}ディオファントス幾何\quad ／\quad 証明の再構成\hfill 2026 年 12 月 13 日}\par
+\vspace{5mm}
+{\noindent\LARGE\gtfamily\bfseries\color{ink}高さの退化と Vojta の切断高さ不等式\par}
+\vspace{2mm}
+{\noindent\large\gtfamily\color{slate}大域的な高さを持つ体、素点の測度、対数接空間\par}
+\noindent{\color{sea}\rule{\linewidth}{.75pt}}\par
+\medskip
+反例の列があったとする。高さをその列の大きさで割り、極限で高さがゼロになる数を
+定数とみなす。すると動く係数を含むディオファントス幾何が、一つの体の拡大上の代数幾何に
+なる。一方、素因数の重複を取り除く操作には、各項での整モデルへの還元を覚えておく。
+この二つの操作を併用し、次の定理を示す。
+
+\begin{goal}[有界次数、非有効版]\label{thm:main}
+数体 $K$ 上の滑らかな固有整多様体 $X$、幾何的に正規交叉を持つ被約因子 $D$、
+巨大直線束 $A$ をとる。$D=\varnothing$ も許す。$K$ の無限素点を含む有限集合
+$S$ と、それを含む有限集合 $S_0$ の外での固有モデルと境界の閉モデルを固定する。
+任意の整数 $b\ge1$, 実数 $\eps>0$ に対して、$D$ を含む真の $K$ 閉部分集合 $Z\subset X$ と定数 $C$
+が存在し、$x\in(X\setminus Z)(\ol K)$, $F=K(x)$, $[F:K]\le b$ なら
+\begin{equation}\tag{V}\label{eq:target}
+ h_{K_X+D}(x)\ \le\ N^{(1)}_{S,F}(D,x)+d(F)+\eps h_A(x)+C .
+\end{equation}
+ここで高さは絶対対数高さであり
+\[
+ N^{(1)}_{S,F}(D,x)=
+ \frac{1}{[F:\Q]}
+ \sum_{\substack{w\nmid S_0\\ \widetilde x_w\in\widetilde D}}
+       \log\#\kappa(w),\qquad
+ d(F)=\frac{\log|\Disc(F)|}{[F:\Q]} .
+\]
+境界の何本の枝に、何次で接しても、一つの $w$ の寄与は一回である。
+固定したモデルや $S_0$ の変更、相対判別式の規約 $d(F)-d(K)$ への変更は $O(1)$ に収まる。
+$\dim X>0$ なら、$Z$ を拡げることで $C$ は任意に指定できる。
+\end{goal}
+
+\step{証明の入口}
+最初に $\PP^1$ の積の不等式（定理\ref{thm:marked}）を仮定し、
+\Sect{sec:finish} で \eqref{eq:target} を導く。その仮定を \Sect{sec:finite} 以降で証明する。
+終点で係数 $1$ を実現するのは、各有限素点で分母を許す方向を一本に絞る構成である。
+出発点の直線の積でも、同じ素数を一回だけ引くために、複数の座標に共通の
+Witt 変数を一本だけ使う。
+
+\step{範囲と出典}
+Vojta の予想 \cite[Conj.~2.3]{Voj98} に対する OpenAI の原稿 \vv\ の Theorem A のうち、
+存在の主張を通常の数体上の列で再構成する。大域的な高さの超積と、素点をも動かす退化を併用する。
+証明探索、計算可能性、Lang 予想に関する部分は扱わない。
+テンソルのアデール比較は、本文で使う部分を \ref{sec:spectrum}--\ref{sec:prices} で
+漸近スペクトルの基礎定理から導く。外部定理と依存関係は \ref{sec:audit} に記す。
+これは研究用の再構成であり、
+引用定理やプレプリント全体の正しさを独立に保証するものではない。
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,
+  b/.style={draw=linecol,fill=ink!2,align=center,rounded corners=2pt,minimum height=1.06cm,text width=3.68cm,inner sep=3pt},
+  a/.style={->,semithick,draw=sea}]
+ \node[b] (t) at (0,0) {テンソルの比較\\合同を保つ輸送};
+ \node[b] (o) at (5,0) {有限行列の障害定理\\\Sect{sec:finite}、\Sect{sec:transport}--\Sect{sec:errors}};
+ \node[b] (z) at (10,0) {整数の整除と Witt 多項式\\\Sect{sec:witt}--\Sect{sec:probes}};
+ \node[b,draw=sea,fill=pale] (j) at (10,-1.75) {直線の積の同時計数\\定理\ref{thm:marked}};
+ \node[b] (r) at (5,-1.75) {有理点と余接部分層\\\Sect{sec:charts}--\Sect{sec:slopes}};
+ \node[b,draw=sea,fill=pale] (v) at (0,-1.75) {有界次数の不等式 \eqref{eq:target}\\\Sect{sec:vectors}--\Sect{sec:finish}};
+ \draw[a] (t)--(o);
+ \draw[a] (o.south) -- (5,-.83) -- (9.4,-.83) -- ([xshift=-.6cm]j.north);
+ \draw[a] (z) -- (j);
+ \draw[a] (j) -- (r);
+ \draw[a] (r) -- (v);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\pdfbookmark[0]{目次}{content}
+\tableofcontents
+\clearpage
+\pdfbookmark[0]{一つの例で見る証明の構造}{guide}
+\markboth{一つの例で見る証明の構造}{}
+\section*{一つの例で見る証明の構造}
+\tagline{三つの標点をもつ射影直線から始めると、極限に何を残すべきかがわかる。}
+
+互いに素な整数 $0<a<b$ について $x=[a:b]$、$D=\{0,1,\infty\}$ とする。
+$\deg(K_{\PP^1}+D)=1$ だから \eqref{eq:target} の左辺は $\log b+O(1)$ である。
+$p$ での $x$ の還元を調べると、次の表が得られる。
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+還元先 & 条件 & 重複度を含む寄与 & 切断した寄与 \\ \midrule
+$0$      & $p\mid a$     & $\ord_p(a)\log p$     & $\log p$\\
+$1$      & $p\mid (b-a)$ & $\ord_p(b-a)\log p$   & $\log p$\\
+$\infty$ & $p\mid b$     & $\ord_p(b)\log p$     & $\log p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+三条件は排反である。従って右端を足すと $\log\rad(ab(b-a))$ になる。
+$D$ が複数の座標から来る場合には、同じ素数でいくつもの条件が起こりうる。
+それでも数えるのは一回である。これが定理\ref{thm:marked} で扱う問題である。
+
+\step{極限をとると何が残るか}
+$x_\nu=[a_\nu:b_\nu]$ の高さ $H_\nu=\log b_\nu$ が発散するとする。
+数 $a_\nu/b_\nu$ を極限の体の元とみなすことができる。高さを $H_\nu$ で割れば
+その元には高さ $1$ が残る。この手続きを有限個の元の任意の組について行い、
+体上の高さとして使えるようにしたものが \Sect{sec:limit} の GVF である。
+一方、ある $p$ で $a_\nu$ の位数がいくら大きくなっても、右端に入るのは
+$\log p/H_\nu$ だけである。そこで、どの素点で接触したかも記録する。
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,
+ b/.style={draw=linecol,fill=ink!2,align=center,rounded corners=2pt,minimum height=1.22cm,text width=4.05cm,inner sep=3pt},
+ a/.style={->,semithick,draw=sea}]
+ \node[b] (i) at (0,0) {各項の全素点\\$\coprod_\nu\{\nu\}\times M_{E_\nu}$};
+ \node[b,draw=sea,fill=pale] (s) at (5.1,0) {有界直積のスペクトル\\極限ファイバー $(X_\omega,\mu)$};
+ \node[b] (h) at (10.35,.84) {対数最大値の積分\\射影高さ \eqref{eq:joint-height}};
+ \node[b] (r) at (10.35,-.84) {値群の一段で切った積分\\切断計数 \eqref{eq:cutoff}};
+ \draw[a] (i)--(s);
+ \draw[a] (s.east)--(h.west);
+ \draw[a] (s.east)--(r.west);
+\end{tikzpicture}
+\end{center}
+図の二つの積分は同じ空間で計算できる。切断用の密度には、離散付値の一段の重みが入る。
+その密度を忘れると何が起きるかは \Sect{sec:measure} 冒頭の例で確認できる。
+
+\step{読み進める順序}
+初めは \Sect{sec:marked} の定理を認めて \Sect{sec:finish} まで読むとよい。
+多様体上で「一回」を実現するのは外積の交代性である。
+その後、整数の整除から読むなら \Sect{sec:witt}、行列乗算から読むなら
+\Sect{sec:tensors} の図と二点の例を入口にできる。定理 2.3 を有理数の式だけで
+読みたいときは \ref{sec:finitetest} を参照されたい。
+
+\medskip
+\noindent{\color{linecol}\rule{\linewidth}{.55pt}}
+\step{記号を読むとき}
+列の添字を $\nu$、固定した非単項超フィルターを $\omega$ とする。
+最初の数節の $K$ は数体、$H=H_\nu$ は高さの尺度、$k$ は極限の定数体である。
+有限行列の議論に入るとき記号を取り直す。特に底を示さない対数は自然対数である。
+文中の \vv、\abc はそれぞれ元の Vojta 論文、同じ論文集の
+abc 論文を表す。本文中の節番号と式番号は、このノート内の番号である。
+
+\subj{反例列と大域的な高さの極限}\label{sec:limit}
+\src{\vv\ \S\S2.1--2.5 のうち、存在だけに必要な部分。\cite{BDHS} Definition 1.1,
+Construction 11.9、\cite{LLY} Definition 4.3.}
+
+\subsection{反例を一つの列にする}
+まず $X/K$ は正次元で滑らか、射影的かつ幾何学的整、$D$ は単純正規交叉
+（以下 SNC）、$h_0$ は射影埋め込みの高さとする。
+$A$ はこの埋め込みの超平面束としてよい。一般の場合は最後に扱う。
+$K$ 上定義された真の閉部分集合は可算個なので $Z_1,Z_2,\ldots$ と並べられる。
+\eqref{eq:target} が成り立たなければ、$D\cup Z_1\cup\cdots\cup Z_\nu$ の外に
+$[F_\nu:K]\le b$, $F_\nu=K(x_\nu)$ で
+\begin{equation}\label{eq:counter}
+ h_{K_X+D}(x_\nu)-N^{(1)}_{S,F_\nu}(D,x_\nu)-d(F_\nu)
+ >\eps h_0(x_\nu)+\nu
+\end{equation}
+となる点を選べる。既約性により各有限和集合は真である。固定閉集合をいずれも
+やがて避けるので、Northcott により $H_\nu=\max(1,h_0(x_\nu))\to\infty$。
+以後はもっと一般に、$H_\nu\ge1$, $H_\nu\to\infty$ と $h_0(x_\nu)=O(H_\nu)$ で考える。
+
+\step{何を示せばよいか}
+任意の上のような列につき、左辺を $H_\nu$ で割った極限が正にならないことを示す。
+極限を一意に取る道具として $\omega$ を固定する。これで \eqref{eq:counter} と矛盾する。
+排除した閉集合や定数を発見する手続きは得られない。
+
+\subsection{超極限の規約}
+$\omega$ は $\N$ 上の非単項超フィルターである。すなわち余有限集合をすべて含み、
+空集合を含まず、有限交叉と上位集合をとる操作に閉じた集合族で、
+任意の $I\subset\N$ について $I$ とその補集合のちょうど一方を含む。
+余有限フィルターを極大に延長すれば得られる。$I\in\omega$ を「ほとんどすべての
+$\nu$ で」ある条件が成立するという意味で使う。コンパクト Hausdorff 空間の点列には
+唯一の $\omega$ 極限がある。実際、$\omega$ に属する部分列の像の閉包の族が
+有限交叉性を持つ。二つの候補を分ける互いに交わらない近傍を考えれば一意性も従う。
+連続写像はこの極限と可換である。
+
+$\nu$ を省略し、実数列 $a,b$ につき
+\[
+ a=\ow(H)\iff\limw a_\nu/H_\nu=0,\quad
+ a\leH b\iff\limw (a_\nu-b_\nu)/H_\nu\le0,\quad
+ a\eqH b\iff a-b=\ow(H).
+\]
+不等式には拡張実数での極限も許す。$a=\Ow(H)$ とはある固定定数 $C$ に対して
+$|a_\nu|\le CH_\nu$ がほとんどすべての $\nu$ で成り立つことをいう。
+$H$ を尺度とする議論では $O(1)$ は一様有界、$o(H)$ は $\ow(H)$ の意味とする。
+有限個の条件なら同時に満たす添字を選べる。可算個の条件を同時に課すときは、
+後の補題\ref{lem:avoid} のように別の議論が必要である。
+
+\subsection{GVF とは何か}
+一つの絶対値で完備化した体では、一つの場所での大きさを測る。
+数体の射影高さは、全素点で測った大きさを足したものである。
+この加法的な量を体と一緒に持たせるのが、ここで使う globally valued field
+（GVF）の定式化である。
+\begin{defn}[大域高さによる定義]
+体 $E$ の各有限非空タプルに $h:E^m\to\R\cup\{-\infty\}$ を与える。
+$(u,v)$ は連結、$u\otimes v$ はすべての積 $u_iv_j$ を並べたものとする。
+次の性質を要求する。
+\begin{enumerate}[label=(\roman*)]
+\item $h(u)=-\infty$ と $u=0$ は同値。$h(1,1)=0$。
+\item 成分の置換で不変、かつ $h(u)\le h(u,v)$。
+\item $h(u\otimes v)=h(u)+h(v)$。
+\item 長さが等しいとき $h(u+v)\le h(u,v)+e$。定数 $e\ge0$ は長さに依存しない。
+\item 一成分のタプルに対し $h((c))=0$（$c\ne0$）。
+\end{enumerate}
+このような組を GVF と呼ぶ。(iii),(v) から $h(cu)=h(u)$ なので射影高さが定まる。
+数 $a$ の高さとは $h(1,a)$ である。$h((a))$ とは区別する。
+\end{defn}
+
+数体 $E$ の各 $w\mid v$ に絶対値 $|\ |_{w}$ を $\Q_v$ の絶対値の延長として入れ、
+$n_w=[E_w:\Q_v]/[E:\Q]$ とする。$w$ が有限なら
+$c_w=\log\#\kappa(w)/[E:\Q]$ とおく。積公式と単位元の正規化は
+\begin{equation}\label{eq:weights}
+ \sum_w n_w\log|a|_w=0,\qquad
+ -n_w\log|a|_w=c_w\ord_w(a)\quad(w\text{ 有限})
+\end{equation}
+である。$h_E(u)=\sum_w n_w\log\max_i|u_i|_w$ は $e=\log 2$ で公理を満たす。
+例えば (iii) は各素点で積の最大値が最大値の積になるためであり、(iv) の誤差は
+無限素点の合計である。高さを $1/H_\nu$ 倍すると、この誤差は極限で消える。
+
+\begin{prop}[高さが有界な列の体]\label{prop:gvf}
+数体の列 $E_\nu$ に対し次を定める。
+\begin{align}
+ L(E_\bullet)&=\{(a_\nu)\in\textstyle\prod_\nu E_\nu:
+           h(1,a_\nu)=\Ow(H)\}/\!\sim_\omega,&
+ a\sim_\omega b&\iff\{\nu:a_\nu=b_\nu\}\in\omega ,\label{eq:gvf}\\
+ \htw(u)&=\limw H_\nu^{-1}h_{E_\nu}(u_\nu),
+ &\htw(0)&=-\infty .\notag
+\end{align}
+これは誤差 $e=0$ の GVF で、$L=L(\Q)$ の部分集合
+\[
+ k=\{a\in L:\htw(1,a)=0\}
+\]
+は部分体である。$\Q$ と $k$ はそれぞれ $L$ の中で相対代数閉である。
+\end{prop}
+\begin{proof}
+$\omega$ に関して無視できる添字の値を取り替えれば、上限を全添字に課せる。
+数の和と積の高さは二つの高さの和にそれぞれ $\log 2$, $0$ を加えたもので抑えられ、
+逆元は元と同じ高さを持つ。非零の類はほとんどすべての添字で逆元をとれる。これで体となる。
+非零タプルの高さは各成分の数としての高さの和以下なので極限は有限である。
+各公理は有限個のタプルに対する不等式の極限で従う。和、積、逆元の評価は $k$ にも使える。
+
+$k$ 上代数的な $a\in L$ の関係式を一つとる。各係数を有理数列に戻し、分母を
+払うと、固定次数で整数係数の大きさが $\exp(o(H))$ の非零多項式が得られる。
+ほとんどすべての添字で $a_\nu$ はその有理根である。$T$ の因子を除き、有理根定理を
+使うと $a=0$ または $h(1,a_\nu)=o(H)$。$\Q$ 上代数的なら固定多項式の
+有限個の有理根の一つが $\omega$ によって選ばれる。
+\end{proof}
+
+同じ構成を $\ol\Q$ の列に適用した体を $\mathscr L$ と書く。$L$ は自然にその部分体である。
+$\mathscr L$ は代数閉である。実際、固定次数の多項式の根を各添字で一つずつとれば、
+その高さは $\Ow(H)$ である。最高次係数で割ってモニックにした後、
+各素点で根の絶対値が $1$ と係数の絶対値の最大値の、有限素点では $1$ 倍、無限素点では
+$2$ 倍以内にあることを使えばよい。これにより代数関数の有限個の枝を同時に評価できる。
+固定数体 $K$ について $L(K)=KL$ と同一視できる。$\Q$ 基底の係数を双対基底との
+トレースで取り出せば、それらも高さ $\Ow(H)$ であるし、基底の独立性は成分ごとに従う。
+
+\subsection{局所的な退化との比較}
+Favre--Gong \cite[Theorem 3.8]{FG}、Yap \cite[\S4]{Yap} の見方に合わせ、
+$\varepsilon_\nu=1/H_\nu$ として
+\[
+ A^\varepsilon=\{z\in\textstyle\prod_\nu\C:\sup_\nu|z_\nu|^{\varepsilon_\nu}<\infty\},
+ \qquad |z|_\omega=\limw |z_\nu|^{\varepsilon_\nu}
+\]
+を用いる。上限ノルムに関する Berkovich スペクトルは $\beta\N$ であり、
+$\omega$ における完備剰余体を $\cH(\omega)$ とする。
+非零有理数 $a$ について
+$e^{-h(1,a)}\le |a|_\infty\le e^{h(1,a)}$ であるから
+\[
+ L\hookrightarrow\cH(\omega),\qquad k^\times\subset\{z:|z|_\omega=1\}.
+\]
+ここで等号関係を取り違えてはならない。高さ有界な有理数列に限ると、
+差の半ノルムがゼロであることは、差がほとんどすべての添字で厳密にゼロであることと
+同値である。一方、例えば $H_\nu=\nu\log 2$（初項は適宜変更）で
+$1+2^{-\nu}$ の極限ノルムは $1$ だが、正規化された高さは $1$ である。
+この元は $k$ には入らない。
+\par
+ここで必要なのは高さを持つ部分体と、次節の素点の情報である。
+$L$ の完備化を行う必要はない。また任意の GVF に整数の一意分解を仮定することもない。
+
+\subsection{どの体の上で一般点なのか}
+列 $x_\nu$ が射影空間にあって高さ $\Ow(H)$ なら、ある共通のアフィンチャートに
+ほとんどすべての項が入り、座標比は $L(E_\bullet)$ に属する。固定した部分体 $k_0$
+上での $x=[x_\nu]$ の閉包とは
+\[
+ \operatorname{Loc}_{k_0}(x)
+   =\ol{\im\big(\Spec L(E_\bullet)\xrightarrow{x}\PP^N_{k_0}\big)}
+\]
+に被約構造を入れたものをいう。アフィン部分は $k_0[X]\to L(E_\bullet)$ の核で切られる。
+この閉包を $Y$ とすると $k_0(Y)=k_0(x)$ であり、$x$ は $k_0$ 上で $Y$ の一般点を
+与える。このことを以下 $k_0$ 上 generic と書く。$k_0$ が $L(E_\bullet)$ の中で
+相対代数閉なら、標数零なので関数体の拡大が正則となり、$Y$ は幾何学的整である。
+有理点の列に対しては $k_0=\Q$ と $k_0=k$ の両方でこれが使える。
+
+\begin{ex}[小さい係数で次元が落ちる]
+$H_\nu=\nu$ として $c=[\nu]$, $z=[2^\nu]$ とおく。$(z,cz)$ を
+$\AAf^2\subset\PP^1\times\PP^1$ の点とみる。$\htw(1,c)=0$、
+$\htw(1,z)=\log 2$ より $c\in k$, $z\notin k$ で、$z$ は $k$ 上超越的である。
+また $c$ は $\Q$ 上超越的である。従って
+\[
+ \trdeg_\Q\Q(z,cz)=2,\qquad \trdeg_k k(z,cz)=1 .
+\]
+$\Q$ 上の閉包は曲面全体だが、$k$ 上の閉包は $X_2=cX_1$ という曲線である。
+各項での高さが $\log\nu$ 程度の係数でも、次元を決める方程式に現れる。
+\end{ex}
+
+$\dd$ は項ごとに有理数を微分する操作ではない。極限の関数体上の Kähler 微分である。
+この例では $\Q$ に関して
+\[
+ \dd z\wedge\dd(cz)=z\,\dd z\wedge\dd c\ne0
+\]
+となる。$k$ に関して微分すると $\dd c=0$ で右辺が消える。
+\Sect{sec:rat} で一度 $\Q$ に関する微分に戻すのは、このように失われた方向を
+係数の微分として取り出し、残りに相対的な不等式を使うためである。
+\subj{素点の退化と切断計数}\label{sec:measure}
+\src{この節の測度は本稿で用いる記述。高さの比較については \vv\ Lemma 2.2 と比較。}
+
+\subsection{高さだけで忘れるもの}
+$H_\nu=\max(1,\nu\log 2)$ とし、$a_\nu=2^\nu$、$2^\nu<p_\nu<2^{\nu+1}$ を満たす素数を
+$b_\nu=p_\nu$ とする。いずれも正規化した高さは $1$ である。
+さらに、零でない任意の固定有理関数列を $\PP^1_\Q$ 上の一つの射影値写像と
+考え、共通因子を消して次数を $d$ とすると、どちらに代入しても正規化した高さは
+$d$ になる。従って $\Q(a)$ と $\Q(b)$ は $a\mapsto b$ により高さを含めて同型である。
+しかし $D=\{0,\infty\}$ の切断計数を $H_\nu$ で割った極限は、それぞれ $0,1$ となる。
+この例が示すのは、点が生成する部分体上の高さからは切断計数を復元できないことである。
+
+\subsection{素点集合に共通の測度}
+数体列 $E_\nu$ を固定する。各項の有限素点の有限集合 $B_\nu$ で、
+\begin{equation}\label{eq:window}
+ s_\nu(B)=\sum_{w\in B_\nu}c_w=\Ow(H)
+\end{equation}
+となるものを使う。必要に応じて無視できる添字の $B_\nu$ を空にする。
+$I_B=\coprod_\nu\{\nu\}\times B_\nu$ とし、$B$ がほとんどすべて空なら測度をゼロとする。
+各完備体 $E_{\nu,w}$ の絶対値を
+$\rho_w(a)=\exp(-\ord_w a)$, $\rho_w(0)=0$ と規格化して
+\[
+ \mathscr A_B=\{(a_{\nu,w}):\sup_{I_B}\rho_w(a_{\nu,w})<\infty\},
+ \qquad \|a\|=\sup_{I_B}\rho_w(a_{\nu,w})
+\]
+とおく。これは完備体の有界直積である。各素点での $\rho_w$ の役割は
+付値の一段をそろえることで、積公式の重みは $c_w$ の側に残る。
+
+\begin{prop}\label{prop:measure}
+$\cM(\mathscr A_B)$ は $\beta I_B$ に同相である。その上に有限正則 Borel 測度
+$\mu_B$ があり、任意の有界関数 $f:I_B\to\R$ とその連続延長 $\tilde f$ について
+\begin{equation}\label{eq:place-mass}
+ \int\tilde f\,\dd\mu_B
+   =\limw \frac{1}{H_\nu}\sum_{w\in B_\nu}c_w f(\nu,w).
+\end{equation}
+この測度は $\beta I_B\to\beta\N$ の $\omega$ 上のファイバーに台を持つ。
+$B_\nu\subset C_\nu$ なら $\mu_B$ は $\mu_C$ の開閉部分集合への制限である。
+\end{prop}
+\begin{proof}
+超フィルター $\xi$ は $a\mapsto\lim_\xi\rho_w(a_{\nu,w})$ を与える。
+逆に有界乗法的半ノルムは冪等元 $\one_J$ に $0$ か $1$ を与え、$1$ になる $J$ の族は
+超フィルターである。$J\in\xi$ 上に制限して上限を取れば半ノルムは表示した極限以下。
+極限が正なら $\xi$ に属する集合上で逆元のノルムも有界なので、そこだけで逆元を作って
+逆向きも得る。有界実関数は $\beta I_B$ に連続に延長されるから、この全単射は連続で、
+コンパクト性より同相である。
+\eqref{eq:place-mass} の右辺は連続関数上の有界正線形汎関数で、Riesz 表現定理を使える。
+添字集合 $J\subset\N$ の指示関数を引き戻して測ると、射影した測度は全質量と
+$\delta_\omega$ の積である。包含に対する主張はゼロ延長を使う。
+\end{proof}
+
+$I_B$ の部分集合 $T$ をその閉包 $\widehat T\subset\beta I_B$ と同一視して測る。
+$\widehat T$ は開閉で、この操作は有限和集合・交叉・差と可換である。
+従って有限個の対象には $B_\nu$ を合併して同じ測度を使える。
+モデル上で $D$ への接触を表す集合を $T_D$ とすると、
+\begin{equation}\label{eq:trunc}
+ \nw^{(1)}_{E_\bullet}(D,x):=\mu_B(\widehat T_D)
+ =\limw \frac{N^{(1)}_{E_\nu}(D_\nu,x_\nu)}{H_\nu}
+\end{equation}
+となる。$B$ はその接触を含むようにとる。固定個数の方程式によるテストなら、
+局所的に整な座標での値の最大ノルムが $e^{-1}$ 以下という条件に等しい。
+ノルム値に $(e^{-1},1)$ の隙間がある。たとえば二つの因子への同時接触では
+$\widehat T_1\cup\widehat T_2$ を測るので交わりに余分な寄与はない。
+
+\step{使ってはいけない極限交換}
+$a_\nu=2^\nu$ では唯一の素点の質量が $1/\nu$ になり、重複度は $\nu$ になる。
+$\mu_B$ はゼロでも次数込みの正規化した総和は $1$ である。
+従って \eqref{eq:place-mass} に無界な付値をそのまま代入してはいけない。
+次数込みの和、行列の積公式、各素点での局所最大は、もとの数体で不等式を得てから
+極限をとる。以下で $s(B)$ と書く場合も、正規化の前の数列 \eqref{eq:window} を指す。
+
+別の表示も便利である。$m_{\nu,w}$ を接触次数とし、$\sum c_wm_{\nu,w}=\Ow(H)$ とする。
+$\mu_B$ の構成で重みを $c_wm_{\nu,w}$ に変えた測度を $\tau$ とする。
+$\{0\}\cup\{e^{-j}:j\ge0\}$ 上で $g(0)=g(1)=0$, $g(e^{-j})=1/j\ (j\ge1)$ は連続。
+$r$ を $e^{-m_{\nu,w}}$ の連続延長とすれば
+$\int g(r)\,\dd\tau=\mu_B(\widehat{\{m>0\}})$ となる。
+$\tau$ は重複度が無限大に向かう部分にも質量を持ちうる。
+
+\subsection{一つの Berkovich スペクトルで両方を見る}\label{sec:jointspace}
+ここまでは付値の一段をそろえた。今度は高さを与える全ての場所も含めて、
+一つの積環の上に両方の量を実現する。以下はこの再構成で使う具体的な補題である。
+選んだ可算個のデータには同じ積環を使い、データを増やしたら作り直してよい。
+
+\begin{prop}[局所的な規格化を動かす]\label{prop:jointspace}
+$E_0\subset L(E_\bullet)$ を可算部分体とする。全素点の離散和
+$I=\coprod_\nu\{\nu\}\times M_{E_\nu}$ 上に可算個の実関数 $f_j$ を与え
+\[
+ \sum_w n_w |f_j(\nu,w)|=\Ow(H)\qquad(\text{各固定 }j)
+\]
+とする。ある正数 $s_{\nu,w}$ を用いた完備体の有界直積
+\[
+ \mathscr A=\left\{a=(a_{\nu,w})\in\prod_{I}E_{\nu,w}:
+ \|a\|=\sup_I |a_{\nu,w}|_w^{1/s_{\nu,w}}<\infty\right\}
+\]
+をとれる。$\cM(\mathscr A)\simeq\beta I$ の $\omega$ 上のファイバーを $X_\omega$ とする。
+このファイバーには有限正則測度 $\mu$ があり、各 $\xi\in X_\omega$ の完備剰余体
+$\cH(\xi)$ は非アルキメデス的で、$E_0$ の埋め込みを持つ。
+そこから来る絶対値を $|\ |_\xi$ とすると、非零タプルに対して
+\begin{equation}\label{eq:joint-height}
+ \htw(a_0,\ldots,a_m)
+    =\int_{X_\omega}\log\max_i |a_i|_\xi\,\dd\mu(\xi),\qquad
+ \int_{X_\omega}\log |a|_\xi\,\dd\mu=0\quad(a\in E_0^\times).
+\end{equation}
+さらに $f_j/s$ は $\omega$ 上で有界な連続関数 $\ell_j$ を定め、
+\begin{equation}\label{eq:density}
+ \limw H_\nu^{-1}\sum_w n_w f_j(\nu,w)=\int_{X_\omega}\ell_j\,\dd\mu .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+$E_0^\times$ の各元 $a$ を、各項で非零な代表列で表す。
+関数のリストに $\log|a_\nu|_w$ を全て加える。積公式によりその絶対値の加重和は
+$2h(1,a_\nu)$ である。各 $j$ について別々に $\omega$ に属する添字集合の外で
+$f_j$ を零に替え、ある $C_j\ge1$ に対して全 $\nu$ で絶対値の加重和を
+$C_jH_\nu$ 以下にする。体の元の場合は外で代表を $1$ に替える。
+一斉に可算交叉をとる操作はしていない。
+
+$H_\nu\ge1$ として、場所ごとに
+\begin{equation}\label{eq:envelope}
+ s_{\nu,w}=s^0_{\nu,w}+\sum_{j\ge1}2^{-j} C_j^{-1}|f_j(\nu,w)|,
+ \qquad
+ s^0_{\nu,w}=
+ \begin{cases}
+ \sqrt{H_\nu}&w\mid\infty,\\
+ 2^{-p}&w\mid p
+ \end{cases}
+\end{equation}
+とおく。$\sum_{w\mid v}n_w=1$ だから $\sum_w n_ws_{\nu,w}\le3H_\nu$。
+各 $s_{\nu,w}$ は有限正数で、$|f_j|/s\le2^jC_j$。
+無限素点で $s\ge1$、有限素点では指数がどんな正数でも絶対値になる。
+有界直積は上限ノルムで完備で、命題\ref{prop:measure} の冪等元と局所逆元の証明が
+そのまま使える。
+
+測度は全ての有界実関数 $\varphi$ について
+\[
+ \int_{X_\omega}\tilde\varphi\,\dd\mu
+ =\limw H_\nu^{-1}\sum_w n_w s_{\nu,w}\varphi(\nu,w)
+\]
+で定める。右辺でまず $\beta I$ 上に構成すれば、前と同じく $X_\omega$ に集中する。
+無限素点の和に関する三角不等式の最大値に対する係数は $2^{1/\sqrt{H_\nu}}$ 以下で、
+有限素点では $1$ である。従ってファイバー上の半ノルムは強三角不等式を満たす。
+各 $a\in E_0^\times$ の対角列と逆列は $\log|a_\nu|_w/s_{\nu,w}$ が有界なので
+$\mathscr A$ の単元である。加法と乗法の各関係はある $\omega$ に属する集合上で
+全素点で同時に成立し、その集合の逆像の閉包は $X_\omega$ 全体を含む。
+よって各 $\xi$ で関係が全て成り立ち、体の埋め込みを得る。
+
+$f_j/s$ の有界な代表を連続延長して制限すれば \eqref{eq:density} が出る。
+$\log|a_\nu|_w/s_{\nu,w}$ の延長はちょうど $\log|a|_\xi$。有限個の最大と
+連続延長は可換であり、零成分を除けば \eqref{eq:joint-height} を得る。
+\end{proof}
+
+\step{切断計数は密度を掛けた質量}
+$B_\nu$ が \eqref{eq:window} を満たすとき、リストに
+$f_B=\one_{B_\nu}(w)(\log p)/e(w/p)$ を入れる（無限素点は零）。
+$n_w f_B=\one_{B_\nu}c_w$ だから $\ell_B=\widetilde{f_B/s}|_{X_\omega}$ に対し
+\begin{equation}\label{eq:mass-density}
+ \mu_B(\widehat T)=\int_{\widehat T\cap X_\omega}\ell_B\,\dd\mu
+       \qquad (T\subset I_B).
+\end{equation}
+$\beta I_B$ は $I_B\subset I$ によって $\beta I$ の開閉部分集合と同一視した。
+任意の有界関数を掛けても同じ式が成り立つ。従って $m_{\nu,w}$ が大きくなる場合も
+$\sum_{B_\nu}c_wm_{\nu,w}=\Ow(H)$ なら $m f_B$ も最初からリストに入れればよい。
+その連続密度は $\ell_B=0$ の所でも正になり得る。以上の \eqref{eq:joint-height} と
+\eqref{eq:mass-density} が、単一の退化空間で高さと切断計数を見る公式である。
+
+\step{定数体と素点の読み方}
+$a\in E_0^\times$ について $\int|\log |a|_\xi|\,\dd\mu=2\htw(1,a)$。
+従って高さゼロの元はほとんど至る所で絶対値が $1$ であり、$E_0$ が可算なので
+そのような元の全てについて同じ零集合を捨てられる。
+しかし $\ell_B$ はこの体の絶対値だけに還元されない。
+例えば $a_\nu=2^\nu$ の例では重複度を含む密度が残っても、
+$\ell_B$ によるその素点の切断質量は消える。
+また $\mathscr A$ は場所別の冪を用いた上限有界な直積である。
+通常のアデールのように、ほとんど全ての成分で整であることを要求する制限直積とは
+条件が異なる。
+
+以後は \eqref{eq:mass-density} の右辺を $\mu_B$ で略記する。
+有限個の評価なら、その都度それらの元が生成する可算体をとって上の表示を使える。
+全ての $k$ を一度に入れた可算体は想定しない。
+
+\subsection{変動する係数と高さの計算}
+$k$ 上の有限型データを数体上の列で使う方法を明示する。有限個の係数から
+有限生成 $\Z$ 代数 $R\subset k$ をとり、必要な有限個の非零元を逆にする。
+生成元を有理数列で代表し、関係式を有限生成系で確認すると、ほとんどすべての
+$\nu$ で $R\to\Q$ が定まる。すべての非零元を同時に非零にする必要はない。
+指定した逆元の存在は保証される。同じ方法で、$L$ 値点の有限個の座標も評価できる。
+体上で行った構成を有限表示として降ろし、それから各 $\nu$ で特殊化する。
+各 $\nu$ の点が通常の意味で generic であるとは主張していない。
+
+\begin{lem}[有限表示の比較]\label{lem:height}
+$k$ 上の固定した有限図式を考える。射影多様体、射、直線束、切断、閉集合の台、
+有限開被覆を含めてよい。特殊化した点について次が成り立つ。
+\begin{enumerate}[label=(\roman*)]
+\item 生成切断列による高さとそれらの差は $o(H)$ の誤差で表示に依存せず、加法的、
+関手的である。射影埋め込み高さ $h_0$ に対し $|h_M|\le C h_0+o(H)$ であり、
+定義域での固定有理写像の像の高さにも同じ上界がある。
+\item 総重量 $o(H)$ の素点を除き、還元は射と台の包含関係を保つ。
+同じ評価体で計算した切断計数は台だけで決まり、引き戻しと可換である
+（誤差 $o(H)$）。
+\item 有効 Cartier 因子 $D$ の外で、良い素点での重複度込みの計数は
+$h_D(x)+o(H)$ 以下である。特に接触集合の重みは $\Ow(H)$ である
+（$h_0(x)=\Ow(H)$ のとき）。
+\end{enumerate}
+固定した数体上の固定データなら誤差を $O(1)$ にできる。定数は点の評価体の次数に
+依存しない。
+\end{lem}
+\begin{proof}
+図式を $R$ 上に拡げる。開被覆・生成性・滑らかさ・エタール座標は有限表示で確認でき、
+台の包含には各生成元のある冪のイデアル所属を使える。必要な局所化も有限個で済む。
+各生成元と指定した逆元に分母の出る素数を除く。その重みは有限個の高さの和で抑えられる。
+拡大体上でも $\sum_{w\mid p}c_w\le\log p$ である。これで (ii) を得る。
+
+同じ束 $M$ の二組の生成切断列には、十分大きな $d$ に対し共通に
+$\cO(d)\otimes M^{-1}$ の生成列を掛ける。Serre 消滅により積の切断を
+周囲の射影空間の次数 $d$ の形式 $P_i$ で表せる。
+各素点での上からの評価と、射影零点定理による
+$X_j^m=\sum_i A_{ji}P_i\bmod I_X$ からの逆評価を合わせる。
+後者では最大ノルムの成分 $X_j$ を選び、$\max|X_i|^{m-d}$ で割る。
+誤差は係数高さの有限和と無限素点での項数の定数であり、両方の列とも
+$dh_0+o(H)$ を与える。Segre 積での加法性から共通の列を消す。
+差による表示は交差して掛けて比較する。有理写像は定義域の有限被覆で
+同次式による表示を選び、上からの評価だけを使う。
+
+$\cO(D)=P\otimes Q^{-1}$ と書き、$P$ の生成列に、$D$ の標準切断と
+$Q$ の生成列の積を加える。$Q$ の枠とその標準切断倍を枠とすれば、二つの最大ノルムの
+比の対数はどの素点でも非負である。良い素点では整な枠に関して両生成列の最大値は
+$1$ であり、上の枠で測った重み付き対数比は $c_w\ord_wD(x)$ である。
+これで (iii) が従う。
+\end{proof}
+
+\step{評価体は指定する}
+有限拡大で $u\mid w$ とすると $\sum_{u\mid w}e_{u/w}c_u=c_w$。
+高さは不変だが切断計数では $e_{u/w}$ を掛けない。固定数体との合成による差は
+有限個の有理素数での $O(1)$ に限られる。動く分岐拡大で同じことをしてはならない。
+以後 $\htw_M$ は $h_M/H$ の極限、$\nw^{(1)}$ は \eqref{eq:trunc} を表す。
+
+\subsection{完備剰余体の値群で切断する}\label{sec:value-group}
+命題\ref{prop:jointspace} の有界直積を使うと、射影座標で表された接触は、
+素点の集合をあらかじめ指定せずに測れる。この点は、素点ごとの体を全て入れた直積を
+使う利点である。$E_0$ の絶対値と、その絶対値が延びている体の値群を区別する。
+
+$\xi\in X_\omega$ で、完備剰余体の正の対数付値の下限を
+\begin{equation}\label{eq:step-size}
+ \gamma(\xi)=\inf\{-\log |u|_\xi:u\in\cH(\xi),\ 0<|u|_\xi<1\},
+ \qquad \inf\varnothing=+\infty
+\end{equation}
+とする。非自明な離散付値なら一段の大きさ、稠密な値群なら $0$、
+自明な付値なら $+\infty$ である。
+
+\begin{lem}\label{lem:step-size}
+$I$ 上で
+\[
+ d_{\nu,w}=
+ \begin{cases}
+  (\log p)/(e(w/p)s_{\nu,w})& w\mid p,\\
+  0&w\mid\infty
+ \end{cases}
+\]
+とおく。すると $\gamma(\xi)=\lim_\xi d_{\nu,w}$ であり、
+$\gamma:X_\omega\to[0,+\infty]$ は連続である。
+\end{lem}
+\begin{proof}
+$\xi$ は有限素点の集合と無限素点の集合の一方を選ぶ。まず有限素点とし
+$d=\lim_\xi d_{\nu,w}$ と書く。$\mathscr A$ の元で $\xi$ における値が非零なら、
+その負の対数は整数倍 $m_{\nu,w}d_{\nu,w}$ の有限な極限である。
+$0<d<\infty$ なら整数は $\xi$ に沿い有界で、一つの整数に定まる。
+各成分で選んだ素元の列はノルム $1$ 以下で、その対数付値がちょうど $d$ になる。
+$d=\infty$ なら有限な極限のために $m_{\nu,w}=0$ が必要である。
+$\mathscr A/\ker\xi$ の分数体をとっても、この二つの場合の値群はそれぞれ
+$d\Z,\{0\}$ のままで、完備化でも変わらない。非零の元に十分近い元は同じ絶対値を持つからである。
+
+$d=0$ なら任意の $t>0$ に対して各素元の $\floor{t/d_{\nu,w}}$ 乗をとる。
+極限の対数付値は $t$ である。無限素点の場合にも各成分で $e^{-ts_{\nu,w}}$ をとれる。
+選んでいない側には $1$ を入れればいずれも有界直積の元となる。
+最後に $[0,+\infty]$ はコンパクトなので連続性も従う。
+\end{proof}
+
+\Needspace{13\baselineskip}
+\begin{prop}[局所 Weil 関数の切断公式]\label{prop:intrinsic}
+$x=[a_0:\cdots:a_N]\in\PP^N(E_0)$ とし、同次多項式 $P_j\in E_0[X_0,\ldots,X_N]$
+の有限族で閉集合 $D$ を定め、$x\notin D$ とする。各項の各有限素点で
+座標と各方程式の係数をそれぞれ原始的にして還元する。$P_j(a)=0$ の式は省き、
+$\|\cdot\|_\xi$ を座標または係数の最大絶対値として
+\[
+ \lambda_D(x,\xi)=
+ \min_j\left(\log\|P_j\|_\xi+(\deg P_j)\log\|a\|_\xi-\log|P_j(a)|_\xi\right)
+\]
+とおく。このとき
+\begin{equation}\label{eq:cutoff}
+ \boxed{\displaystyle
+ \nw^{(1)}(D,x)=\int_{X_\omega}
+            \min\{\lambda_D(x,\xi),\gamma(\xi)\}\,\dd\mu(\xi).}
+\end{equation}
+ここで左辺は上の還元規則で計算した値である。固定した射影モデルや
+$k$ 上の図式を拡げたモデルには補題\ref{lem:height} により同じ公式が使える。
+\end{prop}
+\begin{proof}
+$\lambda_D$ は強三角不等式から非負で、各非零要素の対数が連続有界だから連続有界である。
+体の元の和と積の関係を確認するのは有限個でよい。各項の有限素点では、座標と係数を
+原始的にした後での $P_j(a)$ の位数の最小を $m_{\nu,w}$ とすると、
+規格化した絶対値 $|\cdot|_w^{1/s_{\nu,w}}$ での上の式は $m_{\nu,w}d_{\nu,w}$ である。
+これと $d_{\nu,w}$ の小さい方は $\one_{m_{\nu,w}>0}d_{\nu,w}$ である。無限素点では
+上の式の正部分と $0$ の小さい方をとり、寄与を零とする。正部分は極限で不要になる。
+
+こうして得る有界関数の連続延長は被積分関数に等しい。実際、有限個の零でない
+係数・座標・評価値の代表を使い、必要なら $\omega$ に属する集合の外で零に替えればよい。
+有限素点で $n_ws_{\nu,w}d_{\nu,w}=c_w$ だから、測度の定義で積分すると
+一回ずつの計数が出る。モデルでの接触条件との比較で除いた素点の重みは $o(H)$ である。
+\end{proof}
+
+従って \eqref{eq:cutoff} の積分に寄与するのは、$\cH(\xi)$ が非自明な
+離散付値を持つ点だけである。実際 $\gamma=0$ では切断後に零であり、
+$\gamma=\infty$ では絶対値が自明なため $\lambda_D=0$ である。
+この結論は次数込みの計数には成立しない。
+
+\step{二つの整数列をもう一度見る}
+この節の初めの例で $D=\{0\}$ とし、正の整数 $u_\nu$ を $[u_\nu:1]$ とみる。
+それぞれの列に対し $E_0$ には $[u_\nu]$ を含め、唯一の素因数の列が定める
+ファイバーの点を $\xi$ とする。$s=s_{\nu,w}$ はここでは $H_\nu$ と同程度である。
+上界は $\sum n_ws\le3H_\nu$、下界は \eqref{eq:envelope} の $u$ の対数の項から従う。
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$u_\nu$ & 選んだ $w$ & $\lambda_D(x,\xi)$ & $\gamma(\xi)$ \\ \midrule
+$2^\nu$ & $2$ & $\limw\nu\log 2/s>0$ & $\limw(\log 2)/s=0$ \\
+$p_\nu$ & $p_\nu$ & $\limw(\log p_\nu)/s>0$ & $\limw(\log p_\nu)/s>0$ \\ \bottomrule
+\end{tabular}
+\end{center}
+この素因数のグラフの閉包はファイバー上で一点であり、その質量は $\limw s/H_\nu$ である。
+従って積分結果は順に $0,1$ である。第一行では、対角的に入れた
+$\Q(u)$ だけを見れば $u$ の付値は正で、定数の付値は零である。
+その値群は離散的であるにもかかわらず、周囲の $\cH(\xi)$ にはいくらでも小さな
+正の付値がある。式 \eqref{eq:step-size} で体を指定した理由がここにある。
+
+\subj{標点付き直線の積と超越元の選択}\label{sec:marked}
+\src{\vv\ Theorem 2.3 と Lemma 6.1。後者の可算飽和性を有限個ずつの回避に置き換える。}
+
+\begin{thm}[標点付き直線の同時計数]\label{thm:marked}
+$r,d_1,\ldots,d_r$ は固定し $r\ge1$, $d_i\ge2$ とする。
+$\PP^1(k)$ の $d_i$ 個の相異なる点の集合を $\cM_i$ とし、$y_i\in L$ は
+$k$ 上代数的独立とする。$T_i$ は $y_i$ が $\cM_i$ のどれかに還元で一致する
+$(\nu,p)$ の集合とする。このとき
+\begin{equation}\label{eq:joint}
+ \sum_i(d_i-2)\htw(1,y_i)
+ \le \mu_B\left(\bigcup_i\widehat T_i\right)
+ =\limw \frac{1}{H_\nu}\sum_{p:\,(\nu,p)\in\bigcup_i T_i}\log p .
+\end{equation}
+\end{thm}
+ここで $B_\nu$ は例えば全接触の和集合でよい。各座標と各標点の原始整数座標の
+二次行列式は非零で、対数サイズは $\Ow(H)$ だから \eqref{eq:window} を満たす。
+$\cM_i$ の点は $\nu$ とともに動いてよい。$d_i-2$ は
+$\deg(K_{\PP^1}+\sum_{a\in\cM_i}a)$ である。$r=1$、
+標点 $0,1,\infty$ のとき $a+b=c$ に対する $y=a/c$ の計数は
+$\log\rad(abc)$ となる（正の互いに素な三数を想定）。二因子以上では
+一因子の不等式を足しても \eqref{eq:joint} は出ない。
+通常の有理数上での有限次数版は \ref{sec:finitetest} で示す。
+
+\step{同じスペクトル上で書く}
+$y_i$ と標点の座標を含む可算体を使い、$\lambda_i$ を $\cM_i$ の各点を切る
+一次形式について命題\ref{prop:intrinsic} の局所関数を計算したものの最大とする。
+式 \eqref{eq:joint} は
+\[
+ \int_{X_\omega}\sum_i(d_i-2)\log^+|y_i|_\xi\,\dd\mu
+ \ \le\ \int_{X_\omega}\min\!\left\{\max_i\lambda_i(\xi),\gamma(\xi)\right\}\,\dd\mu
+\]
+と書ける。実際、各有限素点で一次形式のうち一つでも消えれば一回数えるからである。
+右辺を和に変えると同時接触の情報を失う。この不等式は積分した後の主張である。
+
+\step{独立性の判定}
+$z=(z_1,\ldots,z_m)\in L^m$ に対し、次数 $D$ 以下の非零整数多項式で
+$P(z_\nu)=0$ となるものの係数の最大絶対値の対数の最小値を $b_{\nu,D}$ と書く
+（空なら $+\infty$）。このとき
+\begin{equation}\label{eq:indep}
+ z\text{ が } k\text{ 上代数的独立}
+ \quad\Longleftrightarrow\quad
+ \text{各固定 }D\ge1\text{ に対し }\limw b_{\nu,D}/H_\nu>0 .
+\end{equation}
+一方向は分母を払えばよい。逆方向も、比の極限がゼロなら最小の多項式を
+各添字で選び、固定個数の係数列を $k$ の元とみなせば従う。
+少なくとも一つの係数は $\omega$ に沿って非零である。
+
+\begin{ex}[$\Q$ 上の独立性に弱めると偽になる]
+\Sect{sec:limit} の $(2^\nu,\nu 2^\nu)$ に戻り、今回は尺度を
+$H_\nu=\max(1,\nu\log2)$ とする。第一座標の標点を $0,1,\infty$、
+第二座標の標点を $0,\nu,\infty$ とする。$\log\nu=o(H)$ なので全ての標点は
+$k$ 上定義される。二座標は $\Q$ 上代数的独立である。ところが接触する素数は
+\[
+ \begin{array}{c|l}
+ \text{第一座標} & 2(2^\nu-1)\ \text{の素因数}\\
+ \text{第二座標} & 2\nu(2^\nu-1)\ \text{の素因数}
+ \end{array}
+\]
+である。従って和集合の重みは $\log(2\nu(2^\nu-1))\le H_\nu+o(H_\nu)$ 以下である。
+\eqref{eq:joint} の左辺は $2$、右辺は高々 $1$ になってしまう。
+二つの座標の間には $T_2-\nu T_1=0$ という小さい係数の関係がある。これを除くのが
+$k$ 上の独立性である。一般の有理点で同じ現象が起きた場合には、
+\Sect{sec:rat} で $k$ 上の閉包に移る。
+\end{ex}
+
+\clearpage
+\subsection*{補助変数を選ぶときに必要なこと}
+一つの座標を付け加えるとき、避けたい係数は $k$ の全元にわたる。
+その全てを一列に並べる必要はない。関係式の次数ごとに、どの固定した小さい係数も
+やがて入る有限個の候補を作る。これが飽和性の代わりになる。
+
+\begin{lem}[大きい有限集合からの選択]\label{lem:avoid}
+$u\in L^m$, $\eta>0$ を固定する。各 $\nu$ で、個数が $\exp(\eta H_\nu)$ 以上、
+各元の高さが一様に $\Ow(H)$ の有限集合 $A_\nu\subset\Q$ が与えられたとする。
+$t_\nu\in A_\nu$ を選んで $t=[t_\nu]\in L$ を $k(u)$ 上超越的にできる。
+\end{lem}
+\begin{proof}
+$u,T$ の全次数 $D$ 以下の単項式の数を $N_D$ とし、
+$\lambda_D=\eta/(10N_D)$ とおく。各係数の高さが $\lambda_D H_\nu$ 以下の
+有理係数多項式をすべて考える。$u_\nu$ を代入して $T$ の多項式として非零なら
+その根を候補から除く。固定 $D$ における除外数は、十分大きい $\nu$ で
+\[
+ D(3\exp(2\lambda_D H_\nu))^{N_D}<\exp(\eta H_\nu/2).
+\]
+各 $\nu$ で、次数 $1,\ldots,d$ の除外数の上界の和が $\#A_\nu$ 未満となる
+最大の $d\le\nu$ を $d_\nu$ とする。空和も許す。任意の固定 $d$ について
+やがてこの条件が成立するから $d_\nu\to\infty$。残る元から一つ選ぶ。
+もし関係があれば係数の分母を $u$ の式として払って $P(u,T)\in k[u,T]$ を得る。
+$P(u,T)\ne0$ であり、固定次数で、係数の高さは $o(H)$。
+ほとんどすべての添字で回避済みの関係となり矛盾する。
+\end{proof}
+
+\step{証明の順序}
+ここから \Sect{sec:finish} までは定理\ref{thm:marked} を仮定する。
+この間の議論を使わずに \Sect{sec:finite} 以下で同定理を示す。
+補題\ref{lem:avoid} は、局所座標の切り替えと、直線上の原始座標のスカラー倍の選択とに
+共通して現れる。
+
+\step{通常の部分列との対応}
+超フィルターが行ったのは、各固定次数について、どれだけ小さい係数の関係式があるかを
+一つの数に決める操作でもあった。座標の選択肢を先に有限個に絞れる段階なら、
+これらの数の極限をとるには対角部分列で足りる。
+\ref{sec:finitetest} 後半（\S\ref{sec:sequential} 以下）では、関係式の係数を有限個だけ
+取り出し、そこから得られる有限生成体を用いて反例列を扱う方法も示す。
+
+\subj{素点ごとに異なる対数ヤコビアンを選ぶ}\label{sec:charts}
+\src{\vv\ \S\S8.1--8.3。ここでは定理\ref{thm:marked} をすべての固定次元について使う。}
+
+\subsection{局所最大の不等式}
+$x=(x_1,\ldots,x_n)\in L^n$ を $k$ 上代数的独立とする。
+$S_\nu$ は $\infty$ と、いずれかの $x_{i,\nu}$ に分母のある全素数を含み、
+$s(S)=\sum_{p\in S_\nu,\ p<\infty}\log p=\Ow(H)$ とする。
+以後この節では $\nu$ を省く。変数 $X=(X_1,\ldots,X_n)$ に対して
+\[
+ J_f=\frac{\dlog f_1\wedge\cdots\wedge\dlog f_n}
+              {\dd X_1\wedge\cdots\wedge\dd X_n}\ne0
+\]
+となる $n$ 組を座標系と呼ぶ。$f_i$ は $k(X)$ の非零元、後には共通の有限拡大の非零元
+も許す。微分は $k$ 上で行う。$X\mapsto x$ で評価してから各項に戻す。
+有限拡大のときは $\mathscr L$ への延長を選び、各素点で絶対値の延長を一つ選ぶ。
+有限個の等式と非消滅しか使わないので補題\ref{lem:height} の規約が適用できる。
+目標は固定した任意の非空有限リスト $\cF$ に対する
+\begin{equation}\label{eq:jac}
+  \sum_{v\in S_\nu}\log\max_{f\in\cF}|J_f(x)|_v\ \leH\ s(S).
+\end{equation}
+左辺で最大を与える $f$ は $v$ ごとに変わる。これは直線束の高さを
+有限個の局所枠から計算するために必要な自由度である。
+
+\step{標点の分裂}
+まず \eqref{eq:joint} で $\cM_i$ を $k$ 上の被約因子 $D_i$ に置き換えてよい。
+各直線で $k$ 有理でない幾何的標点が $l>0$ 個あれば、それらを単根とする
+モニック多項式で写す。像に分岐値を加える。元の非有理標点はすべて $0$ に移り、
+有限の分岐値の個数は $l-1$ 以下なのでこの操作は止まる。
+合成を $R_i$、最後の分裂標点集合を $B_i$ とし必要なら二点以上に増やす。
+$E_i=(R_i^*B_i)_{\red}$ なら、全分岐値を入れたので Riemann--Hurwitz により
+\[
+ \deg E_i-2=(\deg R_i)(\# B_i-2).
+\]
+$R_i(x_i)$ は再び代数的独立である。像に定理\ref{thm:marked} を用いて引き戻す。
+増えた接触集合の測度は高々
+$\sum_i(\deg E_i-\deg D_i)\htw(1,x_i)$ である（補題\ref{lem:height}）。
+左辺に増えた分を消せばよい。
+
+\step{変数が分離した場合}
+各組で $f_i\in k(X_i)$ とする。第 $i$ 直線で $\infty$ とリストの全零点・極を
+標点とし、次数を $d_i$、有限の標点を切る平方因子のない多項式を $P_i$ とする。
+分母を払って $P_i$ を各項で整係数にできる。$P_i f_i'/f_i$ は次数 $\le d_i-2$ の
+多項式である。従って左辺の各項は
+\[
+ U_v=\sum_i\left((d_i-2)\log^+|x_i|_v-\log|P_i(x_i)|_v\right)
+\]
+に、総和が $o(H)$ の非負な係数誤差を足したもの以下である。
+積公式で $\sum_v U_v=\sum_i(d_i-2)h(1,x_i)$。
+$S$ の外では $U_p\ge0$、かつ良い接触素数では $U_p\ge\log p$。
+従って同時計数の不等式の右辺から $S$ 外の接触を取り去ると \eqref{eq:jac} を得る。
+ここで一因子ずつの評価を用いると右辺に余計な係数が残る。
+
+\subsection{座標変換と新しい素数}
+分離した組の前に、以下の生成元を有限回施した組を考える。座標の任意の順序つき部分組に
+作用させてよい。
+\begin{enumerate}[label=(\arabic*)]
+\item 水準 $1$ は $U\mapsto e+c(U-e)$（$e,c\in k$, $c\ne0$）と
+$(X_1,\ldots,X_r)\mapsto(1/X_1,X_2/X_1,\ldots,X_r/X_1)$。
+\item 水準 $d\ge2$ は一座標を $U\mapsto F(U)$ で置き換える変換。
+$F$ は他の変数の多項式を係数とする $U$ に関する次数 $d$ のモニック多項式。
+\end{enumerate}
+水準 $1$ だけで $U\mapsto U+h(X')$（$h$ は多項式）と可逆アフィン変換を作れる。
+実際、二つの反転 $U\mapsto 2e-U$ で平行移動を作り、$(V,U)$ のチャート変換と
+$V$ の反転で $U$ だけを $V$ で割れる。これと逆操作の積で平行移動を共役すれば
+任意の単項式を加えられる。
+
+\begin{lem}[根の近くでの対数微分]\label{lem:root}
+次数 $m\ge1$ の多項式 $P$ の根を $\beta$ とし、
+$P^{(j)}(u)\ne0\ (0\le j\le m)$ とする。絶対値を根の体まで延長して
+\[
+ \max_{j<m}|P^{(j+1)}(u)/P^{(j)}(u)|_v
+ \ \ge\ c_{m,v}|u-\beta|_v^{-1},\qquad
+ c_{m,\infty}=1/2,\quad c_{m,p}=\min_{1\le j\le m}|j!|_p^{1/j}.
+\]
+\end{lem}
+\begin{proof}
+左辺を $B$ とする。$P(\beta)/P(u)$ の Taylor 展開で定数項以外の和は $-1$、
+各項は $(B|u-\beta|_v)^j/|j!|_v$ 以下。
+有限素点では強三角不等式、無限素点では $\exp(1/2)-1<1$ を使う。
+\end{proof}
+
+\begin{lem}[一つの生成元を補間する]\label{lem:interp}
+水準 $d$ の変換 $b$ に対し $b_0=\id,b_1=b$ とおく。$a=0,1$ のそれぞれについて、
+$t=0,1,\infty$ で $b_0,b_1,b_a$ となる $Y=g_t(X)$ をとれる。
+$\Delta=\det(\partial Y/\partial X)$ とする。水準 $d$ 未満の生成元だけを使う
+$(Y,t)$ 上の座標系の固定有限リスト $\psi$ が存在し、次が成り立つ。
+$(x,t)\in L^{n+1}$ が $k$ 上代数的独立で、良い素数 $p$ で整とする。
+$y=g_t(x)$ に分母が生じるか $|\Delta|_p\ne1$ ならば
+\begin{equation}\label{eq:bonus}
+ \max_\psi|\Delta(x,t)J_\psi(y,t)|_p\ge p .
+\end{equation}
+ここで除外素数は補間の有限個の係数だけで決まり重みは $o(H)$。
+\end{lem}
+\begin{proof}
+$\lambda=\lambda_a(t)$ として
+\[
+ \lambda_0=4t/(1+t)^2,\qquad \lambda_1=t^2/(2-t)^2
+\]
+を使う。$t=0$ では恒等変換なので $(X,t)\mapsto(Y,t)$ は優越的である。
+他の座標はそのまま対数微分し、最後に $t$ の関数の対数微分を置く。
+従って途中の $\dd t$ の項は消え、不変な座標からはノルム $\ge1$ の因子が出る。
+$p\le\max(2,d)$ と固定した有限表示の悪い素数を除く。
+$t$ のある固定多項式が $p$ で消える場合、その相異なる既約因子 $Q$ を最後の
+座標の候補とすれば、どれかについて $|Q'(t)/Q(t)|_p\ge p$ となる。
+これは $Q$ と $Q'$ の Bézout 恒等式による。
+
+\step{相似変換}
+$B=1+(c-1)\lambda$、$Y=e+B(U-e)$ とする。問題になるのは $B$ が単元でない場合
+（極を含む）である。$\dlog(Y-e)$ の $\dd U$ 係数は $1/(U-e)$。
+$B$ の分子か分母の因子を最後の座標に使う。
+
+\step{アフィンチャートの変更}
+$\lambda=A/D$ を既約表示して
+\[
+ L_0=D-A+AX_1,\quad M_0=A+(D-A)X_1,\qquad
+ Y_1=M_0/L_0,\quad Y_i=DX_i/L_0 \quad(2\le i\le r).
+\]
+$\partial Y_1/\partial X_1=D(D-2A)/L_0^2$ なので $D,D-2A,L_0$ がすべて
+単元なら問題はない。$(Y_1-s,Y_2,\ldots,Y_r)$ の対数微分を引き戻した係数は
+\[
+ \frac{D(D-2A)}{L_0(M_0-sL_0)}
+ \prod_{i=2}^r X_i^{-1}.
+\]
+$p\mid D$ なら $s=-1$ とし $M_0+L_0=D(1+X_1)$ を使い、
+$p\mid D-2A$ なら $s=1$ とし $M_0-L_0=(D-2A)(X_1-1)$ を使う。
+残った分子は単元なので最後の座標に $D(D-2A)$ の因子を使える。
+$L_0$ だけが非単元なら $s=0$、最後の座標は $t$ でよい。以上は分離した組である。
+
+\step{モニック多項式}
+$Y=G(U)=(1-\lambda)U+\lambda F(U)$ とおくと $\Delta=G'(U)$。
+$|\lambda|_p<1$ では問題が起きない。そうでなければ $|Y|_p,|G'(U)|_p\le|\lambda|_p$。
+$|G'(U)|_p=|\lambda|_p$ で新しい素数が必要なら $|\lambda|_p>1$ なので、
+$\dlog Y$ と $\lambda$ の分母の因子を使う。
+残りは $0<|G'(U)|_p<|\lambda|_p$ の場合である。
+$G'$ の最も近い根 $\alpha$ をとり $R=|U-\alpha|_p$ とおく。
+最高係数が $d\lambda$ なので $R<1$。$G'(U+W)$ を一次因子に分けると
+$W^j$ の係数のノルムは $|G'(U)|_p R^{-j}$ 以下である。
+積分の分母は単元なので $|Y-G(\alpha)|_p\le |G'(U)|_pR$。
+\[
+ P(V)=\prod_{G'(\xi)=0}(V-G(\xi))
+\]
+は重複も込めて次数 $d-1$、係数は対称性から $k[X',\lambda,\lambda^{-1}]$ に属する。
+補題\ref{lem:root} により、正次数の $P_j=P^{(j)}$ のどれかで
+$|G'(U)P_j'(Y)/P_j(Y)|_p\ge R^{-1}>1$。
+この積は各項で有理数だから、そのノルムは $p$ 以上である。
+
+$P_j$ をモニックにして次数を $e<d$ とする。係数の分母を払う $Q(t)$ は
+一次式の積にとれる。水準 $1$ で $V=Q(t)Y$ を作り、
+$Q(t)^eP_j(V/Q(t))$ で置換する。$e=1$ なら多項式を加える操作でよい。
+余分な $e\,\dlog Q(t)$ は $\dlog t$ との外積で消える。
+以上すべての可能性をリストに入れる。
+\end{proof}
+
+
+\subsection{中国剰余定理で最大を実現する}
+\begin{prop}\label{prop:gen}
+生成元の語を分離した組に前置した座標系の任意の有限リストに対して
+\eqref{eq:jac} が成り立つ。
+\end{prop}
+\begin{proof}
+最大水準を固定し、リスト全体に現れる各水準の個数を高い方から並べて辞書式に帰納する。
+次元はすべて同時に扱う。個数がすべてゼロなら既に示した。
+一つの語の、入力に最初に作用する生成元を $b$ とする。
+各組を $f_j=\theta_j\circ b_{\tau_j}$ と書く。選んだ語だけ $\tau_j=1$、他は $0$。
+恒等座標系を $\tau_j=0$ として加える。その対数ヤコビアンは $1/\prod_i X_i$ であり、
+$x$ の整な素点でノルムが $1$ 以上である。従って補題\ref{lem:interp} の悪い素数と
+$2$ は $o(H)$ の費用で $S$ に加えてよい。
+
+各 $\nu$ の各 $v\in S_\nu$ で最大を与える $j(v)$ を選ぶ。
+無限素点の選択は有限個なので $\omega$ に沿い $a=\tau_{j(\infty)}$ を固定できる。
+この $a$ の補間を使い
+\[
+ I_j(t)=\Delta(x,t)J_{\theta_j}(g_t(x))
+\]
+とおく。$t=\tau_j$ での値は $J_{f_j}(x)$、$\tau_j=a$ なら $t=\infty$ でも同じ。
+分子・分母をそれぞれ $t-\tau_j$ の多項式とし、各々をその非零定数項で割って
+規格化した係数を $c$ と書く。これらは固定個の $L$ の元である。
+$p\in S_\nu$ で $j=j(p)$ に対応する $\log^+|c|_p$ すべてより真に大きい最小の
+正の $\log p$ の倍数を $m_p\log p$ とすれば
+\[
+ t\equiv\tau_{j(p)}\pmod {p^{m_p}}
+ \quad\Longrightarrow\quad |I_{j(p)}(t)|_p=|J_{f_{j(p)}}(x)|_p .
+\]
+$M=\prod_{p\in S_\nu,\ p<\infty}p^{m_p}$ とおくと
+$\log M\le s(S)+\sum_c h(1,c)=\Ow(H)$。
+無限素点では $1/t$ で同じ規格化をすれば、十分大きな固定 $C$ に対し
+$t\ge\exp(CH)$ で最大値の $1/2$ 以上を確保できる。
+$m_2$ を必要最小限増して $M\ge\exp(CH)$ とする。
+
+任意の固定 $\eta>0$ について、合同式を満たす $[M,M\exp(\eta H)]$ 内の整数が
+$\exp(\eta H/2)$ 個以上ある。補題\ref{lem:avoid} で $k(x)$ 上超越的な列 $t$ を選ぶ。
+優越性により $(y,t)=(g_t(x),t)$ も $k$ 上代数的独立である。
+$y$ が整でない、または $\Delta$ が単元でない素点を加えた集合を $S'$ とする。
+$y,\Delta$ の高さから $s(S')=\Ow(H)$ である。
+
+帰納法の仮定を $(y,t)$ と $S'$、リスト
+$(\theta_j(Y),t-\tau_j)$ および補題\ref{lem:interp} の $\psi$ に使う。
+除いた水準の個数が一つ減り、追加はより低い水準だけである。
+全ヤコビアンに $\Delta$ を掛けても積公式で和は変わらない。
+$S'\setminus S$ の各素数で \eqref{eq:bonus} が与える $\log p$ は
+右辺の増加分をすべて相殺する。元の $S$ 上で選んだ組の値は
+$I_{j(v)}(t)/(t-\tau_{j(v)})$ であり、
+\[
+  -\sum_{v\in S_\nu}\log|t-\tau_{j(v)}|_v
+     \ \ge\ \log M-\log t\ \ge-\eta H .
+\]
+従って元の左辺は $s(S)+\eta H+o(H)$ 以下。
+左辺には $t$ も $\eta$ も現れないから、$\omega$ 極限を取った後で $\eta\downarrow0$ とする。
+\end{proof}
+
+\subj{代数関数と有理点の不等式}\label{sec:rat}
+\src{\vv\ Lemma 8.6, Proposition 8.7, Theorem 8.8.}
+
+\subsection{代数関数を有限個の有理関数で抑える}
+\begin{lem}\label{lem:dominate}
+代数関数の座標系 $f$ にも \eqref{eq:jac} が成り立つ。より正確には、前節で扱った
+座標系の有限リスト $\cG$ をとって
+$|J_f(x)|_v\le C_v\max_{g\in\cG}|J_g(x)|_v$
+とできる。$C_v$ は固定定数以下で、無限素点と固定有限個の素数の外で $1$ である。
+\end{lem}
+\begin{proof}
+$B=k(X_1,\ldots,X_n)$ とする。代数的な $f\ne0$ について
+$\dlog f=\sum A_i\,\dlog r_i,\ r_i\in B^\times$ という表示を有限個作り、
+場所ごとに $|A_i|_v\le C_v$ となる表示を選べることを次数 $d=[B(f):B]$ の帰納法で示す。
+$d=1$ は明らか。$P$ を最小多項式とし、$0$ と $P'$ の根の中で $f$ に最も近い
+$\alpha$ を選ぶ。$R=|f-\alpha|_v$ は $0<R\le |f|_v$ を満たす。
+$P(\alpha+T)=\sum c_iT^i$ と書けば
+\[
+ |c_i|_v R^i\le C_v|P'(f)|_vR .
+\]
+実際、$P'(f+T)=P'(f)\prod_{P'(\beta)=0}(1+T/(f-\beta))$ を積分し、
+$P(f)=0$ を使って $\alpha-f$ だけ平行移動する。有限素点では
+$\max_{1\le j\le d}|1/j|_v$ だけ失う。無限素点で係数の絶対値に $R^i$ を掛けた和を
+使えば、積に $2^{d-1}$、平行移動に $2^d$ で足りる。関数体での微分により
+\[
+ \dlog f=\frac{\alpha}{f}\dlog\alpha
+   -\sum_i\frac{c_i(f-\alpha)^i}{fP'(f)}\dlog c_i .
+\]
+対数の引数がゼロの項は落とす。係数は所要の範囲で、$\alpha,c_i$ はすべて
+$B$ 上次数 $<d$ の共通の体にある。選択肢は有限だから帰納できる。
+外積を展開すれば有理関数の組に帰着する。
+
+次元に関しても帰納する。一次元の有理関数は分離している。
+一般の次元では線形変換で全分子・分母を定数倍を除き最終変数 $U$ のモニック多項式にする。
+最高次斉次部の零点を有限個避ければよい。残る変数を $u$ とし、$k(u)$ の有限拡大で
+一次因子 $U-\alpha$ に分解する。異なる二根に対し $s=U-\alpha,t=U-\beta$ とおけば
+\[
+ \dlog s\wedge\dlog t=(\dlog s-\dlog t)\wedge\dlog(t-s).
+\]
+右端は基底変数だけの微分なので、反復により $U$ を含む因子が一つになる。
+その $\dd\alpha$ 部分は外積で消える。ヤコビアンは基底の代数関数の組 $\theta$ を用いた
+$J_\theta(u)/(U-\alpha)$ の整数係数和となる。
+$J_\theta$ に次元の帰納法を使い、分母は $\alpha$ を根とする元のモニック多項式 $P$ と
+補題\ref{lem:root} により $P^{(j+1)}(U)/P^{(j)}(U)$ たちで抑える。
+$P^{(j)}$ のモニック化で $U$ を置換してから基底の変換をすれば、この積を実現できる。
+零である外積を捨て、すべての有限個の候補をとる。最初の線形変換による行列式は
+比較の両辺に同じく掛かる。$\sum_v\log C_v=O(1)$ なので \eqref{eq:jac} が従う。
+\end{proof}
+
+\subsection{小さい係数体上での評価}
+\begin{prop}\label{prop:rat-k}
+$Z/k$ は滑らかな射影幾何学的整多様体、$D$ は被約 SNC 因子とする。
+$z\in Z(L)$ が $k$ 上 generic、すなわち $k$ 上のどの真閉集合も避けるなら
+\[
+ \htw_{K_Z+D}(z)\le\nw^{(1)}_{\Q}(D,z).
+\]
+下付きの $\Q$ は、各項で有理数の素点を数えるという意味である。
+\end{prop}
+\begin{proof}
+零次元は明らか。$V\subset Z\setminus D$ 上でエタール座標 $X_1,\ldots,X_n$ をとり、
+$x=X(z)$、$\xi=\dd X_1\wedge\cdots\wedge\dd X_n$ とする。
+$k(Z)/k(X)$ は有限分離拡大である。$F=K_Z+D$ の局所枠を対数微分の外積
+$J_i\xi$ で与える有限開被覆がある。実際、境界の局所方程式の微分を座標の一部とし、
+残余は適当な関数の微分で補い、定数を加えて単元にしてから対数微分にすればよい。
+被覆を射影空間の標準的な主開集合で細分し、次数をそろえた高い冪で極を払うと、
+ある $A$ の生成列 $c_i$ と $A\otimes F$ の生成列 $c_iJ_i\xi$ が得られる。
+従って
+\[
+ h_F(z)=\sum_v\log R_v+o(H),\qquad
+ R_v=\frac{\max_i|c_i(z)J_i(z)|_v}{\max_i|c_i(z)|_v}
+ \le\max_i|J_i(z)|_v.
+\]
+良い素点で $\xi(z)=a$ 倍の整な枠と書くと $R_p=|a|_p^{-1}$。
+特に還元が $V$ にあれば $R_p=1$。
+
+$S$ に無限素点、悪い素数、$V$ の外に還元する良い素数を入れる。
+$Z\setminus V$ は固定有効因子に含まれるから補題\ref{lem:height} により $s(S)=\Ow(H)$。
+余分に数えた $(Z\setminus V)\setminus D$ を滑らかな局所閉集合に有限成層する。
+各層の近傍で層上消える関数 $g$ と単元 $u_2,\ldots,u_n$ をとり
+$\dd g\wedge\dlog u_2\wedge\cdots\wedge\dlog u_n$ を $F$ の枠にできる。
+これは余法束の完全列による。有限個で覆い、$(g,u_2,\ldots,u_n)$ をリストに加える。
+それらのデータも拡げて悪い素数を調整する。余分な良い素点 $p$ では、ある追加の組で
+$|J|_p=R_p/|g(z)|_p\ge pR_p$。その集合を $S_0$ とすると
+\[
+ h_F(z)+s(S_0)\leH s(S)
+ \eqH N^{(1)}_\Q(D,z)+s(S_0)
+\]
+となる。ここで最初の不等式は補題\ref{lem:dominate} と \eqref{eq:jac} による。
+余分な素点の分を消せばよい。
+\end{proof}
+
+\subsection{係数を微分して失った次元を回復する}
+\begin{thm}[有理点]\label{thm:rat}
+$\Q$ 上滑らかな射影幾何学的整多様体 $Y$ と被約 SNC 因子 $E$ に対し、
+$y\in Y(L)$ が $\Q$ 上 generic なら
+$\htw_{K_Y+E}(y)\le\nw^{(1)}_{\Q}(E,y)$。
+\end{thm}
+\begin{proof}
+$Y_k$ 内の $y$ の閉包を被約構造で $W$ とする。
+$k$ は $L$ の中で相対代数閉だから $W$ は幾何学的整である。
+解消と主イデアル化 \cite{Kol} により滑らかな射影モデル
+$Z\to W$ と $\pi:Z\to Y_k$, $D=(\pi^{-1}E)_{\red}$ をとり $D$ を SNC とする。
+$y$ の持ち上げ $z$ は $k$ 上 generic である。
+$a=\dim Y$, $b=\dim Z$ とする。$b<a$ でも
+\begin{equation}\label{eq:dcoeff}
+ \pi^*(K_Y+E)\longrightarrow K_Z+D
+\end{equation}
+という非零準同型が存在することが要点である。
+
+データを $\Q$ 上有限生成の部分体 $k_0\subset k$ に降ろして $Z_0,D_0$ と書く。
+$Z_0\to Y$ は $y$ が経由するため $\Q$ 上優越的である。対数微分の列
+\[
+ 0\longrightarrow\Omega^1_{k_0/\Q}\otimes\cO_{Z_0}
+ \longrightarrow\Omega^1_{Z_0/\Q}(\log D_0)
+ \longrightarrow\Omega^1_{Z_0/k_0}(\log D_0)\longrightarrow0
+\]
+は境界に適合するエタール座標と分離超越基底から従う。
+$Y$ から引き戻した対数微分は中央項に正則に入る。
+各境界方程式の引き戻しが単元と境界の単項式の積だからである。
+像の生成点での階数は分離性により $a$、右への射影の階数は像への生成有限性により $b$。
+$a$ 次外積を、相対因子が $b$ 個の商
+$(K_{Z_0}+D_0)\otimes_{k_0}\bigwedge^{a-b}\Omega^1_{k_0/\Q}$
+へ射影する。右に基底を与える $b$ 本と、像と左項との交わりの基底をとれば
+この射影の非消滅が分かる。定数ベクトル空間への成分を一つ選び $k$ に戻すと
+\eqref{eq:dcoeff} を得る。
+
+この写像の零因子は有効で $z$ はその外にある。従って
+$\htw_{K_Y+E}(y)\le\htw_{K_Z+D}(z)$。
+$D$ と $\pi^*E$ は台が一致するので切断計数は等しい。命題\ref{prop:rat-k} を適用する。
+\end{proof}
+
+\subj{余接部分層の次数と留数の台}\label{sec:slopes}
+\src{\vv\ \S9. 定理\ref{thm:rat} の最高次の評価を一次の評価に変える。}
+
+$Z/\Q$ は正次元の滑らかな射影幾何学的整多様体、$B$ は被約 SNC 因子、
+$b\in Z(L)$ は $\Q$ 上 generic とする。幾何的成分を $B_j$ と書く。
+幾何的直線束 $M$ に対して
+\begin{equation}\label{eq:aclass}
+ \alpha\cdot M=\htw_M(b),\qquad \beta_j=\nw^{(1)}(B_j,b)
+\end{equation}
+とおく。評価体にはデータを定義する固定数体を使う。
+$b$ は有理点の列なのでこれらの値は Galois 不変である。
+固定された幾何的な真の閉集合の共役の和集合も真であり、$b$ は幾何的にも generic である。
+
+$\alpha$ は $N_1(Z_{\ol\Q})_{\R}$ の可動類である。実際、補題\ref{lem:height} で
+加法性、有効因子上の非負性、$0\le\beta_j\le\alpha\cdot B_j$ が分かる。
+数値的に自明な $M$ と豊富な $A$ に対して、すべての整数 $m$ で $A+mM$ は豊富だから
+$\alpha\cdot M=0$。有限次元の数値類空間上の汎関数となり、擬有効錐上で非負である。
+以下ではこの双対錐を可動錐と呼ぶ。
+
+\begin{thm}[留数がある成分だけを数える]\label{thm:slope}
+$\Q$ 上の任意の非零連接部分層 $\cG\subset\Omega^1_Z(\log B)$ について、
+$\cG$ から $B_j$ への留数が生成点で非零となる添字の集合を $J$ とすれば
+\begin{equation}\label{eq:residue-bound}
+ \alpha\cdot\det\cG\le\sum_{j\in J}\beta_j .
+\end{equation}
+ここで $\det\cG=(\bigwedge^{\rank\cG}\cG)^{\vee\vee}$。
+特に直線束 $M$ からの非零写像なら左辺を $\htw_M(b)$ としてよい。
+\end{thm}
+
+\begin{proof}
+$B_J=\sum_{j\in J}B_j$ は $\Q$ 上定義される。除いた成分への留数は
+$\cO_{B_j}$ に値をとり生成点で零なので恒等的に零である。留数完全列より
+$\cG\subset P=\Omega^1_Z(\log B_J)$。この段階で境界を減らしておく。
+
+\step{非負の傾きの部分}
+次数 $\deg Q=\alpha\cdot\det Q$、傾き $\mu(Q)=\deg Q/\rank Q$ を使う。
+Greb--Kebekus--Peternell \cite[Prop.~2.23, Cor.~2.27, Thm.~4.2]{GKP} により、
+可動錐の境界上でも捩れなし層の Harder--Narasimhan 濾過があり、最大傾きは
+反射的テンソル積で加法的である。双対では最大と最小の符号が反転して交換される。
+これは余次元一での飽和部分層と捩れなし商の双対性による。よって最小傾きも加法的である。
+$\mu_{\min}(U)>\mu_{\max}(V)$ なら $U\to V$ は零である。像が商でも部分層でも
+あるからである。
+
+これらの複素数上の結果を適用する際には次の降下を使う。$\ol\Q\subset\C$ の拡大で
+数値類と有効錐は変わらない。直線束や非零切断を有限型の連結族に拡げて特殊化する。
+数値的自明性の保存にはテスト曲線を平坦族に拡げる。同様に、固定した層の飽和部分層の
+階数と行列式の数値類の組も変わらない。包含と商を拡げ、底を縮めて滑らか整とし、
+平坦性と各ファイバーでの商の捩れなし性を確保して特殊化する。
+行列式は局所自由分解を使えば比較できる。従って傾きの極値も変わらず、
+最大傾きで最大階数の飽和部分層の一意性から濾過が順次 $\ol\Q$ に降りる。
+$\alpha$ の Galois 不変性からさらに $\Q$ に降りる。
+
+\eqref{eq:residue-bound} に反すると仮定する。$P$ の濾過のうち
+傾きが $0$ 以上の因子をすべて集めた項を $\cH$ とすると
+\begin{equation}\label{eq:hndeg}
+ \deg\cH\ge\deg\cG>\sum_{j\in J}\beta_j .
+\end{equation}
+実際 $\cG$ の $P/\cH$ での像は次数が非正で、
+$\cH/(\cH\cap\cG)$ は捩れなし商の次数も余次元一の捩れの寄与も非負である。
+傾き $0$ を含めたので $P/\cH\ne0$ ならその最大傾きは真に負である。
+
+\step{有理第一積分}
+$r=\rank\cH>0$ とする。生成点で $\cH$ が $r$ 本の有理関数の微分で張られることを示す。
+$r=\dim Z$ なら超越基底でよい。そうでなければ
+$\cF_0=(P/\cH)^\vee\subset P^\vee=T_Z(-\log B_J)$ とする。
+$\mu_{\min}(\cF_0)>0$ であり $P^\vee/\cF_0\hookrightarrow\cH^\vee$ は最大傾きが非正。
+対数ベクトル場の Lie 括弧を $\cF_0$ で割ると
+$\cF_0\otimes\cF_0\to P^\vee/\cF_0$ は $\cO_Z$ 線形である。
+余次元二を除いて反射化し、傾きによりこの写像は零。
+$T_Z$ での飽和 $\cF$ も生成点で括弧に閉じ、従って葉層である。
+その任意の正階数の捩れなし商における $\cF_0$ の像は同階数であり、像から商に移ると
+行列式に有効因子が加わる。よって $\mu_{\min}(\cF)>0$ が保たれる。
+
+Campana--Păun \cite[Thm.~1.1]{CP} により $\cF_\C$ は代数的に可積分である。
+一般の葉の閉包に対応する Hilbert スキームの点を集めて閉包をとる。
+Hilbert 多項式は可算個で $\C$ は非可算だから、ある既約成分上の普遍族が
+$Z_\C$ を支配する。一般のメンバーは階数 $\rank\cF$ の次元を持つ整多様体で、
+相対滑らかな部分で葉層の正則点における接触条件は閉条件である。
+その点を通る局所葉の一意性により、そこで滑らかなそのようなメンバーは一つしかない。
+従って普遍族の支配成分からの評価射は生成点で一対一、標数零だから双有理である。
+パラメータ空間の超越基底が $r$ 本の独立な有理第一積分を与える。
+
+分子・分母の次数を固定すれば、有理ベクトル場による零化条件と微分の独立性は
+構成可能条件であり、$\ol\Q$ 上にも解がある。有限定数拡大の基底で各解を展開する。
+幾何学的整性から基底は $\Q(Z)$ 上も独立なので各係数関数も第一積分である。
+その微分から独立な $r$ 本を選ぶと、求める $Z\dashrightarrow\PP^r$ を $\Q$ 上で得る。
+
+\step{トロイダル化で増える境界}
+グラフを解消し $B_J$ の逆像を指定して、$\Q$ 上での弱トロイダル化
+\cite[Thm.~1.1]{ADK} を使う。滑らかな射影修正 $\psi:Z'\to Z$, $Y\to\PP^r$ と
+SNC 境界 $B',E$、優越的トロイダル射 $g:(Z',B')\to(Y,E)$ が得られ、
+$\psi^{-1}B_J\subset B'$ が台について成り立つ。
+\[
+ g^*\Omega^1_Y(\log E)\longrightarrow\Omega^1_{Z'}(\log B')
+\]
+は部分束の包含である。幾何的完備局所チャートで可逆なトーラス座標も含めると、
+対数微分の行列は整数の指数行列である。優越性と標数零により階数 $r$ の小行列式が
+単元となる。完備化の忠実平坦性から商は局所自由である。
+
+$\det\cH\to\bigwedge^r P$ は反射性で延長できる。その対数引き戻しは第一積分の性質から
+生成点で上記部分束の行列式に入り、商が局所自由だから至るところで入る。よって
+\begin{equation}\label{eq:u-support}
+ u:\psi^*\det\cH\longrightarrow g^*(K_Y+E),\quad
+ V=\Div(u),\qquad g^{-1}E\subset\psi^{-1}B_J\cup\Supp V .
+\end{equation}
+最後の包含を確かめる。$g^{-1}E$ の点で、像を通る境界の局所方程式の対数微分を
+引き戻せば、ある枝で正の消滅次数を留数に持つ。従ってこの $r$ 次元部分空間は
+通常微分の像 $A$ に含まれない。その行列式直線は $\bigwedge^r A$ と零でしか交わらない。
+一方、$\psi^{-1}B_J$ の外で $\det\cH$ から来る像は $\bigwedge^r A$ に入るので、
+この点で $u$ は消える。
+
+$b$ の持ち上げ $b'$ と像 $y=g(b')$ はいずれも generic で高さ $\Ow(H)$ である。
+定理\ref{thm:rat}、\eqref{eq:u-support} と補題\ref{lem:height} から
+\[
+ \deg\cH+\htw_V(b')=\htw_{K_Y+E}(y)
+ \le\nw^{(1)}(E,y)
+ \le\sum_{j\in J}\beta_j+\htw_V(b').
+\]
+増えた接触は $V$ の零点で少なくとも一回払える。両辺から同じ項を消せば
+\eqref{eq:hndeg} に矛盾する。直線束の場合は像が元の直線束と同型である。
+\end{proof}
+
+\subj{一方向だけ分母を許す接ベクトル}\label{sec:vectors}
+\src{\vv\ \S\S10.1--10.4. 有理点上で局所条件を格子にし、その双対格子の最短ベクトルを評価する。}
+
+$(X,D)/K$ を滑らかな射影幾何学的整多様体と被約 SNC 因子とし、
+$B=\Omega^1_{X/K}(\log D)$, $T=B^\vee$, $n=\dim X$ とおく。
+$x\notin D$, $F=K(x)$, $[F:K]\le b$ とする。相対 SNC の滑らかな固有モデルを用意し、
+全ての上の場所でモデルが良く、$K$ で不分岐で $p>b[K:\Q]$ であるような
+余有限個の有理素数を良いと呼ぶ。後の生成切断の条件も課す。
+$w\mid p$ で点を延長して得る格子を $B_w^0,T_w^0$ とする。
+
+\subsection{分岐を覚えた Euler ベクトル}
+$R=\cO_{F_w}$, $e=e_w=e(w/p)$ とする。$F_w/\Q_p$ は馴分岐である。
+有限不分岐拡大 $R'/R$ 後に $\pi^e=p$ となる素元がある。
+実際、任意の素元の $e$ 乗と $p$ の比の単元の $e$ 乗根を、剰余体の拡大と
+Hensel の補題でとればよい。$\kappa'$ を剰余体として
+\begin{equation}\label{eq:eulerdef}
+ R'/pR'=\kappa'[\pi]/(\pi^e),\qquad
+ \partial=\frac{\pi}{e}\frac{\dd}{\dd\pi},\qquad
+ \partial\log(\pi^m u)=\frac{m}{e}+\frac{\partial u}{\bar u}
+ \quad(u\in R'^\times)
+\end{equation}
+とおく。バーは $p$ を法とする像である。$e>1$ のときは冪零元を残すことに注意する。
+$\dd f$ に $\partial(f(x))$、境界の方程式 $t$ の $\dlog t$ に
+$\partial\log(t(x))$ を対応させる。
+
+\begin{lem}\label{lem:euler}
+この規則は $\theta_w\in T_w^0/pT_w^0$ を定める。不分岐な底の上で、補集合を
+特殊ファイバーも含めて補集合に写す対の射と可換で、馴分岐拡大とも可換である。
+エタール局所の正規交叉にも使える。極大イデアルまで落とすと、局所的な各枝 $a$ の
+接触次数 $n_{a,w}$ を用いて
+\begin{equation}\label{eq:euler}
+ \theta_w\bmod\mathfrak m_w=\frac1{e_w}\sum_a n_{a,w}\res_a .
+\end{equation}
+通常の接空間での像は極大イデアルを法として零である。
+\end{lem}
+\begin{proof}
+$\partial$ は $(\pi^e)$ を保ち不分岐な係数を殺す。$\partial\log$ は積を和に写し、
+$\partial f=\bar f\,\partial\log f$ なので対数微分の関係式と単元倍による変更を保つ。
+絶対分岐指数 $e'$ の馴分岐拡大で $\rho^{e'}=p$ とすれば
+$\pi=\zeta\rho^{e'/e}$ で $\zeta$ は不分岐な根である。代入で二つの操作の整合性が分かる。
+$e'=e$ の場合により選択に依存せず、不分岐 Galois 降下で $R/pR$ 上定まる。
+エタール座標には不分岐拡大後に離散付値環の点が持ち上がり、二つの選択は
+ファイバー積で比較できる。対の射では局所方程式の引き戻しが境界の単項式と単元の積なので
+積の公式が使える。最後に $\partial R'$ は極大イデアルの像に入る。
+\end{proof}
+
+\subsection{ノルムと高さの符号}
+十分正な $P$ を選び、$P$, $B\otimes P$, $T\otimes P$ をそれぞれ
+$(a_j)$, $(s_i)$, $(t_i)$ で生成する。良い素数ではモデルでも生成させる。
+$P$ の共通の枠を使い、$v\in T_x$, $q\in\bigwedge^l B_x$ に対して
+\begin{equation}\label{eq:norms}
+ \|v\|_w=\frac{\max_i|s_i(v)|_w}{\max_j|a_j|_w},\qquad
+ \|q\|_w=\frac{\max_I|q(t_{i_1},\ldots,t_{i_l})|_w}{(\max_j|a_j|_w)^l}
+\end{equation}
+とおく。良い素点では単位球はモデル格子である。残りの有限素点では第一の単位球を
+$T_w^0$ と書く。
+
+\begin{lem}\label{lem:norms}
+$\Gr_X(l,B)$ 上の普遍部分束の行列式を $M_l$ とする。
+有限拡大上でも、$l$ 次元部分空間 $W\subset B_x$, $0\ne q\in\det W$ に対して
+\begin{equation}\label{eq:hnorm}
+ h_{M_l}(x,W)=-\sum_w n_w\log\|q\|_w+O(1).
+\end{equation}
+$n_w$ は \eqref{eq:weights} の規約である。$w\mid v$ として
+$|q(v_1,\ldots,v_l)|_w\le C_v\|q\|_w\prod_i\|v_i\|_w$、
+$l=1$ のノルムは接ノルムの双対に一様同値で、良い素点では $C_v=1$、双対に一致する。
+
+さらに射影的な底の有限アフィン被覆と、各開集合上の有限全射チャートがあり、
+チャート上でこれらの型の束の間の正則写像が与えられたとする。行先の束は別の
+射影多様体からの引き戻しでもよい。各場所と各点で適当な開集合を選べば、その上の
+どの持ち上げについても作用素ノルムは場所だけに依存する定数以下であり、
+有限個を除く有限素点では定数を $1$ にできる。
+\end{lem}
+\begin{proof}
+$q$ の分子に使った評価は $M_l^\vee\otimes P^l$ を生成する。分母を引くと
+$-h_{M_l}$ が残る。これが負号の理由である。
+他の主張は枠との一様比較から従う。具体的には底の射影座標を最大値 $1$ に正規化し、
+被覆を同次式による標準開集合で細分する。座標の冪をこれらの式で表す零点定理の
+恒等式から、分母の絶対値が固定正数以上の開集合が一つある。
+そこで固定有限個の正則関数は有界である。有限チャート上の関数もモニック方程式の根の
+評価で有界となる。束の枠と生成小行列式を可逆にする有限細分についても、単位イデアルの
+恒等式を使い、各持ち上げで逆行列も有界な枠を選べる。これで座標最大値と両側から比較できる。
+有限個の恒等式を拡げれば、有限個の素数を除き整係数で計算できる。
+\end{proof}
+
+\begin{thm}[短い対数接ベクトル]\label{thm:short}
+$x=(x_\nu)$ は $K$ 上 generic、射影高さ $\Ow(H)$ とする。
+ほとんどすべての添字で $T_{x_\nu}$ の $F_\nu$ 基底 $v_1,\ldots,v_n$ を選べて
+\begin{enumerate}[label=(\roman*)]
+\item 全無限素点で $\max_i\log^+\|v_i\|_\sigma=o(H)$。
+\item 除外された有限素点で $v_i\in T_w^0$。各良い $p$ と各 $i$ に対して
+一つの $c_{i,p}\in\F_p$ があり、すべての $w\mid p$ で同時に
+\begin{equation}\label{eq:theta-cong}
+ pv_i\in T_w^0,\qquad pv_i\equiv c_{i,p}\theta_w\bmod pT_w^0 .
+\end{equation}
+\end{enumerate}
+\end{thm}
+ここでの generic は、各固定真閉集合を避ける添字が $\omega$ に属することをいう。
+$n=0$ では空基底を使う。まず $\Q$ 上の有理点に対して証明する。
+
+
+\subsection{双対格子が検出するもの}
+$(Y,E)/\Q$ を固定した滑らかな射影幾何学的整の組、$E$ を SNC、
+$d=\dim Y>0$、$y\in Y(L)$ を $\Q$ 上 generic とする。この組で $B,T$ の記号を使う。
+各添字で良い $p$ に対し
+\[
+ \Lambda_p=T_p^0+\Z_p p^{-1}\widetilde\theta_p,\qquad
+ \Lambda_p^\vee=\{q\in B_p^0:q(\theta_p)=0\bmod p\}
+\]
+とする。チルダは任意の持ち上げである。残りでは $T_p^0$ とその双対を使う。
+$e=1$ なので接触のない素点では $\theta_p=0$ であり、有理基底で座標格子と異なる場所は
+各添字で有限個である。共通部分をとり、中国剰余定理を使えば、指定した完備化を持つ
+全格子 $\Lambda$ が得られる。
+
+有理余接直線 $U$ の $B_p^0$ との交わりを $U_p^0$、その還元を $\bar U_p$ とする。
+$\theta_p|_{\bar U_p}\ne0$ なら $U$ が $p$ を検出すると呼び
+\[
+ N(y,U)=\sum_{p\text{ 良い、検出}}\log p
+\]
+とおく。$\Lambda_p^\vee\cap U_{\Q_p}$ は検出時には $pU_p^0$、それ以外は $U_p^0$。
+
+実素点の接ノルムの分子を Euclid ノルムに替える。変化は定数倍以内である。
+その双対ノルムでの $\Lambda^\vee$ の最短非零ベクトル $q$ の張る直線を $U$ とする。
+$q$ は原始的なので上の各交わりを生成する。従って良い $p$ での余接ノルムは
+検出時に $p^{-1}$、非検出時に $1$。他の有限素点では双対ノルムが $1$ である。
+補題\ref{lem:norms} から、逐次極小を $\lambda_i$ と書くと
+\begin{equation}\label{eq:shortest}
+ -\log\lambda_1(\Lambda^\vee)=h_{M_1}(y,U)-N(y,U)+O(1).
+\end{equation}
+転移不等式 $\lambda_d(\Lambda)\lambda_1(\Lambda^\vee)\ll_d1$ は
+Minkowski の第二定理 \cite[Ch.~VIII, \S\S4--5]{Cassels} から従う。実際、逆順に対応する極小の各積は整数値の対により
+$1$ 以上で、共体積が逆数同士なので全部の積は有界である。
+よって右辺を $o(H)$ 以下にすればよい。
+
+\subsection{動く直線と留数の打ち消し}
+$\dlog t_1-\dlog t_2$ は両枝で留数を持つが、接触次数が共に $1$ の場所を検出しない。
+定理\ref{thm:slope} から \eqref{eq:shortest} へ移るにはこの相殺も考慮する必要がある。
+
+\begin{prop}\label{prop:line}
+任意に選んだ有理直線の列 $U=U_\nu\subset B_{y_\nu}$ に対し
+$h_{M_1}(y,U)\leH N(y,U)$。
+\end{prop}
+\begin{proof}
+反するとすれば、ほとんどすべての添字で左辺の方が固定正数倍の $H$ 以上大きい。
+すると $\xi=(y,U)$ は射影高さ $\Ow(H)$ である。
+実際、$A_Y$ が豊富なら $-M_1$ の相対豊富性から $cA_Y-M_1$ は $c\gg1$ で豊富であり、
+$h_{M_1}$ は正である。従って $\xi$ は $L$ 上の点として扱える。
+その $\Q$ 上の閉包は $\Q\subset L$ の相対代数閉性から幾何学的整で $Y$ を支配する。
+
+\step{有限個の消滅条件を因子にする}
+$N\ge1$ を固定する。$E_a$ を幾何的成分とし、
+$1\le\sum n_a\le N$ の非負整数ベクトルごとに、$\bigcap_{n_a>0}E_a$ 上の直線束の空間で
+\[
+ \left.\sum_{n_a>0} n_a\res_a\right|_{M_1}=0
+\]
+という閉条件を課す。それぞれ $\xi$ の閉包には真の条件である。主イデアル化と解消で
+その閉包の滑らかな射影モデル $Z_0$ と SNC 境界 $\Delta_0$ をとり、$E$ の逆像を含め、
+各閉条件の逆像の台が境界の幾何的成分の和集合となるようにする。
+$\Q$ 上では共役なイデアルの積を主イデアル化すればよい。整な局所環で非零イデアルの
+積が可逆なら、各因子も他の因子と積の逆を使って可逆である。
+この台の性質は境界の交叉をさらにブローアップしても保たれる。
+
+得られる任意のそのようなモデルを $(Z,\Delta)$ とし、$f:Z\to Y$ を射影、$z$ を $\xi$ の
+持ち上げとする。優越性から
+$M_1|_Z\to f^*\Omega_Y^1(\log E)\to\Omega_Z^1(\log\Delta)$
+は生成点で非零である。合成の留数が生成点で非零の $\Delta_j$ の集合を $J$ と書けば
+\begin{equation}\label{eq:upst}
+ \htw_{M_1}(\xi)\le\sum_{j\in J}\nw^{(1)}(\Delta_j,z)
+\end{equation}
+が定理\ref{thm:slope} から従う。固定 Galois 拡大で全データを分解し、分岐素数、
+$p\le N$ と拡がりの悪い有限個の素数を除く。$p$ の上の重みの和は $\log p$。
+
+\step{一枝の場合}
+還元が $\Delta_j$ 一つだけに次数 $m>0$ で接するとし、
+$d_{j,a}=\ord_{\Delta_j} f^*E_a$ とする。下での次数は $n_a=md_{j,a}$。
+$j\in J$ なら $\sum d_{j,a}\res_a$ の直線への制限は生成点で非零である。
+$\sum n_a\le N$ なら、その $m$ 倍を調べる閉条件は $\Delta_j$ の生成点を含まない。
+台が成分の和集合なので、他の枝のないこの点も含まない。これらは台の包含として
+良い還元でも成り立つ。直線の延長は飽和部分加群の一意性により $\bar U_p$ に還元する。
+従って \eqref{eq:euler} により $U$ は $p$ を検出する。
+この場合の寄与の合計は正規化前で $N(y,U)$ 以下である。
+
+\step{高い接触と交叉の二つの誤差}
+$s=\dim Z$ とおく。一つの場所で高々 $s$ 成分を数えるので、下で総接触次数が
+$N$ を超える場所は $s(h_E(y)+O(1))/N$ 以下しか寄与しない。これはモデルによらない。
+
+$Z_0$ から次の操作を $M$ 周行う。周の初めの相異なる $\Q$ 上の境界成分の対を列挙し、
+その時点の狭義変換の交叉が空でなければ順にブローアップする。中心は滑らかな余次元二で
+SNC は保たれ、周の終わりに元の成分の狭義変換は互いに交わらない。同じ $\Q$ 成分内の
+幾何的成分はもとから交わらない。中心でパラメータの次数が $m_1,m_2$ なら
+例外因子の次数は $\min(m_1,m_2)$ である。古い被約境界の引き戻しは新しい被約境界と
+例外因子の和なので総次数は少なくとも $1$ 減る。一度一枝以下になれば以後の中心に
+当たらない。従って最後に交叉にある場所は毎周中心に当たり、初期次数は $M$ を超える。
+
+$z_0$ を初期の持ち上げとし、補題\ref{lem:height} と \eqref{eq:upst} を合わせると
+\[
+ \limw\frac{h_{M_1}(\xi)-N(y,U)}H
+ \le \frac{s}{N}\htw_E(y)+\frac{s}{M}\htw_{\Delta_0}(z_0).
+\]
+$N,M$ を固定してから超極限をとった。初期モデルは $N$ のみに依存するので、
+まず $M\to\infty$、次に $N\to\infty$ として矛盾を得る。
+\end{proof}
+\eqref{eq:shortest} と転移不等式を使うと $\log^+\lambda_d(\Lambda)=o(H)$。
+格子内の独立な $d$ 本をとれば、定理\ref{thm:short} の有理点の場合が示された。
+
+\subsection{局所計算の例}
+相殺とブローアップの関係を、二次元、$E=\{xy=0\}$ の場合に書いてみる。
+$q=\dlog x-\dlog y$、$x=p^m u,y=p^n v$、$u,v\in\Z_p^\times$、
+$m,n>0$ とする。もとの二つの枝での留数は $1,-1$ である。ところが
+\[
+ q(\theta_p)=m-n\pmod p .
+\]
+特に $m=n=1$ の点ではこの直線は $p$ を検出しない。各枝で留数が非零という
+条件だけで $\log p$ を二回足しても、双対格子にはその寄与はない。
+
+原点をブローアップする。$m\le n$ とし $y=xz$ のチャートをとれば、
+\[
+ q=-\dlog z,\qquad
+ \ord_p(x)=m,\qquad \ord_p(z)=n-m .
+\]
+例外因子 $x=0$ での留数は零である。$m=n$ なら $z$ は単元なので、点の当たる唯一の
+枝の留数は零となり、\eqref{eq:upst} でも数えなくなる。$m<n$ ならなお二枝に当たるが、
+総接触次数は $m+n$ から $n$ に下がる。これが交叉を繰り返しブローアップする理由である。
+たとえば $(m,n)=(2,5)$ なら、正の次数の組は
+\[
+ (2,5)\longrightarrow(2,3)\longrightarrow(2,1)
+       \longrightarrow(1,1)\longrightarrow(1,0)
+\]
+と変わる。最後の枝での留数は $2-5=-3$ である。$p>7$ ならこの留数は還元後も
+非零であり、最初の式と同じ値を一枝だけで読める。
+
+\step{動く直線があるとき}
+$q$ の代わりに $a\,\dlog x+b\,\dlog y$ をとると、
+消滅の条件は射影直線の座標 $[a:b]$ に関する $ma+nb=0$ となる。
+$m+n\le N$ と制限すれば有限個の閉条件である。これを接点と直線を一緒に
+パラメータ化する空間の上で先に主イデアル化したのが命題\ref{prop:line} の前半である。
+この例では固定された $m,n$ を使って計算したが、証明で必要なのは全素数に共通の有限回の
+修正である。そのため接触次数の大きい場所は高さで一括して評価した。
+\subj{共役点の対称積から一つの点へ}\label{sec:lift}
+\src{\vv\ \S10.5. 定理\ref{thm:short} の証明の続き。}
+
+\step{対称積の中で閉包をとる理由}
+例えば $\{\sqrt a,-\sqrt a\}$ は $\Sym^2\PP^1\simeq\PP^2$ の一本の直線上を動く。
+ラベル付きの点が各々稠密でも順序を忘れた組の閉包は小さくなり得る。
+この閉包をまず解消し、そこで有理点の結果を使う。
+
+\begin{proof}[定理\ref{thm:short} の有界次数の場合の証明]
+$\omega$ に属する添字に限り $r=[F_\nu:\Q]\le b[K:\Q]$ は一定としてよい。
+構造射を $\Spec K\to\Spec\Q$ と合成して $X_0/\Q$ を得る。
+これは滑らかな射影スキームで幾何的成分は互いに素である。
+定数拡大がエタールなので余接束は変わらない。$X_0$ 上の点は $K$ の埋め込みを含み、
+点の体はちょうど $F_\nu$ となる。
+
+各添字で $x_\nu$ の全共役 $r$ 個の順序を忘れた組は $\Sym^r X_0$ の有理点である。
+共役点の高さと固定有限商写像からその高さは $\Ow(H)$ である。
+$L$ 上の点としての $\Q$ 上の閉包は幾何学的整である。
+その滑らかな射影解消 $Y/\Q$ を、ラベルが衝突する場所、または $D$ に当たる場所の
+逆像が SNC 境界 $E$ に含まれるように選ぶ。いずれも組の生成点を含まないので、
+持ち上げ $y$ は $\Q$ 上 generic な有理点列で、高さ $\Ow(H)$ である。
+
+$Y\setminus E$ 上、ラベルを一つ選ぶ操作は次数 $r$ の有限エタール被覆を与える。
+その生成代数で $Y$ を正規化し $a:V\to Y$ とする。付随する射 $g:V\to X_0$ は
+境界にも延びる。実際、有限な加法射
+\[
+ X_0\times\Sym^{r-1}X_0\longrightarrow\Sym^r X_0
+\]
+を引き戻し、生成点の上の被覆の閉包を正規化すればよい。
+各 $y_\nu$ の上のファイバーは $\Spec F_\nu$ である。幾何点の集合は $F_\nu$ の
+埋め込みの集合であり、ラベルが相異なるので Galois 作用もこの同一視で一致する。
+
+被覆のどの幾何的成分も開集合 $Y\setminus E$ を覆い、像は $X_0$ のある幾何的成分に
+稠密である。後半が偽なら、像の閉包とその有限個の共役を合わせた $\Q$ 上の集合が
+全成分で真となる。これは各 $y_\nu$ 上のラベルの一つを含むので共役をすべて含み、
+$x$ の generic 性に反する。従って $\dim Y\ge n$、生成的滑らかさから $dg$ は各成分の
+稠密開上で階数 $n$ である。階数が落ちる場所の被覆下の像は真の閉集合なので
+ほとんどすべての $y_\nu$ はこれを避ける。
+
+$y$ で得た短い有理接ベクトルに対し $x$ を選ぶ持ち上げ $\widetilde y$ を使い
+\begin{equation}\label{eq:inverse-d}
+ T_yY\otimes_\Q F\xrightarrow{(da_{\widetilde y})^{-1}}T_{\widetilde y}V
+           \xrightarrow{dg_{\widetilde y}}T_xX_0
+\end{equation}
+を各添字で適用すれば、像は $F$ 上の接空間を張る。
+あとは共役が非常に近い場合にも逆微分を一様に扱う必要がある。
+
+\step{有限チャートで逆微分を正則にする}
+$Y$ を境界の局所方程式 $t_1,\ldots,t_s$ のあるアフィン開集合で有限被覆する。
+$N=r!$ とし各 $t_i$ の $N$ 乗根を添加する。局所パラメータ表示からこのチャートは
+正則である。引き戻した生成代数でさらに正規化する。
+各境界の生成点では対応する根の添加の分岐指数は $N$、他の根の添加はエタールである。
+ラベルの被覆の分岐指数は $r$ 以下で $N$ を割り、標数零なので
+Abhyankar の補題 \cite[Tags 09EV, 0BRM, 09E7]{Stacks} によりこの正規化は
+余次元一でエタールになる。各成分は根を添加したチャートの一成分を支配し、
+正規性と有限性から局所次元は一致する。分岐軌跡の純性 \cite[Tag 0BMB]{Stacks}
+により交叉点も含めてエタールである。
+
+この有限チャートを $C$、射を $\rho:C\to Y$, $\gamma:C\to V\to X_0$、
+$E_C=(\rho^{-1}E)_{\red}$ と書く。正規化の普遍性により $V$ への射がある。
+\[
+ \rho^*\Omega_Y^1(\log E)\xrightarrow{\ \sim\ }\Omega_C^1(\log E_C)
+              \longleftarrow\gamma^*B .
+\]
+左は $\dlog t_i=N\dlog(t_i^{1/N})$ とエタール性による。右は $D$ の逆像の台が
+$E_C$ に含まれることによる。双対をとって左を逆にすれば、内部で
+\eqref{eq:inverse-d} に一致する正則な束写像が得られる。
+指定したラベルを通るどの持ち上げでも同じ写像を評価できる。
+補題\ref{lem:norms} により全無限素点と各固定有限素点で作用素ノルムを一様に抑えられる。
+
+\step{有限素点で同じ係数が使えること}
+有限個の素数をさらに除き、チャートの有限性、被覆性、対数微分の同型、
+対の射の単項式表示をすべて拡げる。標数零のエタール射そのものを拡げるので
+正規化と還元の可換性は仮定しない。$p$ を両方の対で良い残りの素数とする。
+$w\mid p$ をとり $y$ の還元を含む開集合上で、$x$ のラベルを通る $C$ への
+持ち上げを $F_w$ の有限拡大上でとる。有限性により整数環上に延び、拡大次数には
+固定上界があるから小さな $p$ を除けば $\Q_p$ 上馴分岐である。
+
+補題\ref{lem:euler} により、この持ち上げの Euler ベクトルの $Y$ 側の像は
+$\theta_p$、$X_0$ 側の像は $\theta_w$ のスカラー拡大である。従って合同式
+\eqref{eq:theta-cong} は同じ $c_{i,p}$ で成り立つ。格子の基底を選んで元の体と
+交わらせれば $F_w$ へ降りる。係数は有理点上で選んだので $w\mid p$ に共通である。
+
+有限個の除外素数では、元の有理ベクトルは高々 $p^{-1}$ 倍の単位球にある。
+固定した正整数を一つ掛ければ全ての像をそこで整にできる。もともと $X$ で良かった
+除外素数では新しい係数を $0$ とし、他の良い素数では係数にその整数を掛ける。
+無限素点での条件は保たれる。各添字で独立な $n$ 本を選んで証明を終える。
+\end{proof}
+
+\subsection{二次拡大で逆微分を確かめる}
+上の被覆の局所模型として $t=z^2$ を考える。$t=0$ で二つのラベル $z,-z$ が
+合流する。通常微分では $\dd t=2z\,\dd z$ なので、逆微分は $1/(2z)$ を含む。
+$t=0$ を境界に入れると
+\[
+ \dlog t=2\,\dlog z,\qquad
+ t\frac{\partial}{\partial t}\longmapsto\frac12 z\frac{\partial}{\partial z}.
+\]
+$p\ne2$ なら、$z$ がどれだけ小さくてもこの写像は対数格子の中に値を持つ。
+$n=\ord_p(t)$、$w$ をラベルの定義体の上の場所とすれば
+$2\ord_w(z)=e_w n$ なので、Euler ベクトルの $\dlog z$ での評価も
+$\ord_w(z)/e_w=n/2$ となる（極大イデアルを法とする）。
+
+さらに $t=p$, $z=\sqrt p$ とし、行先では境界を付けない。$e_w=2$ で
+$R/pR=\F_p[z]/(z^2)$、$\theta_w$ の $\dd z$ での評価は $z/2$ である。
+有理点側で $p^{-1}t\,\partial/\partial t$ を許すと、像は
+\[
+ \frac{z}{2p}\frac{\partial}{\partial z}
+   =\frac{1}{2z}\frac{\partial}{\partial z}
+\]
+となる。分母の $z$ の指数は $1=e_w-1$ である。もし行先でも $z=0$ を境界にすれば、
+対数接束の枠 $z\,\partial/\partial z$ に対する係数は $1/(2p)$ で、指数は $2=e_w$。
+この差の一段が境界への接触一回に当たる。剰余体の上だけで $\theta_w$ を定めると、
+最初の $z/2$ は零になり、分岐による一段を見落とす。
+\subj{交代性と判別式の係数一}\label{sec:finish}
+\src{\vv\ \S11. 主定理には最高次だけで足りるので、任意階数の Grassmann 束を経由せずに示す。}
+
+\begin{prop}\label{prop:asymptotic}
+定理\ref{thm:short} の仮定で
+\begin{equation}\label{eq:asymp}
+ h_{K_X+D}(x)\leH N^{(1)}_{S,F}(D,x)+d(F).
+\end{equation}
+\end{prop}
+\begin{proof}
+$S_0$ の下の有理素数とモデルが揃わない素数を良い素数から除く。
+各添字で基底 $v_1,\ldots,v_n$ を定理\ref{thm:short} からとり
+$0\ne q\in\det B_x$、$a=q(v_1,\ldots,v_n)\in F^\times$ とする。
+\eqref{eq:hnorm} と積公式から
+\begin{equation}\label{eq:detprod}
+ h_{K_X+D}(x)=\sum_w n_w\log\frac{|a|_w}{\|q\|_w}+O(1).
+\end{equation}
+無限素点の寄与は上から $o(H)$、除外した有限素点では $O(1)$ である。
+
+良い $w\mid p$ で整な持ち上げ $t$ を $\theta_w$ に一つ選ぶ。
+$R=\cO_{F_w}$、$\varpi$ を素元とする。合同式から $v_i=u_i+p^{-1}\widetilde c_i t$ と
+書ける。ここで $u_i\in T_w^0$, $\widetilde c_i\in R$。外積を展開すると
+\[
+ \bigwedge_{i=1}^n v_i
+ =\bigwedge_{i=1}^n u_i+
+   p^{-1}\sum_{i=1}^n\widetilde c_i\,
+   u_1\wedge\cdots\wedge u_{i-1}\wedge t\wedge u_{i+1}\wedge\cdots\wedge u_n .
+\]
+同じ $t$ が二回入る項はすべて消えた。従って分母は高々 $\varpi^{e_w}$。
+境界と接触しないなら \eqref{eq:euler} により $t\in\varpi T_w^0$ で、
+分母は高々 $\varpi^{e_w-1}$ となる。$I_w$ を一度でも接触する指示関数とすると
+\begin{equation}\label{eq:cost}
+ n_w\log\frac{|a|_w}{\|q\|_w}
+ \le n_w\frac{e_w-1+I_w}{e_w}\log p
+ =(e_w-1)c_w+I_wc_w .
+\end{equation}
+ここで $e_w=1$ の非接触素点の寄与は非正である。
+
+馴分岐では不同イデアル（different）の指数は $e_w-1$ である。
+不分岐部分を除いて素元の Eisenstein 多項式を $f$ とすれば、
+different は $f'(\varpi)$ で生成される \cite[Ch.~III]{Serre}。
+最高次項の微分の位数が $e_w-1$、残りは $e_w$ 以上である。
+different の絶対ノルムは $|\Disc F|$ であり、除外素点の指数も非負なので
+$\sum_{w\text{ 良い}}(e_w-1)c_w\le d(F)$。
+\eqref{eq:detprod} に \eqref{eq:cost} を代入すればよい。
+\end{proof}
+
+\step{同じファイバーでの比較}
+\eqref{eq:counter} の列なら左辺の高さの上界により $d(F)$ と $N^{(1)}_{S,F}$ は
+いずれも $\Ow(H)$ である。$B_\nu$ を良い場所で分岐するか境界に接触する $w$ の集合とする。
+$s_\nu(B)\le d(F)+N^{(1)}_{S,F}$ であるから、命題\ref{prop:jointspace} を使える。
+点の座標、高さを計算する二組の生成切断列の値の比を可算体に入れる。
+$D$ の射影方程式の係数も入れる。良い有限素点で $e_w$、他で $1$ となる関数は
+次数の上界から有限個の値しかとらない。その連続延長を $e(\xi)$ とする。
+$(e_w-1)f_B$（良い素点以外では零）も \eqref{eq:envelope} のリストに加える。
+その密度は補題\ref{lem:step-size} により $e(\xi)>1$ なら $(e(\xi)-1)\gamma(\xi)$、
+それ以外なら零である。後者では $0\cdot\infty=0$ と約束する。
+従って \eqref{eq:cost} と \eqref{eq:cutoff} により
+\begin{equation}\label{eq:final-fiber}
+\begin{aligned}
+ \htw_{K_X+D}(x)
+ &\le \int_{X_\omega}\left((e(\xi)-1)\gamma(\xi)
+           +\min\{\lambda_D(x,\xi),\gamma(\xi)\}\right)\dd\mu(\xi)\\
+ &=\limw\frac{d(F)}{H}+\nw^{(1)}_{S,F}(D,x).
+\end{aligned}
+\end{equation}
+左辺は \eqref{eq:joint-height} の二つの積分の差である。$D$ が空なら $\lambda_D=0$ とする。
+右辺の等号では、除外した有限個の有理素数での不同の寄与は $O(1)$ であることを使った。
+実際、不分岐部分の上の Eisenstein 多項式の微分の各非零項は、素元に代入した位数が
+$e_w$ を法として相異なる。従って最小の位数は最高次項からの
+$e_w-1+e_w\ord_p(e_w)$ 以下である。次数は有界なので十分である。
+判別式にも境界にも次元の係数は掛からない。
+
+\Needspace{8\baselineskip}
+\begin{proof}[定理\ref{thm:marked} から主定理を導く証明]
+まず滑らかな射影幾何学的整多様体と SNC 境界、超平面束の場合、
+\eqref{eq:counter} の列に対して命題\ref{prop:asymptotic} を適用する。
+$h_0(x_\nu)/H_\nu\to1$ なので、差を $H_\nu$ で割った超極限が $\eps$ 以上となり矛盾。
+これでこの場合は、任意の正の誤差係数に対して例外集合と加法定数の存在が従った。
+
+\step{一般の固有多様体}
+次元零の場合は点が有限個である。正次元の場合、Chow の補題と解消により
+射影的な滑らかな双有理モデル $f:Y\to X$ をとり、
+$E=(f^{-1}D)_{\red}$ を SNC とする。$E$ に、$D$ に写らない例外因子は付け加えない。
+$K'$ を $K(Y)$ における $K$ の相対代数閉包とすれば $K'/K$ は有限で
+$Y/K'$ は幾何学的整である。定数拡大はエタールなので標準束は変わらない。
+同型開集合に制限し $x$ の持ち上げを $y$ とする。定数体の埋め込みもこの点で定まり
+$K'(y)=K(x)=F$、従って $[F:K']\le b$ である。必要なら $K'$ の有限個の
+埋め込みについて共役な主張を用いる。
+
+エタール局所の境界方程式を単項式と単元の積に引き戻し、最高外積をとると
+$f^*(K_X+D)\to K_Y+E$ は非零である。その零因子の像を避けて
+\[
+ h_{K_X+D}(x)\le h_{K_Y+E}(y)+O(1),\qquad
+ N^{(1)}_{S,F}(D,x)=N^{(1)}_{S',F}(E,y)+O(1).
+\]
+前者は高さの関手性と有効性、後者は固定の有限個の素数を除いて台が一致することによる。
+固有多様体の高さを別の射影修正上で表示した場合にも、共通の射影修正で比較すればよい。
+$S'$ は $S$ の上の場所を含む適当な固定有限集合である。
+
+$Y$ の超平面束を $A_0$ とすると、$f^*A$ は巨大なので Kodaira の補題で
+$m f^*A-A_0$ はある $m>0$ で有効因子と線形同値である。その台の外で
+$h_{A_0}(y)\le m h_A(x)+O(1)$。先の射影の場合を $\eps/m$ で適用すれば
+\eqref{eq:target} を得る。除いた閉集合の像と同型開集合の補集合、$D$ の和集合を
+例外とすればよい。各像は固有性と次元から真閉である。
+\end{proof}
+
+\step{定数を指定したい場合}
+正次元なら $\eps/2$ で示した後、$\eps h_A/2$ によって吸収できない点は、
+上の例外を除けば $h_{A_0}$ が有界だから Northcott により有限個である。
+それらの閉点を加えれば任意の指定定数を使える。ここでも計算手続きは得ていない。
+
+ここまで仮定した同時計数の定理\ref{thm:marked} の証明に移る。
+以下ではその証明のため、点の列を一度離れて有限行列の比較を定式化する。
+
+\subj{一つの標的を識別する有限行列の問題}\label{sec:finite}
+\src{\vv\ Theorem 3.1. ここから定理\ref{thm:marked} を証明する。}
+
+\step{積公式に反するように見える数}
+有理数体の場所 $v$ ごとに行列の成分の絶対値の最大を $\|\,\|_v$ と書く。
+二つの非零整数行列 $S_1,S_2$ の成分の最大公約数を $g_1,g_2>0$ とすると
+\[
+ \sum_v\min_{a=1,2}\log\|S_a\|_v
+ =\log\frac{\min_a\|S_a\|_\infty}{\operatorname{lcm}(g_1,g_2)} .
+\]
+無限素点で $S_1$ が小さく、有限素点で $S_2$ がよく割れれば、この量は負になる。
+例えば $S_1=(1,0)^\top$, $S_2=(0,M)^\top$ で $M>1$ なら $-\log M$ である。
+両行列に同じ非零数が成分として現れれば、積公式が負になるのを妨げる。
+以下では二つの行列が別々の行に支えられている。それでも差を多数の素数で模倣でき、
+かつある多項式で標的を識別できるなら、この負の値の大きさに制限がある。
+
+\step{三種類の素数}
+\begin{center}
+\begin{tabular}{@{}p{.15\linewidth}p{.74\linewidth}@{}}
+\toprule
+記号 & 役割と選ぶ順序\\ \midrule
+$q$ & 元の点が標点に接触する素数。重複度をまとめて共通因子を作る。\\
+$\ell$ & 整数行列の差を、より小さな補助データで高い精度まで再現する素数。\\
+$p$ & すべての整数データを固定した後、任意に大きくとる検査用の素数。\\
+\bottomrule
+\end{tabular}
+\end{center}
+同じ記号を使う局所的な別の整数も後で現れる。それぞれ導入時に定める。
+$W_s$ は長さ $s$ の $p$ 典型 Witt ベクトルで、各ベクトルの第 $j$ 座標の重みを
+$p^j$ とする。$P=p^{s-1}$ とおく。行列の合同式で「重み $u$ まで」とは、
+各成分を指定した中心からの Witt 増分で展開し、重みが $u$ 以下のすべての係数が
+一致することをいう。詳細は \Sect{sec:witt} に与える。
+
+\begin{thm}[有限行列の障害定理]\label{thm:obs}
+整数 $s\ge2$、有理数 $C_*\ge1,\ \rho>0,\ 0<\zeta\le1$ を固定する。
+次の順にパラメータをとり、「十分大」は各段階より前のものにだけ依存させる。
+\[
+ B\gg1,\qquad K\gg1,\qquad Q\ge2\ \text{任意の $2$ 冪},\qquad
+ Q^2\mid n,\ n\gg1,\qquad H_*\gg1 .
+\]
+$B,K,n$ は正整数。$K$ は以下では桁数を制御する整数である。
+任意の整数 $H_*\le T\le2H_*$ に対し
+\[
+ X=nB,\qquad b_{\mathrm{sim}}=\floor{e^{-10X}T},\qquad
+ 1\le f\le Q,\quad 1\le d\le r,\quad
+ \log r\le H_*,\quad \log(r/d)\le n
+\]
+とする。以下の $r\times d$ 整数行列を検査の対象とする。
+次の四条件は同時には成り立たない。
+
+\begin{enumerate}[label=(\roman*)]
+\item 標的 $z_*\in\Z^f$, $\|z_*\|_\infty\le\exp(2H_*/K)$ と、
+階数 $d$ で非零行の集合が互いに素な $S_1,S_2$ があり、
+\begin{equation}\label{eq:saving}
+ \log\max_a\|S_a\|_\infty\le3TH_*,
+ \qquad \sum_v\min_a\log\|S_a\|_v\le-\zeta TH_* .
+\end{equation}
+$D_*=S_1-S_2$ と書く。
+\item $*$ と異なるラベルの集合 $I$ があり、$\#I\le e^{999X}$。
+$i\in I$ ごとに $z_i\in\Z^f$ と整数行列 $D_i$ があって
+\[
+ \|z_i\|_\infty\le\exp(e^{-390X}H_*),\qquad
+ \|D_i\|_\infty\le\exp(e^{-150X}TH_*).
+\]
+ラベル間で $z_i$ の重複を許す。$D_i$ の階数は問わない。
+\item $e^{-400X}H_*\le\log\ell\le e^{-399X}H_*$ の範囲にある少なくとも
+$e^{900X}$ 個の素数 $\ell\in\cP_{\mathrm{sim}}$ と、互いに交わらない
+$I_\ell\subset I$ があり
+\begin{equation}\label{eq:sim}
+ z_i\equiv z_*\pmod{\ell^s}\ (i\in I_\ell),\qquad
+ D_*\equiv\sum_{i\in I_\ell}D_i\pmod{\ell^{b_{\mathrm{sim}}}}.
+\end{equation}
+\item 任意に大きな素数 $p\equiv1\bmod4$ に対し（すなわちそのような素数が無限にあり）、
+$W_s^f$ の座標の重み付き次数 $\le C_*TP$ の $\F_p$ 係数多項式からなる
+$d\times r$ 行列 $G$ が存在し、重み $\rho TP$ まで
+\begin{equation}\label{eq:cert}
+ GS_1\equiv I_d\ \ (z_*\text{ で}),\qquad
+ GD_i\equiv0\ \ (z_i\text{ で、全 }i\in I)
+\end{equation}
+が成り立つ。中心には整数から $W_s(\F_p)$ への環準同型を使う。
+行列 $S_a,D_i$ の成分は $p$ で還元する。
+\end{enumerate}
+\end{thm}
+
+\step{二方向からの証明}
+\Sect{sec:witt} から \Sect{sec:probes} で、\eqref{eq:joint} に反する列のうち
+一つの添字で (i)--(iv) が成立することを示す。特に $\ell$ ごとに補助ラベルは一つで足りる。
+\Sect{sec:transport} から \Sect{sec:errors} では、有限行列の仮定だけから矛盾を導く。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,box/.style={draw=ink!70,rounded corners=2pt,inner sep=5pt,align=center,font=\small,fill=ink!3},
+  arr/.style={->,semithick,draw=sea}]
+\node[box] (s) at (0,0) {標的\\$z_*,\,S_1-S_2$};
+\node[box] (h1) at (4,.9) {$\ell_1$ で模倣\\$(z_i,D_i)_{i\in I_{\ell_1}}$};
+\node[box] (h2) at (4,-.9) {$\ell_a$ で模倣\\$(z_i,D_i)_{i\in I_{\ell_a}}$};
+\node at (4,0) {$\vdots$};
+\node[box,fill=pale,draw=sea] (g) at (9,0) {一つの行列 $G$\\標的で恒等写像\\全補助ラベルで零};
+\draw[arr] (s.east)--(h1.west);\draw[arr] (s.east)--(h2.west);
+\draw[arr] (h1.east)--(g.west);\draw[arr] (h2.east)--(g.west);
+\draw[dashed,slate] (6.32,-1.65)--(6.32,1.65);
+\node[font=\small\gtfamily,text=ink] at (2.1,1.87) {固定した整数データ};
+\node[font=\small\gtfamily,text=sea] at (9,1.87) {$p$ とともに変わる};
+\end{tikzpicture}
+\end{center}
+\eqref{eq:sim} の二つの法に注意する。中心を合わせるコストの対数は $O(H_*)$、
+行列を合わせる精度の対数は $H_*^2$ のオーダーである。
+この差を生むのが Taylor 展開の余分な列である。さらに $G$ の作用を共通の入力から
+復元する際にも、この高い精度を保持することが必要になる。
+
+\subsection*{一変数の例で見る精度の差}
+整数係数多項式 $P$ と $z_*=z_\ell+a$、$a\in\ell^s\Z$ を考える。
+$P(z_\ell+U)=\sum_j c_jU^j$ と書くと、移動先での係数は
+\[
+ [U^h]P(z_*+U)=\sum_{j\ge h}\binom jh c_j a^{j-h}.
+\]
+したがって $h\le j_0$ の係数を求めるとき、$z_\ell$ で $J$ 次までの係数を
+持っていれば、$J\ge j_0$ として残りは全て $\ell^{s(J+1-j_0)}$ で割れる。
+例えば $s=2$, $J=5$, $j_0=2$ とすると、中心が $\ell^2$ を法として合同なだけで、
+二次までの係数は $\ell^8$ を法として復元できる。
+
+\Sect{sec:probes} で $J-j_0$ を $T$ に比例させ、この計算を多変数に拡げると、
+$\log\ell$ の大きさの入力から $T\log\ell$ の精度を得られる。
+ここで整数環の Taylor 係数を使うのが (iii) である。一方、(iv) の検査では
+標数 $p$ で微分の情報を残すため、同じ中心を長さ $s$ の Witt 環に写してから
+別の増分を考える。二つの増分を結ぶのは補題\ref{lem:pairing} である。
+
+\subj{Witt ベクトルを使うための準備}\label{sec:witt}
+\src{\abc\ \S\S2.1, 2.3、\vv\ \S\S3.1, 6.2. ここでは必要な公式を導く。}
+
+\subsection{桁と繰り上がり}
+$\Z/p^s\Z$ の元を $s$ 個の $\F_p$ 成分で表したい。さらに一般の標数 $p$ の環上でも
+同じ多項式で加法と乗法が書けるようにしたい。これを行うのが $W_s$ である。
+台のスキームは $\AAf^s$、座標をスロット $Z_0,\ldots,Z_{s-1}$ と呼び、$Z_0$ を
+基底スロットと呼ぶ。標数を $p$ にする前に整数係数の多項式
+\begin{equation}\label{eq:ghost}
+ w_j(Z)=Z_0^{p^j}+pZ_1^{p^{j-1}}+\cdots+p^jZ_j
+ \qquad(0\le j<s)
+\end{equation}
+を用いる。これらをゴースト成分と呼ぶ。各 $w_j$ が和・積・負号を保つように
+演算を定め、最後に演算の係数を $p$ で還元する。
+
+\begin{ex}[長さ二]
+$w_1=Z_0^p+pZ_1$ から、基底は通常の和と積で、標数 $p$ では
+\[
+ (X+Y)_1=X_1+Y_1-\sum_{a=1}^{p-1}\frac{\binom pa}{p}X_0^{p-a}Y_0^a,
+ \qquad (XY)_1=X_0^pY_1+Y_0^pX_1 .
+\]
+分数は整数で計算してから還元した。$p=2$ なら $(1,0)+(1,0)=(0,1)$。
+$\F_p$ 上の通常の座標の組に、繰り上がりを伴う環構造が入った。
+\end{ex}
+
+\step{整数係数であること}
+$C_j$ を入力のゴースト成分に演算を施したものとし、出力のスロットを $F_j$ とすると
+$p^jF_j=C_j-\sum_{i<j}p^i F_i^{p^{j-i}}$。入力変数のみを $p$ 乗する準同型を
+$\varphi$ とすれば $C_j\equiv\varphi(C_{j-1})\pmod{p^j}$。
+$F_i$ が $i<j$ で整数係数なら $\varphi(F_i)\equiv F_i^p\bmod p$。
+$p$ を法とする合同を $p^u$ 乗すれば二項定理で $p^{u+1}$ を法とする合同になる。
+従って
+\[
+ \varphi(C_{j-1})=\sum_{i<j}p^i\varphi(F_i)^{p^{j-1-i}}
+ \equiv\sum_{i<j}p^iF_i^{p^{j-i}}\pmod{p^j}
+\]
+で、帰納的に $F_j$ は整数係数である。環の恒等式はゴースト成分で確かめ、
+三角形の漸化式により多項式の恒等式として従う。重み $\deg Z_j=p^j$ を与えれば
+和と負号の第 $j$ スロットは次数 $p^j$、積では各入力について次数 $p^j$ の双斉次である。
+
+\step{整数の埋め込みと逆元}
+$[a]=(a,0,\ldots,0)$ とし、$V$ は先頭に零を挿入し最後を捨てる Verschiebung とする。
+ゴースト成分で比較すれば $X=\sum_i V^i[X_i]$ で $V$ は加法的である。標数 $p$ では
+\begin{equation}\label{eq:pure}
+ V^i[a]\,V^j[b]=V^{i+j}[a^{p^j}b^{p^i}],\qquad pX=V((X_i^p)_i).
+\end{equation}
+$i+j\ge s$ なら第一式の右辺は零。整数係数で比較すると、第一式の第 $h$ ゴースト成分は
+$h\ge i+j$ で一致し、それ未満では差は $p^{i+j}$ で割れる。第二式では差が
+$p^{h+1}X_h$ である。各 $h$ で差が $p^{h+1}$ の倍数なら上の合同の議論を使い
+スロットは順に $p$ を法として一致する。
+従って $W_s(\F_p)$ の $1$ の加法位数は $p^s$、元の数も $p^s$ なので
+$\Z/p^s\Z\simeq W_s(\F_p)$。基底が零のイデアルは $s$ 乗すると零になり、
+Witt ベクトルが単元であることは基底が単元であることと同値である。
+
+\subsection{二つの次数と二つの多項式}
+\begin{itemize}
+\item \textbf{環多項式}は Witt 環の演算で評価し、通常の次数はスロットに展開する前に測る。
+\item \textbf{スカラー多項式}は各スロットの形式多項式である。体上の関数の一致では
+代用できない。単項式の次数とエネルギーを、それぞれ各因子の
+$p^j$ と $jp^j$ の和とし、多項式では単項式ごとの上限を使う。
+\end{itemize}
+
+\begin{lem}[代入]\label{lem:energy}
+スカラー多項式の各 Witt 変数に通常次数 $\le a$ の環多項式を代入すると、
+$a\ge1$ なら次数上界は高々 $a$ 倍になり、エネルギー上界はそのまま使える。
+\end{lem}
+\begin{proof}
+次数は斉次性から従う。和の第 $j$ スロットは添字 $\le j$ の入力だけを使うから、
+エネルギーは $\le jp^j$。積は純粋なスロットの積に分配する。
+\eqref{eq:pure} の右辺のエネルギーは $p^jip^i+p^ijp^j=(i+j)p^{i+j}$ である。
+定数への特殊化は上界を増やさない。繰り返せば任意の環多項式に対して従う。
+\end{proof}
+基底変数の冪がいくら大きくなってもエネルギーは零である。
+後で高い冪を代入しても、正の添字のスロットに使える次数を別に抑えられる。
+
+\subsection{平行移動、ジェット、不変微分}
+$\kappa=\ol{\F}_p$ とし $X=(X_1,\ldots,X_m)\in W_s^m$、$\Xi$ を Witt 増分とする。
+\[
+ \partial^{[\alpha]}f(X)=[\Xi^\alpha]f(X+\Xi),\qquad
+ |\alpha|_p=\sum_{i,j}p^j\alpha_{ij}.
+\]
+$[\Xi^\alpha]$ はスロットでの係数抽出、$+$ は Witt 加法である。
+$z$ における指数 $\operatorname{ind}_z f$ は $f(z+\Xi)$ の非零単項式の最小重み
+（零なら $+\infty$）。重み $u$ までのジェットとは、重み $>u$ の単項式の生む
+イデアルで割った剰余類である。積もこの剰余環で計算できる。
+
+\begin{lem}\label{lem:jet}
+不変微分は次数を少なくとも $|\alpha|_p$ 下げ、指数を高々 $|\alpha|_p$ 下げる。
+環多項式の組 $U$ を代入すると、$U(z)$ でのジェットの一致は $z$ で同じ重みまで保たれる。
+\end{lem}
+\begin{proof}
+加法の斉次性を $f(X+\Xi)$ と $f(z+(\Xi+\Xi'))$ に用い、後者では $\Xi'$ で
+係数をとる。代入については Witt 環での差 $U(z+\Xi)-U(z)$ を環の中で展開する。
+各項は少なくとも一つの増分を含む。積の双斉次性と和の斉次性から第 $j$ スロットの
+増分での最小重みは $p^j$ 以上である。この差を増分に代入すればよい。
+\end{proof}
+長さ二の和の例で、第 $1$ スロットの通常の差には増分の重み $1$ の項もある。
+差は必ず先に Witt 環でとる。この区別は後の二種類の Taylor 展開にも効く。
+
+\subj{同時接触から補助多項式を作る}\label{sec:vanish}
+\src{\vv\ \S6. この節と次の二節で定理\ref{thm:marked} を定理\ref{thm:obs} に帰着する。}
+
+\subsection{切断で失った重複度をまとめる}
+定理\ref{thm:marked} の記号に戻る。$\nu$ は列の添字で、一般に省略する。
+$h_i=h(y_i)$、$m=2r$、$R=\sum_{q\text{ 接触}}\log q$ とする。
+\eqref{eq:joint} が破れていると仮定する。各 $y_i$ を原始整数座標で、
+各標点をそこで消える原始整数一次形式で表す。後者の係数の対数サイズは $o(H)$。
+独立性から形式の値はすべて非零とできる。
+
+各因子で形式の値の絶対値の対数の最小を $l_i$ とする。最小をとる一本を除くと、
+残りは $h_i+o(H)$ である。実際、どの二本も行列式が非零整数だから逆行列の各成分は
+$\exp(o(H))$ 以下であり、二つの値の大きい方で元の高さを回復できる。
+最小の形式を Bézout の等式でユニモジュラーな組に補い、
+座標を $(\widetilde x_{2i-1},\widetilde x_{2i})$ に変える。
+補う形式の係数の対数サイズも $o(H)$ ととれる。
+この二成分は独立性により非零で、
+$\log|\widetilde x_{2i-1}|=l_i$、$\log|\widetilde x_{2i}|\le h_i+o(H)$ である。
+
+接触素数 $q$ ごとに、各因子で値の位数 $v_i(q)$ が最大の形式を一つ選ぶ。
+最大値が零でも選び、同点の規則を固定する。他の形式の位数はその形式と選んだ形式の
+行列式の位数以下である。随伴行列を掛けると原始座標の行列式倍が得られるからである。
+全素数で捨てた重みは有限個の行列式の対数の和 $o(H)$ 以下である。よって整数の素因数分解で
+\[
+ S=\sum_{q\text{ 接触}}\sum_i v_i(q)\log q
+   =\sum_i\big((d_i-1)h_i+l_i\big)+o(H)=\Ow(H).
+\]
+仮定からある固定有理数 $c_0>0$ に対し
+\begin{equation}\label{eq:excess}
+ S-R\ge\sum_i(h_i+l_i)+c_0H
+\end{equation}
+がほとんどすべての添字で成り立つ。二因子で一回ずつ接触すれば、
+$\sum_i v_i-1=1$ という余剰がある。因子別に $1$ を引くとこれは失われる。
+
+\step{退化空間で見た余剰}
+$B_\nu$ を接触素数の和集合とする。命題\ref{prop:jointspace} で、座標と標点を含む
+可算体に対して $f_B$ と $v_i f_B$ を同時に入れられる。後者の絶対値の加重和を
+抑えるのが今示した $S=\Ow(H)$ である。対応する密度を $\ell_B,\ell_i$ とすれば
+\begin{equation}\label{eq:excess-integral}
+ \limw\frac{S-R}{H}=\int_{X_\omega}\left(\sum_i\ell_i-\ell_B\right)\,\dd\mu .
+\end{equation}
+具体的には、有限素点から来る開閉部分集合では \Sect{sec:marked} で定義した
+$\lambda_i$ を用いて
+\[
+ \ell_i=\lambda_i,\qquad
+ \ell_B=\min\{\max_i\lambda_i,\gamma\}
+\]
+となる。原始整数座標での各一次形式の付値の最大がちょうど $v_i(q)$ だからである。
+無限素点から来る部分では両密度とも零とする。
+この右辺で引くのは共通の密度一つである。各 $\ell_i$ を
+$\ell_B$ と付値の極限との積と解釈すると、$\ell_B=0$ の部分で情報を失う。
+正の余裕を持つ積分不等式を \eqref{eq:excess} の形で有限個の整数の問題に戻し、
+次の丸めを行う。
+
+\step{型の個数を固定する}
+整数 $E$ を大きく固定する。$a(q)=\max(1,\floor{\max_i v_i(q)/E})$、
+$e_i=\floor{v_i/a(q)}$ とおけば $0\le e_i\le2E$ で $\sum_i e_i\ge1$。
+選んだ各形式の番号と指数の組を型 $\lambda$ とし、形式を $M_{\lambda i}$、
+指数を $e_{\lambda i}$ と書く。あり得る型の集合は有限である。空積も許して
+\[
+ g_\lambda=\prod_{q\text{ が型 }\lambda}q^{a(q)},\quad
+ d_\lambda^*=\sum_i e_{\lambda i},\qquad
+ g_\lambda^{e_{\lambda i}}\mid M_{\lambda i}(\widetilde x).
+\]
+$g_\lambda$ は互いに素、$\sum_\lambda\log g_\lambda\le S$。丸めで失う量について
+\begin{equation}\label{eq:round}
+ \sum_\lambda(d_\lambda^*-1)\log g_\lambda
+ \ge S-R-\frac{r+1}E S .
+\end{equation}
+実際 $a=1$ なら損失は零。$a>1$ なら一素数での係数の損失は
+$\sum_i(v_i-ae_i)+a-1\le(r+1)a\le(r+1)\max_i v_i/E$。
+
+\step{整数座標をすべて独立にする}
+\eqref{eq:round} の誤差を $c_0H/4$ 以下にし、$2r\eta<c_0/4$ の有理数 $\eta>0$ をとる。
+補題\ref{lem:avoid} を $\eta/2$ で順次適用し、
+$1\le t_i\le\exp(\eta H)$ を $k(\widetilde x)$ 上代数的独立に選ぶ。
+第 $i$ 対に $t_i$ を掛けた $m$ 個の整数を $x_j$ とする。
+比は $k$ 上の一次分数変換の後の $y_i$ であり、第一成分 $t_i\widetilde x_{2i-1}$ たちは
+$k(\widetilde x)$ 上独立だから、$m$ 個の $x_j$ は $k$ 上代数的独立である。
+非零整数列 $u$ の重みを $w_u=\limw H^{-1}\log|u|$ と書く。
+座標の対数サイズの総増加は高々 $2r\eta H$。従って
+\begin{equation}\label{eq:P1}
+ g_\lambda^{e_{\lambda i}}\mid M_{\lambda i}(x),\qquad
+ \sum_\lambda(d_\lambda^*-1)w_{g_\lambda}>\sum_{j=1}^m w_{x_j}.
+\end{equation}
+左の整除関係は各添字の整数についてであり、右の数は通常の実数である。
+以後の厳密な大小関係には必要に応じて固定した有理数で上下から近似する。
+
+\subsection{共通因子に一つの Witt 変数を割り当てる}
+型ごとに第 $i$ 対をユニモジュラーな Witt 座標
+$(U_i,V_i)$, $U_i=M_{\lambda i}(X)$ に変える。
+整数係数には整数から Witt 環への写像を使う。
+$U_i=G^{e_{\lambda i}}Y_i$ と代入する際、$G$ はその型の全因子に共通とする。
+
+\begin{lem}[同時整除]\label{lem:sim-div}
+十分小さい固定有理数 $\varepsilon_0>0$、次に十分大きい整数 $s$、次に十分大きい整数
+$A$ を選び
+\[
+ b_\lambda=\max(0,\floor{(d_\lambda^*-1-\varepsilon_0)A}),\qquad D=AP
+\]
+とすれば
+\begin{equation}\label{eq:gain}
+ \sum_\lambda b_\lambda w_{g_\lambda}>(1+\varepsilon_0)A\sum_j w_{x_j}.
+\end{equation}
+十分大きい各素数 $p$ に対し、総次数 $\le(m+1)D$、各 Witt 変数での次数
+$\le(1+\varepsilon_0)D$ の非零スカラー多項式 $f(X)$ が $\kappa$ 上存在し、次を満たす。
+$|\alpha|_p\le2msP$ の $\partial^{[\alpha]}f$ を元の座標で作り、
+各型の座標に変えて $U_i=G^{e_{\lambda i}}Y_i+\Delta_i$ とおく。
+$\Delta$ の重み $\le P$ の各係数は、$G,Y,V$ のスロットの多項式として
+$G_0^{b_\lambda P}$ で割れる。
+\end{lem}
+
+\begin{proof}
+\eqref{eq:gain} は \eqref{eq:P1} の厳密不等式と $b_\lambda/A\ge d_\lambda^*-1-\varepsilon_0-1/A$
+から従う。$0<\tau<1$ を $m\tau\le\varepsilon_0$、
+$\tau d_\lambda^*+\tau/(4m)<\varepsilon_0/2$ が全型で成り立つように固定する。
+\[
+ s'=s-1,\qquad u=\sum_{j=1}^{s'}j^{-1},\qquad a_0=ms'+1,\qquad \Lambda=a_0/u .
+\]
+次数 $\le(m+\tau)D$、エネルギー $\le\Lambda D$ の単項式で張られる空間を $\cV$ とする。
+
+\step{正の添字のスロットの集中}
+エネルギーの上界だけを満たす正の添字の部分の個数を $N_+$ とする。指数 $I_{ij}$ を
+\[
+ t_{ij}=jp^j I_{ij}/D,\qquad t_{ij}\ge0,\quad\sum_{i,j}t_{ij}\le\Lambda,\qquad
+ Z_i=\sum_{j=1}^{s'}t_{ij}/j
+\]
+に移す。$Z_i$ は第 $i$ 変数での正のスロットの次数を $D$ で割った量である。
+全 $i$ で $|Z_i-1|\le\tau/(4m)$ となるものを典型的と呼ぶ。
+単体の一様体積では、余白も含め $\Lambda$ で割った $a_0$ 個の重心座標の二次モーメントは
+$(1+\delta_{ab})/(a_0(a_0+1))$ である（単体上の単項式の積分）。従って
+\[
+ \mathbb E Z_i=1,\qquad
+ \operatorname{Var} Z_i=
+ \frac{a_0\sum_{j=1}^{s'}j^{-2}-u^2}{(a_0+1)u^2}<\frac{2}{u^2}.
+\]
+各格子点から正方向に一刻みの直方体を貼る。体積は等しく内部は互いに素で、単体を覆い、
+各刻みは $s'/A$ 以下なので $\Lambda+\delta$ の単体に収まる。
+ここで $\delta=m(s')^2/A$。セル内に動き $\Lambda/(\Lambda+\delta)$ 倍しても
+$Z_i$ の変化は高々 $2\delta$。$2\delta<\tau/(8m)$ のとき、非典型の格子点の割合は
+体積比と Chebyshev の不等式から
+\[
+ \gamma\le(1+\delta/\Lambda)^{ms'}\,m(8m/\tau)^2\,2/u^2 .
+\]
+$s$ を大きくしてから $A$ を大きくすれば、$p$ に一様にいくらでも小さくなる。
+少なくとも半数の典型部分には各基底指数を独立に $\tau D/(2m)$ まで付けられるから
+\begin{equation}\label{eq:dimaux}
+ \dim\cV\ge \tfrac12(\tau/(2m))^m D^m N_+ .
+\end{equation}
+
+\step{同じ次元の空間で条件を課す}
+$f\in\cV$ の以下の各表示で、非典型の正の部分を持つ全係数を零にする。
+\begin{enumerate}[label=(\roman*)]
+\item 元の座標、および各型の組の座標での表示。
+\item 型ごとに $e_{\lambda i_0}>0$ の $i_0$ をとり、$U_i=G^{e_{\lambda i}}Y_i$ を代入して
+$Y_{i_0}=1$ とした表示。
+\end{enumerate}
+(ii) の変数は $G$ と $r-1$ 個の $Y_i$ と $r$ 個の $V_i$、計 $m$ 個である。
+補題\ref{lem:energy} によりエネルギー上界は保たれ、総次数は
+$C_0D$, $C_0=(2E+1)(m+1)$ 以下。各表示の線形条件は高々
+$\gamma N_+(C_0D+1)^m$ 本。表示の総数は $s,A$ の前に固定したから
+\eqref{eq:dimaux} より少なくでき、非零解がとれる。
+
+(i) の各変数の次数は少なくとも $(1-\tau)D$、総次数から高々 $(1+m\tau)D$ である。
+(ii) の $G$ 次数は双斉次性により $(1-\tau)d_\lambda^*D$ 以上。
+正のスロットの寄与は $(1+\tau/(4m))D$ 以下なので、$G_0$ の指数は少なくとも
+\[
+ \big((1-\tau)d_\lambda^*-1-\tau/(4m)\big)D
+ \ge(d_\lambda^*-1-\varepsilon_0/2)D .
+\]
+ここで引かれる $1$ は共通の $G$ の正のスロット一組の分である。
+
+\step{変数を戻し、二つの増分を扱う}
+$Y_{i_0}$ を単元に特殊化する。$p>2E$ なら基底での $e_{\lambda i_0}$ 乗根を
+冪零イデアルに沿って持ち上げ、Witt 環内で根 $v$ をとれる。
+(ii) で $G$ を $Gv$、他の $Y_i$ を $v^{-e_{\lambda i}}Y_i$ に替える。
+$G_0$ は単元倍されるだけなので整除性が保たれる。単元の集合は稠密だから
+$Y_{i_0}$ を不定元に戻せる。
+
+$c=[G_0]^{2E+s}$ とし $N'=G-[G_0]$ とおく。$(N')^s=0$ なので
+$(G-N')^{2E+s}$ を展開すると各 $i$ で $c=G^{e_{\lambda i}}W_i$ と多項式で書ける。
+$f(X+\Xi)$ に補題の代入を施し、$\Xi,\Delta$ をそれぞれ $c\Xi,c\Delta$ に置き換える。
+各対の第一座標は
+\[
+ G^{e_{\lambda i}}\big(Y_i+W_i(\Delta_i+M_{\lambda i}(\Xi))\big)
+\]
+となるので上の整除性が使える。$c$ の乗算は第 $j$ スロットを
+$G_0^{(2E+s)p^j}$ 倍する。$\Xi^\alpha\Delta^\beta$ の係数でスケールを元に戻すとき
+失う指数は高々 $(2E+s)(2ms+1)P$。$A$ を十分大きくすれば $\varepsilon_0D/2$ 以下である。
+\end{proof}
+
+
+\subsection{正のスロットを消し、基底だけの恒等式を残す}
+非零の補助多項式を得ても、標的で必要なジェットが非零とは限らない。
+そこで、消滅を検出する基底だけの方程式を得る。同時に、この方程式が許された微分の
+イデアルに入ることを乗数の次数も含めて記録する。
+
+\begin{lem}[微分イデアルでの消去]\label{lem:eliminate}
+$s,m,a\ge1$ を固定する。$P=p^{s-1}$ とし、$m$ 個の Witt 変数の
+次数 $\le aP$ の非零スカラー多項式 $f$ をとる。
+$J_*=m(s-1)$, $a_0=a$, $a_{j+1}=a_j(1+a_j)$ とおく。
+十分大きい $p$ に対し、基底スロットの組を $X_0$ と書けば
+\begin{equation}\label{eq:el}
+ B_{\mathrm{el}}(X_0^P)
+ =\sum_{|\alpha|_p\le2msP} R_\alpha(X)\partial^{[\alpha]}f(X),
+ \quad B_{\mathrm{el}}\ne0
+\end{equation}
+となる多項式が存在する。冪は成分ごとであり、
+$\deg B_{\mathrm{el}}\le a_{J_*}$（通常次数）、
+$\deg R_\alpha\le(J_*+\sum_{j=1}^{J_*}a_j)P$ とできる。
+\end{lem}
+\begin{proof}
+微分の線形結合について微分の重みの最大と乗数の次数の最大を追う。
+重み $w$ の不変微分を施すと前者は高々 $w$ だけ増え、後者は増えない。
+積の公式は係数抽出から、合成の公式は $f(X+(\Xi+\Xi'))$ における加法の斉次性から従う。
+すなわち重み $u,v$ の二つの微分の合成は重み $u+v$ の微分の定数係数線形結合である。
+
+長さ $s$ に関する帰納法を使う。$s=1$ では $B_{\mathrm{el}}=f$ でよい。
+以後 $s\ge2$ とする。
+
+\step{最後のスロット一つを行列式で消す}
+ある一変数の最後のスロットを $Y$、その一つ前のスロットの増分の一次係数をとる
+微分を $\mathfrak D$ とすると
+$\mathfrak D^p=\partial_Y$ が成り立つ。両者は不変な導分である。前者には標数 $p$ の
+Leibniz 公式を使う。最後の二つだけに支えられた部分群の座標を $z,Y$ とすると、
+長さ二の公式から $\mathfrak D=\partial_z-z^{p-1}\partial_Y$ である。
+その $p$ 乗は $z$ を零、$Y$ を $-(p-1)!=1$ に送る。他の座標はこの平行移動で不変。
+従って原点で一致し、不変性から全体で一致する。
+
+現在の多項式を $F$（初期値 $f$）とし、その次数が $\le a_jP$ とする。
+$d=\deg_Y F\le a_j$、$p>d$ とする。$Y$ 以外のスロットの有理関数体を $K_1$ とすると
+$F,\mathfrak DF,\ldots,\mathfrak D^dF$ は $K_1[Y]_{\le d}$ の基底である。
+実際、三角性から $\mathfrak D(K_1)\subset K_1$ で $\mathfrak D Y\in K_1$。
+初めて従属になる所までの張る空間は $\mathfrak D$ で安定となり、
+$\mathfrak D^{pi}F=\partial_Y^iF$ ($0\le i\le d$) をすべて含むが、
+これらは次数 $d-i$ が相異なる。
+
+この基底の $1,Y,\ldots,Y^d$ に関する係数行列の行列式は $Y$ に依存せず非零である。
+第 $i$ 次の列の $Y^i$ 倍を定数列に加え、その列に沿って展開すれば
+$\mathfrak D^iF$ の多項式結合として書ける。行列式と余因子の次数は
+$(d+1)a_jP\le a_{j+1}P$ 以下。使用した微分の重みの増分は $dP/p$ 以下である。
+他の Witt 変数の導分は既に消したスロットを復活させない。
+これを $m$ 回行うと、短い組 $U$ だけの非零多項式 $H'$ で、次数 $\le a_mP$、
+乗数次数 $\le P\sum_{j=1}^m a_j$ を得る。
+$p>\sum_{j=0}^{m-1}a_j$ なら微分の重みは合計で $P$ 以下に収まる。
+
+\step{次数尺度も短くする}
+係数体は完全なので
+\[
+ H'(U)=\sum_I U^I H_I(U)^p,\qquad 0\le I_{ij}<p,\qquad
+ \deg H_I\le a_mP/p
+\]
+と分解できる。短い Witt 増分 $\Theta$ の各成分の $p$ 乗で割った環で
+$H_I(U+\Theta)^p=H_I(U)^p$ である。
+$(\Theta^I)_I$ と $((U+\Theta)^I)_I$ は共に $\kappa[U]$ 上の基底になる。
+実際、普通の差 $(U+\Theta)_{ij}-U_{ij}$ は対角が $1$ の三角座標変換を与え、
+これと逆変換は零を保ち、Frobenius により各成分の $p$ 乗のイデアルを保つ。
+さらに通常の $U_{ij}$ による平行移動は単項式基底の三角変換である。
+両基底は $U,\Theta$ の同時次数で斉次で重みは
+$m\sum_{j=0}^{s-2}(p-1)p^j=m(P-1)$ 以下なので、双方向の変換係数もこの次数以下である。
+従って $H'(U+\Theta)$ を比較すれば $H_I^p$ は $H'$ の重み $\le m(P-1)$ の微分の
+結合で、乗数も同じ上界を持つ。短縮は Witt 加法と可換である。
+
+非零の $H_I$ に長さ $s-1$、次数因子 $a_m$ の帰納法を使い、得た式を $p$ 乗する。
+左辺は係数を $p$ 乗した $B_{\mathrm{el}}(X_0^P)$、右辺には
+$(\partial^{[\beta]}H_I)^p=\partial^{[p\beta]}(H_I^p)$ を使う。
+微分の重みは $P+m(P-1)+2m(s-1)P\le2msP$。
+乗数次数は行列式分と基底変換分に
+$(J_*-m+\sum_{j=m+1}^{J_*}a_j)P$ が加わるので所望の上界を得る。
+\end{proof}
+
+補題\ref{lem:sim-div} に $a=(m+1)A$ で補題\ref{lem:eliminate} を適用できる。
+ここで確定するのは $s,A$ と次数上界だけである。
+$B_{\mathrm{el}}$ の係数に依存した整数データを選ぶと、定理\ref{thm:obs} の量化の順序を
+満たせなくなる。次節でこの問題を解く。
+
+\subj{桁展開と一つの標的での非消滅}\label{sec:digits}
+\src{\vv\ \S\S7.1--7.4. 多項式の係数が素数 $p$ ごとに変わる問題を、先に整数格子で解く。}
+
+\subsection{可能な方程式をすべて検出する短い行}
+$D_B=a_{J_*}$ を補題\ref{lem:eliminate} の上界とし、
+$\cJ=\{\beta\in\Z_{\ge0}^m:|\beta|\le D_B\}$、$l=\#\cJ$、
+$a=(x^\beta)_{\beta\in\cJ}$ とする。$l$ は非常に大きくても固定である。
+
+\begin{lem}\label{lem:shortrows}
+固定有理数 $0<c<1$ と固定整数 $M>0$ を選べて、$\log t=MH+o(H)$ の
+任意の正整数列 $t$ について、ほとんどすべての添字で独立な $l$ 本の整数行
+$v=(v_\beta)_\beta$ を次の形に選べる。
+\begin{equation}\label{eq:row}
+ v_\beta=u x^\beta+t w'_\beta,\quad u,w'_\beta\in\Z,\quad
+ 0\le u<t,\quad |v_\beta|\le t\exp(-cH).
+\end{equation}
+全成分の高さは $\Ow(H)$ である。
+\end{lem}
+\begin{proof}
+\eqref{eq:indep} を固定次数 $D_B$ に使い、$a$ の非零整数関係の Euclid 長を
+$\exp(2cH)$ 以上にできる。$\|a\|_2\le\exp(R_0H)$ とし $M>R_0+2c+1$ をとる。
+$\Lambda=\Z a+t\Z^l$ に対し
+\[
+ \Lambda^*=t^{-1}\{b\in\Z^l:b\cdot a\in t\Z\}.
+\]
+$\|b\|_2<\exp(2cH)$ なら $|b\cdot a|<t$。従って双対に属すれば $b=0$。
+\Sect{sec:vectors} の転移不等式から
+$\lambda_l(\Lambda)\le l^l t\exp(-2cH)\le t\exp(-cH)$。
+定数 $l^l$ は単位球に辺 $2/\sqrt l$ の立方体が入ることからとれる。
+独立な $l$ 本を選び、$a$ の係数を $t$ で還元する。
+$|w'_\beta|\le1+|x^\beta|$ から残りも従う。
+\end{proof}
+これらの行の行列式は非零整数である。従って整数データを固定した後、十分大きい $p$
+では、どんな $B_{\mathrm{el}}(Y)=\sum_\beta\lambda_\beta Y^\beta\ne0$ が来ても、
+ある行がその係数ベクトルと非自明に対をなす。
+
+\subsection{標的を構成する整数とその桁}
+定理\ref{thm:obs} の桁パラメータ $K$ を十分大きく固定して
+$\theta=\ceil{\exp(H/K)}$, $t=\theta^{KM}$ とする。次の整数を記録する。
+\begin{enumerate}[label=(\roman*)]
+\item $\theta$、整数座標 $x_1,\ldots,x_m$。
+\item 各型の $g_\lambda$ と、$M_{\lambda i}(x)=g_\lambda^{e_{\lambda i}}y'_{\lambda i}$
+となる整数 $y'_{\lambda i}$。
+\item 次の等式を満たす整数 $q_\lambda$。
+\begin{equation}\label{eq:bezout}
+ \sum_\lambda q_\lambda\prod_{\mu\ne\lambda}g_\mu^{b_\mu}=1 .
+\end{equation}
+補積の最大公約数は $1$ であり、固定回数の Bézout の等式から選べる。
+\item \eqref{eq:row} の各行の $v_\beta,u,w'_\beta$（$u$ も行ごとにとる）。
+\end{enumerate}
+全成分の対数サイズは $\Ow(H)$ で、上界の定数は $K$ と独立にできる。
+$\theta$ 以外の各整数 $a'$ に固有の符号付き桁を与える。零の高さも扱えるように
+$w_{a'}=\limw h(1,a')/H$ として
+\begin{equation}\label{eq:digits}
+ a'=\sum_{j=0}^{n_{a'}-1}d_{a',j}\theta^j,\qquad
+ |d_{a',j}|<\theta,\qquad 1\le n_{a'}\le K w_{a'}+2 .
+\end{equation}
+通常の桁数は $1+h(1,a')/\log\theta$ 以下だから、固定 $K$ ごとに
+ほとんどすべての添字でこの範囲に収まる。長さは有限個の可能性の一つに固定してよい。
+同じ値でも別の変数を使う。
+
+$\theta$ と全桁の組を $z_*$ とする。長さ $f_{\mathrm{lab}}$ は $K$ を固定すれば一定、
+$\|z_*\|_\infty\le\theta$。各整数を \eqref{eq:digits} による多項式とみなし同じ文字で書く。
+\textbf{ラベル}とは (ii) の等式、\eqref{eq:bezout} と \eqref{eq:row} の等式を
+$t=\theta^{KM}$ として満たす整数組 $z$ である。補助ラベルでは桁の絶対値や独立性を
+要求しない。上の桁と $\theta$ を選んだ後に一の位を変えると任意の整数を表せる。
+
+\begin{equation}\label{eq:m0}
+ \begin{gathered}
+ d_0=\prod_\lambda g_\lambda^{b_\lambda},\qquad m_0=t d_0,\qquad
+ D_d=\sum_\lambda b_\lambda w_{g_\lambda},\qquad D_0=M+D_d,\\
+ \deg m_0=KM+\sum_\lambda b_\lambda n_{g_\lambda}\le KD_0+O(1),\qquad
+ \limw H^{-1}\log|m_0(z_*)|=D_0 .
+ \end{gathered}
+\end{equation}
+桁多項式の最高次項の係数が $1$ なので次数の式は任意の剰余標数でも成り立つ。
+$d_0$ は行列の列数 $d$ と区別した記号である。
+
+\subsection{全ラベルのジェットで因子をまとめる}
+以下、ほとんどすべての添字のうち一つで整数データを固定したと考える。
+$Z$ はラベル座標に対応する Witt 変数、$Z_0$ は基底の組、$U=Z_0^P$ とする。
+$x(Z)$ は環多項式、$x(U)$ は通常の桁多項式であり $x(Z)_0^P=x(U)$。
+$\equiv$ は\textbf{全ラベルで重み $P/2$ まで}ジェットが一致することを表す。
+中心 $z$ で増分を $\xi$ とすれば $U=\bar z+\xi_0^P$ となるから、この範囲で $U$
+は定数であり $U$ におけるラベルの等式は保たれる。
+$Z$ における Witt 環の等式の方は中心でしか仮定できない。
+
+\begin{lem}\label{lem:divjets}
+ある固定有理数 $\delta'>0$ をとれて、十分大きい $K$ と、その後の十分大きい素数 $p$
+で次が成り立つ。$|\alpha|_p\le2msP$ に対し
+$f_\alpha=(\partial^{[\alpha]}f)(x(Z))$ とおくと
+\begin{equation}\label{eq:divjets}
+ \deg f_\alpha\le K(D_d-\delta')P,\qquad f_\alpha\equiv d_0(U)L_\alpha
+\end{equation}
+となるスカラー多項式 $L_\alpha$ がある。
+$f_\alpha,L_\alpha$ は次数 $O(KP)$、エネルギー $O(P)$ であり、定数は $K,p,\alpha$
+と選んだ添字によらない。
+\end{lem}
+\begin{proof}
+不変微分は各変数の次数上界を保つ。従って
+$\deg f_\alpha\le(1+\varepsilon_0)AP\sum_j(Kw_{x_j}+2)$。
+\eqref{eq:gain} より $KP$ の係数には余裕がある。
+代入前のエネルギーは次数の $s-1$ 倍以下であり、補題\ref{lem:energy} が使える。
+
+各型について補題\ref{lem:sim-div} の展開で $\Delta$ の重み $\le P$ まで残し、
+Witt 環で
+\[
+ G=g_\lambda(Z),\quad Y_i=y'_{\lambda i}(Z),\quad
+ \Delta_i=M_{\lambda i}(x(Z))-g_\lambda(Z)^{e_{\lambda i}}y'_{\lambda i}(Z)
+\]
+を代入し、相補座標は $x(Z)$ からとる。全ラベルでこの差は中心で消えるから
+補題\ref{lem:jet} の証明より第 $j$ スロットの指数は $p^j$ 以上。
+従って捨てた項は重み $P$ まで影響しない。
+先に $G_0^{b_\lambda P}$ を割ってから代入すると、商は代入前の次数とエネルギーが
+$O(P)$ で、代入後は次数 $O(KP)$、エネルギー $O(P)$。従って
+$f_\alpha\equiv g_\lambda(U)^{b_\lambda}L_{\alpha\lambda}$。
+両辺に $q_\lambda(U)\prod_{\mu\ne\lambda}g_\mu(U)^{b_\mu}$ を掛けて和をとり
+\eqref{eq:bezout} を使うと $L_\alpha=\sum_\lambda q_\lambda(U)L_{\alpha\lambda}$ が使える。
+$q_\lambda(U)$ のエネルギーは零である。
+\end{proof}
+
+
+\subsection{標的で全微分が消える場合の修正}
+\begin{prop}[同じジェットの二つの表示]\label{prop:reps}
+固定整数 $C>D_0+2$ と固定有理数 $\delta>0$ を選べて、
+十分大きい各 $K$、ほとんどすべての添字、その添字ごとに十分大きい各 $p$ に対し、
+次を満たす $\kappa$ 係数スカラー多項式 $F_a,F_b$ がある。
+\begin{equation}\label{eq:two}
+ F_a\equiv F_b,\quad F_a(z_*)=F_b(z_*)\ne0,\qquad
+ \deg F_a\le K(D_0-\delta)P,\quad m_0(U)\mid F_b .
+\end{equation}
+両者とも次数は $CKP$ 以下、エネルギーは $CP$ 以下である。
+\end{prop}
+\begin{proof}
+$p$ は $m_0(z_*)$ と \eqref{eq:row} の行列式を割らないほど大きくとる。
+ある $f_\alpha(z_*)$ が非零なら
+$F_a=t(U)f_\alpha$、$F_b=m_0(U)L_\alpha$ として
+\eqref{eq:divjets} を使えばよい。$\deg t(U)=KMP$、エネルギーは零である。
+
+すべて零とする。\eqref{eq:el} の $B_{\mathrm{el}}(Y)=\sum_\beta\lambda_\beta Y^\beta$
+に対し、係数と非自明に対をなす行をとり
+\[
+ V(U)=\sum_\beta\lambda_\beta v_\beta(U),\qquad
+ W(U)=\sum_\beta\lambda_\beta w'_\beta(U)
+\]
+とする。$V(\bar z_*)\ne0$、$w_{v_\beta}\le M-c$ なので
+$\deg V(U)\le(K(M-c)+2)P$。
+行の等式と消去の恒等式を合わせると
+\begin{align}
+ V(U)&\equiv u(U)B_{\mathrm{el}}(x(U))+t(U)W(U),\notag\\
+ d_0(U)V(U)-m_0(U)W(U)&\equiv\sum_\alpha T_\alpha f_\alpha ,
+ \qquad T_\alpha=d_0(U)u(U)R_\alpha(x(Z)).\label{eq:difference}
+\end{align}
+差をすべて低次数側から引くと次数上界を失うおそれがある。
+$\theta$ の基底スロット $\theta_0$ の指数に従い単項式を分け
+\[
+ T_\alpha=A_\alpha+t(U)C_\alpha,\qquad
+ t(U)=\theta_0^{KMP},\quad\deg_{\theta_0}A_\alpha<KMP
+\]
+とする。各項の次数は $O(KP)$、エネルギーは $O(P)$。さらに
+$\deg A_\alpha\le KMP+O(P)$ である。実際 $\theta$ の正のスロットはエネルギーで
+抑えられる。$\theta$ を係数とみなすと $x_j(Z)$ は桁変数について Witt 線形であり、
+第 $i$ スロットの全桁における次数は高々 $p^i$。
+従って $R_\alpha(x(Z))$ の桁での次数は $O(P)$ で、$d_0(U)u(U)$ の寄与も
+$(1+\sum_\lambda b_\lambda)P$ 以下である。
+
+\eqref{eq:difference} の $A_\alpha f_\alpha$ だけを左辺の第一項から引き、
+残りを \eqref{eq:divjets} で移す。すなわち
+\begin{align*}
+ F_a&=d_0(U)V(U)-\sum_\alpha A_\alpha f_\alpha,\\
+ F_b&=m_0(U)\left(W(U)+\sum_\alpha C_\alpha L_\alpha\right).
+\end{align*}
+ジェットは一致し、標的で引いた項はすべて消えるから $d_0(\bar z_*)V(\bar z_*)\ne0$ が残る。
+$F_a$ の二種の項の次数はそれぞれ $K(D_0-c)P+O(P)$ と
+$K(D_0-\delta')P+O(P)$ 以下。よって $0<\delta<\min(c,\delta')$ が使える。
+他の上界も項数と無関係に一様な $C$ で成り立つ。
+\end{proof}
+
+\subj{整数行列と検査多項式の構成}\label{sec:probes}
+\src{\vv\ \S\S7.5--7.6. 定理\ref{thm:obs} の四条件を作り、定理\ref{thm:marked} の証明を閉じる。}
+
+\subsection{パラメータを固定する順序}
+命題\ref{prop:reps} で $0<\delta<D_0$ としてよい。
+有理数 $D_0-\delta/2\le d_a<D_0$ をとり、
+$\Delta=D_0-d_a$, $d_b=C$, $C_*=C+4$ とする。
+有理数 $0<\rho<1/4$, $0<\zeta\le1$ を
+\begin{equation}\label{eq:rhozeta}
+ 2\rho C<\delta/2,\qquad 3\rho D_0<\Delta/4,\qquad
+ (C+1)\zeta<\Delta/4
+\end{equation}
+と選ぶ。$B$、次に $K$ を定理\ref{thm:obs} と前節までの要求に十分大きく、
+$1/K<\Delta/4$ と選ぶ。$K$ に対する $z_*$ の長さ $f_{\mathrm{lab}}$ を固定する。
+各添字で
+\[
+ H_*=(C+1)H,\quad T=\ceil{H_*},\qquad J=\floor{\rho T},\quad j_0=\floor{J/2}
+\]
+とおく。$H_*\le T\le2H_*$、$T>f_{\mathrm{lab}}$ とできる。
+標的では通常の Taylor 係数を次数 $j_0$ まで、補助ラベルでは $J$ まで使う。
+この余りの列を平行移動の精度に変える。
+
+\subsection{互いに素な二つの行ブロック}
+$Z'$ を $f_{\mathrm{lab}}$ 個の通常の変数とし
+\[
+ h_a(Z')=1,\quad h_b(Z')=m_0(Z')^{T-2J},\qquad
+ L_\bullet=\ceil{Kd_\bullet T}+J-\deg h_\bullet\quad(\bullet=a,b)
+\]
+とおく。\eqref{eq:m0} と $C>D_0+2$ から $K$ が大きければ $\deg m_0\le K(C-1)$ で、
+$L_\bullet\ge J$ となる。各ラベル $z$ に同じ形の二つの行列 $S_{z,a},S_{z,b}$ を対応させる。
+自分のブロック以外で零、自分のブロックでは
+\begin{equation}\label{eq:taylor}
+ S_{z,\bullet}[(\bullet,I),R]=[u^R]\big(h_\bullet(z+u)(z+u)^I\big),
+ \quad |I|\le L_\bullet,\quad |R|\le J .
+\end{equation}
+$u$ は通常の増分である。$S_1,S_2$ は $S_{z_*,a},S_{z_*,b}$ の $|R|\le j_0$ への制限とする。
+平行移動した次数 $j_0$ 以下の単項式はジェットを張り、$h_\bullet(z_*+u)$ は単元だから、
+両者の列階数は列数に等しい。
+
+行数 $r_{\mathrm{mat}}=\sum_\bullet\binom{f_{\mathrm{lab}}+L_\bullet}{f_{\mathrm{lab}}}$、
+列数 $d_{\mathrm{mat}}=\binom{f_{\mathrm{lab}}+j_0}{f_{\mathrm{lab}}}$ について、
+$L_\bullet=O_K(T)$、$j_0\ge\rho T/3$ より
+$r_{\mathrm{mat}}/d_{\mathrm{mat}}=O_K(1)$、
+$\log r_{\mathrm{mat}}=O_K(1+\log T)\le H_*$。
+ここから $O_K$ の定数は $K$ 以前の固定データにも依存してよい。
+
+各行多項式の係数絶対値の和は $\max(1,\|m_0\|_1)^T$ 以下である。
+$\|m_0\|_1$ は桁数から $K$ を固定すれば有界である。次数は $T(Kd_\bullet+1)$ 以下で、
+平行移動の係数を上から評価して
+\begin{equation}\label{eq:taylor-norm}
+ \log^+\|S_{z,\bullet}\|_\infty
+ \le T(Kd_\bullet+1)\log^+\|z\|_\infty+O_K(T).
+\end{equation}
+$\log\theta=H/K+o(1)$ より (i) のサイズ上界を満たす。
+無限素点で $S_1$、有限素点で $S_2$ を選ぶ。
+$S_2$ の各成分の計算では少なくとも $T-2J-j_0\ge T-3J$ 個の $m_0$ が定数項を出す。
+従って $m_0(z_*)^{T-3J}$ で割り切れ、
+\begin{equation}\label{eq:local-min}
+ \frac{\sum_v\min_a\log\|S_a\|_v}{TH_*}
+ \le\frac{d_a+1/K-(1-3\rho)D_0}{C+1}+o(1)<-\zeta .
+\end{equation}
+最後は \eqref{eq:rhozeta} による。これが大きな共通因子を使う場所である。
+
+\subsection{一つの添字での補助ラベル}
+$Q\ge\max(2,f_{\mathrm{lab}})$ を $2$ 冪とし、$Q^2$ の倍数 $n$ を十分大きくとる。
+$\log(r_{\mathrm{mat}}/d_{\mathrm{mat}})\le n$ とし、$X=nB$、$b_{\mathrm{sim}}=\floor{e^{-10X}T}$。
+以下の $n$ の下界はすべて $n$ より前のデータから決まる。
+
+$e^{-400X}H_*\le\log\ell\le e^{-399X}H_*$ でどの $g_\lambda$ も割らない素数を
+$\ceil{e^{901X}}$ 個とる。これは固定 $X$ で可能である。
+対数区間の長さが無限大に向かうから Bertrand の仮説（定理）を繰り返せば素数の個数は
+任意の固定数を超える。割る素数は高々 $e^{400X}\sum_\lambda\log g_\lambda/H_*$ 個であり、
+固定の上界を持つ。
+
+各 $\ell$ に対し $z_\ell\equiv z_*\bmod\ell^s$ でラベルの整数等式を保ち、
+$\log^+\|z_\ell\|_\infty=O_K(\log\ell)$ となるものを作る。
+以下の持ち上げでは常に $\ell^s$ を法とする値を保つ。
+\begin{enumerate}[label=(\roman*)]
+\item $g_\lambda$ を順に正整数 $\widehat g_\lambda$ に持ち上げ、先に持ち上げた数の積を
+法として $1$ とする。互いに素で $\ell$ とも素になる。
+$x$ の各成分を $(\prod_\lambda\widehat g_\lambda)^{2E}$ の倍数に持ち上げる。
+中国剰余定理が使え、形式の値から定めた商 $y'_{\lambda i}$ は整で正しい剰余を持つ。
+\item $P_\lambda=\prod_{\mu\ne\lambda}\widehat g_\mu^{b_\mu}$、$\sum_\lambda P_\lambda c_\lambda=1$
+ととり、$q_\lambda$ の小さい代表 $q_\lambda^0$ を
+$\widehat q_\lambda=q_\lambda^0+(1-\sum_\mu P_\mu q_\mu^0)c_\lambda$
+に置き換える。これで \eqref{eq:bezout} は整数で成立する。
+\item $\theta$ と各行の $u,w'_\beta$ を小さい代表に替え、$v_\beta$ を
+\eqref{eq:row} の等式から定める。
+\item 各桁多項式の一の位以外を小さい代表に替え、一の位を目標値から残りの寄与を引いて定める。
+\end{enumerate}
+演算回数と指数には $K$ までの選択による上界がある。
+中国剰余の代表は法の積以下、二項の Bézout 係数の絶対値は正の入力の最大以下とできる。
+形式の係数の対数は $o(H)$ だから $n$ を固定した後は $\log\ell$ 以下にできる。
+よってサイズ評価の定数は $n$ に依存しない。
+
+\step{余分な列による精度の増幅}
+$|R|\le J$, $|\alpha|\le j_0$ に対し $M_\ell[R,\alpha]$ を
+\[
+ \begin{cases}
+ \binom{R}{\alpha}(z_*-z_\ell)^{R-\alpha} & R\ge\alpha\ \text{成分ごと},\\
+ 0 &\text{その他}
+ \end{cases}
+\]
+の $\ell^{b_{\mathrm{sim}}}$ を法とする最小非負剰余とする。多重二項係数は成分ごとの積である。
+これは $z_\ell$ での Taylor 展開を $z_*$ に移す行列である。
+省略した $|R|>J$ の項は $\ell^{s(J+1-j_0)}$ で割れる。
+$e^{-10X}<\rho/4$ とすればその指数は $b_{\mathrm{sim}}$ より大きい。よって
+\begin{equation}\label{eq:Dhelper}
+ D_\ell=(S_{z_\ell,a}-S_{z_\ell,b})M_\ell
+       \equiv S_1-S_2\pmod{\ell^{b_{\mathrm{sim}}}}.
+\end{equation}
+\eqref{eq:taylor-norm}、$M_\ell$ の成分上界、内積の項数
+$\binom{f_{\mathrm{lab}}+J}{f_{\mathrm{lab}}}$ から
+$\log^+\|D_\ell\|_\infty=O_K(T\log\ell)$。
+$\log\ell\le e^{-399X}H_*$ なので $n$ を十分大きく固定すれば (ii) の両上界が得られる。
+各 $\ell$ に補助ラベルは一つで、個数と合同式は (iii) を満たす。
+
+
+\subsection{通常の増分と Witt 増分を分ける}
+ここで初めて添字 $\nu$ を一つに固定する。$s,C_*,\rho,\zeta,B,K,Q,n$ はすべて
+通常の定数である。前節までの極限から必要なのは有限個の評価である。
+定理\ref{thm:obs} の最後の下界を $H_*$ が超え、それらを同時に満たす添字の集合は
+$\omega$ に属する。そこから一つ選び、全整数データを固定する。
+
+任意に大きい $p\equiv1\bmod4$ をとる。任意の $N>0$ に対し $(2N!)^2+1$ の素因数は
+$N$ より大きく、$-1$ が平方なのでこの合同条件を満たす。ラベル $z$ で
+\[
+ Z=z+\xi\quad\text{（Witt 加法）},\qquad Z'=\bar z+u\quad\text{（通常の加法）}
+\]
+という二つの独立な増分を使う。$\xi$ の重み $\le\rho TP$ かつ $u$ の通常次数
+$\le J$ を残す商環を、ここでは積のジェット環と呼ぶ。
+
+\begin{lem}[係数の対]\label{lem:pairing}
+スカラー多項式 $\Psi_a,\Psi_b$ が標的と全補助ラベルで積のジェット上で一致し、
+標的で定数項が非零であるとする。さらに
+\begin{equation}\label{eq:split}
+ \deg_Z\Psi_\bullet\le(C+2)TP,\qquad
+ \deg_{Z'}\Psi_\bullet\le Kd_\bullet T,\qquad h_\bullet(Z')\mid\Psi_\bullet
+\end{equation}
+ならば \eqref{eq:cert} の $G$ が存在する。
+\end{lem}
+\begin{proof}
+$\Psi^\circ_\bullet=\Psi_\bullet/h_\bullet(Z')$ の通常次数は $L_\bullet-J$ 以下で、
+Witt 次数は増えない。共通ジェットを $\Omega_z$ と書く。
+$\Omega_{z_*}$ は増分のイデアルが冪零で定数項が非零だから単元である。
+$|\alpha|\le j_0$ ごとに $u^\alpha/\Omega_{z_*}$ を商環で計算し、切断した代表に
+$\xi=Z-z_*$ と $u=Z'-\bar z_*$ をそれぞれの加法で代入して $V_\alpha$ とする。
+平行移動は次数を増やさないので次数はそれぞれ $\rho TP,J$ 以下である。
+\[
+ G[\alpha,(\bullet,I)]=[(Z')^I](V_\alpha\Psi^\circ_\bullet)
+\]
+とすれば通常次数が $L_\bullet$ 以下なので係数をすべて拾っている。
+\eqref{eq:taylor} より Witt ジェット上で
+\[
+ (GS_{z,\bullet})[\alpha,R]=[u^R]\big(V_\alpha(Z,\bar z+u)\Omega_z\big)
+ \quad (|R|\le J).
+\]
+両ブロックで同じであり、標的では $[u^R]u^\alpha$ である。従って標的で制限すれば
+$GS_1\equiv GS_2\equiv I_{d_{\mathrm{mat}}}$、補助点では \eqref{eq:Dhelper} より $GD_\ell\equiv0$。
+$G$ の Witt 次数は $(C+2+\rho)TP\le C_*TP$。
+未知係数への条件は $\F_p$ 上の線形方程式だから $\kappa$ 上の解の存在から
+$\F_p$ 上にも解が存在する。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:marked} の証明の完結（定理\ref{thm:obs} を用いる）]
+命題\ref{prop:reps} を選んだ一つの添字で適用する。
+\[
+ \Phi_b=F_b^T,\qquad
+ \Phi_a=\sum_{0\le j\le2\rho T}\binom Tj F_a^{T-j}(F_b-F_a)^j .
+\]
+$F_b-F_a$ の指数は全ラベルで $P/2$ より大きい。従って省いた項の指数は
+$\rho TP$ より大きく、両者はこの重みまで一致し、標的で非零である。
+エネルギーは $CTP$ 以下、次数は $Kd_\bullet TP$ 以下である。
+$a$ 側には $D_0-\delta+2\rho C<d_a$ を使った。
+$b$ 側には $m_0(U)^T$ が因子としてある。
+
+$K$ を含む大きな次数を通常変数側に移す。$b$ 側ではまず $m_0(U)^T$ をくくる。
+残りの各単項式で基底指数を $P$ で割って商と余りに分け、くくった因子を戻すと
+$m(Z)Q_0(U)$ の形の項の和になる。$m$ の各基底指数は $P$ 未満、$b$ 側では
+$m_0(U)^T\mid Q_0(U)$。正のスロットの次数はエネルギー以下なので
+\[
+ \deg_Z m\le CTP+f_{\mathrm{lab}}(P-1)\le(C+1)TP,\qquad
+ \deg Q_0\le Kd_\bullet T .
+\]
+ここでは非零多項式の積で重み付き次数が加法的なこと、くくった因子のエネルギーが零で
+あることを使った。
+
+$Q_0(Z'+v)=\sum_\alpha Q_\alpha(Z')v^\alpha$ と展開し、$Q_0(U)$ の代わりに
+$\sum_{|\alpha|\le2J}Q_\alpha(Z')(U-Z')^\alpha$ を使った和を $\Psi_\bullet$ とする。
+積のジェット上で $U-Z'=\xi_0^P-u$ であり、$\xi_0^P$ の因子は $J$ 個まで、
+$u$ の因子も $J$ 個までしか残らない。従って切断は積のジェットを変えない。
+Witt 次数の増分は $2JP$ 以下、通常次数は $\deg Q_\alpha\le\deg Q_0-|\alpha|$ から
+$\deg Q_0$ 以下である。$b$ 側では $T$ 個の $m_0(Z'+v)$ のうち正の $v$ 次数を
+供給するのは高々 $2J$ 個なので、$m_0(Z')^{T-2J}$ が残る。これで \eqref{eq:split} を得た。
+
+補題\ref{lem:pairing} により、同じ整数データで任意に大きい $p$ に対し条件 (iv) が
+成り立つ。(i)--(iii) は既に用意した。定理\ref{thm:obs} と矛盾して
+\eqref{eq:joint} が従う。
+\end{proof}
+
+\step{超極限を抜ける位置}
+$p$ にわたる無限個の条件を $\omega$ の中で同時に課してはいない。
+$\nu$ を固定するまでに必要なのは次数上界と有限個の整数評価である。
+$p$ に関する主張は、その $\nu$ での行列式や整数を割る有限個の素数を除き、
+通常の有限体上で改めて証明した。以後、列や $\omega$ は使わない。
+
+\subj{ジェットの線形化と合同を保つ輸送}\label{sec:transport}
+\src{\vv\ \S4、\abc\ \S\S5--7. 目標は定理\ref{thm:obs} の証明。}
+
+\subsection{必要な線形代数の形}
+定理\ref{thm:obs} のデータがあると仮定する。どの $I_\ell$ にも属さない補助ラベルを捨てる。
+ここからの $q$ は次数を割り振る整数である。次の定数を用いる。
+\begin{equation}\label{eq:trconst}
+ \begin{gathered}
+ c=10^{-4},\quad \gamma=\min(1,c/(4C_*)),\qquad
+ q=\floor{T/(\gamma n)},\quad a=\tfrac14\min(1,\rho\gamma),\\
+ L_0=4s^2,\qquad W_0=\binom{s+2}3,\quad \beta=a/L_0,\quad
+ C_{\mathrm{dim}}=(2L_0/a)^{W_0},\quad J=1000,\quad \kappa=10J/\beta .
+ \end{gathered}
+\end{equation}
+ここで $\kappa$ は実定数である。$\gamma nq\le T\le2\gamma nq$、
+$H_* /(2\gamma n)\le q\le2H_*/(\gamma n)$ としてよい。
+$z_i$ を $n$ 個の符号付き和で符号化し、各和に対応する因子をチャネルと呼ぶ。
+全 $n$ 因子のうち $\beta n$ 個までを自由にしても復号できるようにする。
+
+整数係数の $(s+1)$ 次上単三角行列をマスクと呼ぶ。
+位置 $(i,j)$ の段数を $w=j-i>0$ とし、各成分の絶対値が $e^{wL}$ 以下の箱を
+$\cX_L$ と書く。次を固定する。
+\begin{equation}\label{eq:boxes}
+ \begin{gathered}
+ r_0=1+1/(8s),\qquad \lambda=1/(128s W_0),\qquad L_-=B/(2W_0),\\
+ C_{\mathrm{mask}}=\min\{r_0^j:j\in\Z_{\ge0},\ \lambda r_0^j\ge\kappa+1\},
+ \qquad L_+=C_{\mathrm{mask}}L_- .
+ \end{gathered}
+\end{equation}
+$\log\#\cX_L\le W_0L+s^2\log3$ なので $m_\pm=\#\cX_{L_\pm}$ に対して
+$\log m_-\le B,\ \log m_+\le C_{\mathrm{mask}}B$ が成り立つ。
+有理行列の有限族に対し $h(\mathfrak R)=\sum_v\log^+\max_{R\in\mathfrak R}\|R\|_v$
+と定義する。空族では零、一元族では $h(R)$ と書く。
+
+\begin{prop}[合同を保つ輸送]\label{prop:transport}
+全ラベル $i$（$*$ を含む）とチャネル $j$ に対し $R_{ij}\in\GL_D(\Q)$ が存在する。
+$\log D\le H_*$ で、列と行にそれぞれ $\cX_{L_-},\cX_{L_+}$ のマスクを等回数ずつ
+割り当てる共通の写像 $m^-,m^+$ がある。全ての模倣用素数で整であり、
+\begin{align}
+ R_{ij}&\equiv R_{*j}\pmod{\ell^{b_{\mathrm{sim}}}}\qquad (i\in I_\ell),\label{eq:Rcong}\\
+ \sum_j h(R_{*j})&\le\zeta TH_*/4,\qquad
+ \sum_j h(\{R_{ij}:i\ne *\})\le e^{-200X}TH_* .\label{eq:Rheight}
+\end{align}
+検査用素数 $p$ が十分大きいとき、$\F_p$ 上に $p$ の多項式で次元を抑えられる空間 $V$、
+$d_V=\dim V$、射影 $\pi:V\to\F_p^b$ とその線形切断
+$F^-_\alpha,F^+_{ij,\delta}$ ($\alpha\in\cX_{L_-},\delta\in\cX_{L_+}$) があり
+$1\le d_V/b\le C_{\mathrm{dim}}$ となる。
+列と行に従いそれぞれの切断を対角に並べた写像を $\mathbf F^-,\mathbf F^+_{ij}$ と書くと、
+$p$ で還元した行列で
+\begin{equation}\label{eq:leak}
+ \begin{gathered}
+ \Delta_{ij}=(R_{ij}\otimes I_V)\mathbf F^-
+     -\mathbf F^+_{ij}(R_{ij}\otimes I_b)=E_{ij}+E'_{ij},\\
+ \codim\bigcap_i\ker E_{ij}\le e^{-\lambda B}Db,\qquad
+ \rank E'_{ij}\le e^{-\kappa B}Db .
+ \end{gathered}
+\end{equation}
+出力記号の組 $\delta=(\delta_j)$ に対し、少なくとも $n-\beta n$ 個の因子で
+$v_j\in\im F^+_{ij,\delta_j}$ となる純テンソル $\bigotimes_j v_j$ が張る空間を
+$\cG_{i,\delta}$ とする。線形写像
+$\cD_\delta:V^{\otimes n}\otimes\F_p^r\to(\F_p^b)^{\otimes n}\otimes\F_p^d$
+が存在して、任意の $x\in\F_p^d$ に対し
+\begin{equation}\label{eq:decode}
+ \begin{aligned}
+ \cD_\delta(v\otimes S_1x)&=\pi^{\otimes n}(v)\otimes x &&(v\in\cG_{*,\delta}),\\
+ \cD_\delta(v\otimes D_ix)&=0 &&(v\in\cG_{i,\delta},\ i\ne *) .
+ \end{aligned}
+\end{equation}
+\end{prop}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node (a) at (0,0) {$(\F_p^b)^D$};\node (b) at (6.3,0) {$(\F_p^b)^D$};
+\node (c) at (0,-1.6) {$V^D$};\node (d) at (6.3,-1.6) {$V^D$};
+\draw[->,ink] (a)--node[above] {$R_{ij}\otimes I_b$} (b);
+\draw[->,ink] (c)--node[below] {$R_{ij}\otimes I_V$} (d);
+\draw[->,sea] (a)--node[left] {$\mathbf F^-$} (c);
+\draw[->,sea] (b)--node[right] {$\mathbf F^+_{ij}$} (d);
+\node[font=\small,text=slate] at (3.15,-.8) {二経路の差が $\Delta_{ij}$};
+\end{tikzpicture}
+\end{center}
+$E$ は全ラベルで共通の小さい商を通り、$E'$ は各ラベルで個別に非常に小さい。
+この二通りの区別は $e^{999X}$ 個もあり得る補助ラベルについて誤差を足すときに必要になる。
+
+\subsection{符号による偏極}
+$\cA$ を $n\times f$ 符号行列、行を $a_j$ とする。任意の実ベクトル $v$ について
+\begin{equation}\label{eq:moments}
+ \sum_j(a_jv)^2=n\|v\|_2^2,\qquad \sum_j(a_jv)^4\le3n\|v\|_2^4
+\end{equation}
+となるようにできる。実際、$\F_Q$ の異なる $f$ 元 $x$ を列に、
+$(u,w)\in\F_Q^2$ を行にとり $(-1)^{\tr_{\F_Q/\F_2}(ux+wx^3)}$ を成分とする。
+異なる二列または四列の積の平均は零。四元の和が零のときは三乗和が
+$(x_1+x_2)(x_1+x_3)(x_2+x_3)\ne0$ なので指標の直交性が使える。
+従って四次平均は $3\|v\|_2^4-2\sum v_i^4$。行を等回数繰り返せばよい。
+
+\begin{lem}[平行移動と可換な偏極]\label{lem:polar}
+\eqref{eq:moments} の下、固定した $n,f,s,q\ge1$（$q\ge2$）と十分大きい $p$ に対し、
+$W_s^f$ 上の次数 $\le cnqP$ のスカラー多項式から $W_s^n$ 上の多項式への次数付き
+$\F_p$ 線形写像 $\cT$ があり、$1$ を保ち、各チャネルの次数は $\le sqP$、
+\[
+ (\cT g)(\cA z+\Xi)=\big(\cT(g(z+\,\cdot\,))\big)(\Xi)
+\]
+が任意の形式 Witt 変数 $z,\Xi$ で成り立つ。
+\end{lem}
+これは \abc\ Lemma 5.1 である。証明を \ref{sec:polar} に記す。
+$C_*TP\le cnqP$ なので $G$ に成分ごとに適用できる。
+定数行列の右乗算と可換であり、次数付きであるから \eqref{eq:cert} は
+$\cA z_i$ で像に横断的な増分についても重み $\rho TP$ まで保たれる。
+整数 $y_{ij}=(\cA z_i)_j$ と中心元
+$\tau_{ij}=\iota(y_{ij})$, $\iota(y)=I+yE_{1,s+1}$ を使う。$E_{uv}$ は行列単位である。
+\[
+ |y_{*j}|\le e^{3H_*/K},\qquad
+ |y_{ij}|\le\exp(e^{-389X}H_*)\ (i\ne *),\qquad
+ \tau_{ij}\equiv\tau_{*j}\pmod{\ell^s}\ (i\in I_\ell).
+\]
+最初の二式は $f$ を固定した上で $H_*$ を大きくすればよい。
+
+
+\subsection{正規形とジェットの係数汎関数}
+整数 $t$ と $t+p$ の Witt 像は違うので、一変数 $\bar t\in\F_p$ で整数の Witt 像を
+そのまま補間することはできない。そこで中心の位置では全スロットを残し、
+第一上対角線の方向には基底だけを使う。例えば $s=2$ なら
+$[I+xE_{12},I+yE_{23}]=\iota(xy)$ で中心の変位を作れる。
+
+標数 $p$ の環 $A$ に対し $\mathrm{UT}_{s+1}(W_s(A))$ で計算する。
+$I_w$ を先頭 $w$ スロットが零のイデアルとし、段数 $w$ の成分が $I_w$ に入る
+行列の群を $H_{\mathrm{nf}}$ とする。$I_u I_v\subset I_{u+v}$ は \eqref{eq:pure} によるので、
+積と有限幾何級数による逆行列で閉じる。逆に段数 $w$ の成分のスロット $0,\ldots,w-1$
+だけを許すアフィン空間を $\cL$ とする。全ての $g$ は唯一に
+$g=N(g)h$, $N(g)\in\cL$, $h\in H_{\mathrm{nf}}$ と書ける。実際、$L=N(g)$ を求める式
+\[
+ L_{ij}+h_{ij}=g_{ij}-\sum_{i<k<j}L_{ik}h_{kj}
+\]
+を低い段から解き、右辺のスロットを切り分ける。台が素なスロット同士には繰り上がりがない。
+従って $N(gN(g'))=N(gg')$ で、$L\mapsto N(gL)$ は左作用を定める。
+整数成分は Witt 環に写す。$e(t)=I+tE_{i,i+1}$ について $N(ge(t))$ は固定 $g$ なら
+$t\bmod p$ のみに依存し、$\iota(y)$ は中心に全 Witt ベクトルを加える。
+
+段数 $w$ の第 $h$ スロットの \textbf{Carnot 次数}を $wp^h$、
+\textbf{増分の重み}を $p^h$ とする。積の双斉次性により、行列積で段数を足す計算と
+正規形への分解は Carnot 次数で斉次である。単位行列からの増分に適用したとき、
+出力の第 $h$ スロットの各項は増分の重みが $p^h$ 以上となる。
+固定元による共役でも同じである。$g(1+U)g^{-1}=1+gUg^{-1}$ の各成分は
+$U$ の成分の Witt 線形結合だからである。
+
+$\cL$ 上の Carnot 次数 $\le L_0qP$ の多項式の双対を $V$ とする。
+$0<\alpha<1$ について、次の係数汎関数の張る空間をパケットと呼ぶ。
+\[
+ \cB_g(\alpha)=
+ \operatorname{span}\{f\mapsto[\Delta^I]f(N(g\Delta)):\ |I|_{\mathrm{inc}}\le\alpha qP\}
+ \subset V,\qquad \cB_g=\cB_g(a).
+\]
+$\Delta$ は正規形の増分であり、$|I|_{\mathrm{inc}}$ はその増分の重みである。
+重み $\le\alpha qP$ の単項式の数を $b(\alpha)$、$b=b(a)$ とし、
+$\pi:V\to\F_p^b$ は重み $\le aqP$ の単項式 $M$ に対する値を並べる射影とする。
+
+\begin{lem}\label{lem:packet}
+パケットは $N(g)$ のみに依存し、左移動の双対作用で $\cB_g(\alpha)$ は
+$\cB_{g'g}(\alpha)$ に移る。次元は $b(\alpha)$ で、$\pi$ は $\cB_g$ を
+$\F_p^b$ に同型に写す。その逆を $F_g$ とする。$0\le t\le1/4$ に対し
+\begin{equation}\label{eq:bcount}
+ \frac{d_V}{b}\le C_{\mathrm{dim}},\qquad
+ \frac{b(a+t)}b\le \left(1+\frac{t+W_0/q}{a}\right)^{W_0}
+\end{equation}
+が $q$ が十分大きいとき成立する。
+\end{lem}
+\begin{proof}
+全上単三角群の増分を許しても、先に $N(\Delta)$ に替えると上記の重みの下界から
+所定の係数だけを使う。逆は制限である。$h\in H_{\mathrm{nf}}$ に対して
+$N(gh\Delta)=N(g(h\Delta h^{-1}))$ なので両方向の共役の下界よりパケットが一致する。
+左移動は作用の合成から従う。$f\mapsto f(N(gL))$ は Carnot 次数で単項式を並べると
+単三角である。$g$ の変数を使わない項は元の単項式、他は $L$ に関して次数が下がる。
+増分の重みが指定範囲の単項式に絞った主小行列も単三角であり、同型と次元の主張を得る。
+
+スロット数は $\sum_{w=1}^s w(s+1-w)=W_0$。正の重み $c_j$ に関して次数 $R$ 以下の
+単項式の数は指数に単位立方体を貼ると
+$R^{W_0}/(W_0!\prod c_j)$ 以上、$(R+\sum c_j)^{W_0}/(W_0!\prod c_j)$ 以下。
+増分の重みの和が $W_0P$ 以下なので \eqref{eq:bcount} が従う。
+$d_V$ も $q,s$ が固定なら $p$ の多項式で抑えられる。
+\end{proof}
+
+\step{復号写像}
+$F^-_\alpha=F_\alpha$, $F^+_{ij,\delta}=F_{\tau_{ij}\delta}$ とする。
+独立な正規形変数を $L_j$ として、$\cT G$ の第 $j$ チャネルに
+$N(\delta_j^{-1}L_j)$ の中心成分を代入して $G_\delta$ と書く。
+$L_j=N(\tau_{ij}\delta_j\Delta_j)$ でこれは中心性から $y_{ij}$ と中心増分の Witt 和を読む。
+よって $G_\delta$ は \eqref{eq:cert} の増分の恒等式を持つ。
+$\pi^{\otimes n}$ の座標を与える単項式の積 $M$ に対して
+\[
+ \big(\cD_\delta(v\otimes u)\big)_M=\langle v,MG_\delta\rangle u
+ \qquad(u\in\F_p^r)
+\]
+とする。代入の第 $h$ スロットは Carnot 次数 $\le sp^h$ なので、各チャネルで
+$MG_\delta$ の次数は $(s^2+sa)qP\le L_0qP$。
+自由なチャネルでは増分の重み $L_0qP$ までの係数で $V$ を張る。
+左作用は可逆で Carnot 次数が増分の重み以上だからである。
+残りでは $aqP$ まででよい。全重みは $(a+\beta L_0)nqP<\rho TP$ なので、
+補助点では零、標的では $M I_d$ に係数汎関数を適用したものが得られる。
+これが \eqref{eq:decode} である。
+
+
+\subsection{一つの基本方向での補間}
+$p$ を選ぶ前に有理行列 $R_{ij}$ を作る。長さ $D'$ の二つの列
+$x=(g_u)$, $y=(g'_v)$ の間の可逆有理行列 $R$ について、誤差を
+\[
+ \Delta_{y,x}(R)=[R_{vu}(F_{g_u}-F_{g'_v})]_{v,u},\qquad
+ \operatorname{err}_{y,x}(R)=\frac{\rank\Delta_{y,x}(R)}{D'b}
+\]
+で測る。$p$ は可逆に還元できるほど大きいとする。ブロック行列全体の階数である。
+\begin{equation}\label{eq:compose}
+ \Delta_{z,x}(SR)=(S\otimes I_V)\Delta_{y,x}(R)+\Delta_{z,y}(S)(R\otimes I_b)
+\end{equation}
+だから誤差は合成で劣加法的である。$U_x=\bigoplus_u\cB_{g_u}$ と書くと核は
+$(R\otimes I_V)U_x\cap U_y$ と同型。共通の $\pi$ が出力座標を一意にするからである。
+従って逆行列、両列の共通左移動で誤差は変わらない。直和では長さによる加重平均となる。
+置換ならマスクが合わない添字の割合が上界で、リストを反復し長さをそろえれば
+経験分布の全変動距離以下で対応を選べる。
+$h_{\mathrm{row}}$ は $h$ の無限素点だけを最大絶対行和ノルムに替えたものとする。
+各層で族全体の最大をとっても積で劣加法的、対角反復と置換で不変である。
+
+\begin{lem}[補間次数から $P$ を除く]\label{lem:lower-degree}
+$e(t)=I+tE_{i,i+1}$ とする。$t\in\F_p$ と $v_0\in\cB_{ge(t)}$ に対し、
+次数 $\le L_0q$ の $V$ 値多項式 $w$ があり $w(t)=v_0$、かつ
+\[
+ [u^h]w(x+u)\in\cB_{ge(x)}\big(a+(h+1)/q\big)
+ \quad(x\in\F_p,\ (h+1)/q\le1/4).
+\]
+ここで $e(x)$ の成分は任意の持ち上げでよい。
+\end{lem}
+\begin{proof}
+\abc\ Lemma 7.2 の係数抽出を記す。
+$f\mapsto[\Delta^I]f(N(ge([T'])\Delta))$、$|I|_{\mathrm{inc}}\le aqP$ の線形結合で
+$v(t)=v_0$ となる $v(T')$ を作る。次数は $\le L_0qP$。
+$e([x+u])=e([x])e([u])h_u$ と書けば $h_u=e([x+u]-[x]-[u])\in H_{\mathrm{nf}}$。
+右の $H_{\mathrm{nf}}$ 不変性から $ge([x])$ の後の全群増分を
+$e([u])h_u\Delta h_u^{-1}$ とできる。共役においては $u$ を係数とみなせるから、
+$u$ に重み $1$ を与えれば第 $j$ スロットの増分重みは $p^j$ 以上。
+従って $[u^d]v(x+u)$ は幅 $a+d/(qP)$ のパケットに入る（$d\le qP/4$）。
+
+$A(T')=(T'-t)^{P-1}v(T')$ とし
+$w(X')=\sum_{h\ge0}([(T')^{hP+P-1}]A(T'))(X')^h$ とおく。
+$A(T')=\sum_{i<P}(T')^i A_i((T')^P)$ と分け、$(x+u)^P=x+u^P$ を使うと
+$[u^h]w(x+u)=[u^{hP+P-1}]A(x+u)$。$x=t,h=0$ なら $v_0$ が出る。
+一般には $v(x+u)$ の次数 $hP$ から $(h+1)P-1$ の係数しか使わない。
+\end{proof}
+
+\step{Hermite 補間}
+各節点での係数数を $\nu$、節点数を $m$ として以下を選ぶ。
+\begin{equation}\label{eq:interpars}
+ W_0/q\le\sigma\le1/4,\quad 2W_0\sigma/a\le1,\quad
+ \nu=\floor{\sigma q},\qquad m=\ceil{L_0q/(\sigma\nu)}.
+\end{equation}
+$\nu\ge\sigma q/2$, $m\le3L_0/\sigma^2$, $m\nu\le3L_0q/\sigma$。
+次数 $<m\nu$ の多項式を $j=0,\ldots,m-1$ での通常の Taylor 係数
+$0,\ldots,\nu-1$ に移す同型を $\Phi$ とする。
+\[
+ R_t=\Phi(f(X')\mapsto f(X'+t))\Phi^{-1}
+\]
+は $ge(j)$ から $ge(t+j)$ への輸送で各節点を $\nu$ 回反復する。逆は $R_{-t}$。
+$C_a=2+8W_0/a$ とおくと誤差は $C_a\sigma$ 以下であり、
+共通の $m,\nu$ と $|t|\le S$ でのブロック対角行列族の $h_{\mathrm{row}}$ は
+$10m\nu\log(2+m+S)$ 以下である。
+
+実際、両側のパケットを幅 $a+\sigma$ に広げ、$m'=m-\ceil{L_0q/\nu}$ とする。
+最初の $m'$ 節点ごとにもとのパケットの基底をとり、各ベクトルに補題\ref{lem:lower-degree}
+を適用する。その多項式に、当該節点 $j$ で $(X'-j)^h$、他の $m'-1$ 節点で零という
+$\nu$ 次未満のジェットを与える次数 $<m'\nu$ の Hermite 多項式を掛ける
+（$0\le h<\nu$）。積の次数は $<m\nu$、両側の全標本は広げたパケットに入る。
+入力側では各節点で $h$ 次に指定基底、より低次に零となる三角性により $m'\nu b$ 本が独立。
+従って上の交わりの次元は少なくともこれだけある。元の幅に戻すと両側でそれぞれ
+$m\nu(b(a+\sigma)-b)$ しか失わない。\eqref{eq:bcount} から
+\[
+ \operatorname{err}\le\frac{\ceil{L_0q/\nu}}m+
+ 2\left((1+2\sigma/a)^{W_0}-1\right)\le C_a\sigma .
+\]
+
+$\Phi^{-1}$ の基本多項式は
+\[
+ Q_j(X')\left.\left(\frac{U^h}{Q_j(j+U)}\bmod U^\nu\right)\right|_{U=X'-j},
+ \qquad Q_j(X')=\prod_{i\ne j,\ 0\le i<m}\left(\frac{X'-i}{j-i}\right)^\nu .
+\]
+$Q_j$ と切断逆数はそれぞれ $(m!)^\nu$ で分母が払える。後者では
+$\prod_{i\ne j}(1+U/(j-i))^{-\nu}$ の次数 $d$ の分母は $(m!)^d$ を割る。
+従って $R_t$ は $t$ の多項式として素数 $>m$ で整であり、
+全有限素点の寄与は高々 $2\nu\log(m!)$。
+基本多項式の係数絶対値の和は $(m+1)^{(m+1)\nu}4^{m\nu}$ 以下である。
+各逆数因子の切断係数和が二項公式で $4^\nu$ 以下だからである。
+節点を移して展開するコストは $(1+m+S)^{m\nu}$ 倍以内、行和でさらに $m\nu$ 倍。
+対数を足せば上の高さ上界が出る。
+
+
+\begin{lem}[Taylor 展開による合同の補正]\label{lem:correct}
+$\sigma\ge e^{-X}$、全模倣用素数が $m$ より大きいとし、
+割り当てた $\ell$ で $t\equiv t_0\bmod\ell$ とする。
+$b_s=b_{\mathrm{sim}}$ とおき
+\[
+ 0\le c_u<\ell^{b_s},\quad c_u\equiv(t_0-t)^u\bmod\ell^{b_s},\qquad
+ \widetilde R_t=\sum_{0\le u<b_s}c_u[Z^u]R_{t+Z}
+\]
+とする。この行列は可逆で全模倣用素数で整、
+$\widetilde R_t\equiv R_{t_0}\bmod\ell^{b_s}$ となる。
+リストは $R_t$ と同じままで誤差は $C_a\sigma+e^{-8X}$ 以下である。
+$|t|\le S$、共通の $m,\nu$ なら $t_0,\ell$ が様々でも族全体の $h_{\mathrm{row}}$ は
+\begin{equation}\label{eq:correctcost}
+ 30m\nu\log(2+m+S)+b_s e^{-399X}H_*
+\end{equation}
+以下である。
+\end{lem}
+\begin{proof}
+$Z=t_0-t$ の高次項は所定の法で消え、単項式座標での演算は $c_0=1$ より単三角である。
+節点 $j$ の次数 $h$ の行で $[Z^u]R_{t+Z}$ は、$h+u<\nu$ なら $R_t$ の次数 $h+u$
+の行の $\binom{h+u}{u}$ 倍である。これは $[U^hZ^u]f(j+t+U+Z)$ をとれば分かる。
+一節点内の出力マスクは同じだから、誤差行列にも同じ関係がある。
+各節点末尾の $b_s$ 行を除いて行空間は広がらない。例外の寄与は高々
+\[
+ \frac{m b_s d_V}{m\nu b}\le C_{\mathrm{dim}} b_s/\nu
+ \le8C_{\mathrm{dim}}n e^{-9X}\le e^{-8X}.
+\]
+高さには先の共通分母が $Z$ を特殊化する前から使える。
+基本多項式に $j+t+U+Z$ を代入する係数和の増加は $(2+m+S)^{m\nu}$ 倍以下、
+$c_u$ を掛けて足すコストは係数和の上で $\ell^{b_s}$ 倍以下。これで \eqref{eq:correctcost} が出る。
+\end{proof}
+
+\subsection{上単三角行列の箱を広げる}
+$\mu_L$ を $\cX_L$ の一様分布とし、一様な有限列で分布を実現する。
+$L_*\in\{L_-,L_+\}$ の格子 $L_*r_0^j$ 上で任意の点からより大きい
+$L_{\mathrm{end}}\le20H_*$ まで進む。$L$ から $r_0L$ への一歩で
+\begin{equation}\label{eq:stepsigma}
+ \sigma_L=e^{-L/32}+e^{-L_*/32}\sqrt{L/L_{\mathrm{end}}}+\eta
+\end{equation}
+とする。通常は $\eta=0$、歩数が $500X/\log r_0$ 以下なら補正用に $\eta=e^{-X}$
+も許す。$B,n,H_*$ の順に十分大きくすれば \eqref{eq:interpars} を満たす。
+実際 $\sigma_L\gg_{L_*}H_*^{-1/2}$ で $q\ge H_*/(2\gamma n)$ である。
+$m=O_{s,L_*}(H_*)$ は全模倣用素数より小さい。
+
+\step{一歩の作り方}
+$g,u$ を独立に $\mu_L,\mu_{r_0L}$ に従わせる。
+$u$ は $U_s=3s^3 2^s$ 個以下の第一上対角線の移動の積で、各シフトは
+$\ceil{e^{r_0L}}$ 以下の絶対値にできる。実際、行の降順で各一成分を作れば交差項がなく、
+段数 $w$ の成分を底 $\ceil{e^{r_0L}}$ で展開すれば、高々 $w$ 個の
+$w$ 因子の積の和に書ける（端点の冪は一つの積にする）。各積を交換子
+\[
+ [I+xE_{ij},I+yE_{jk}]=I+xyE_{ik},\qquad [A,B]=ABA^{-1}B^{-1}
+\]
+の反復で作ると長さは $l_1=1,l_w=2l_{w-1}+2$ である。
+零移動で長さをそろえ、$g$ をこの語に沿って $gu$ に動かして最後に $\mu_{r_0L}$
+に合わせる。一移動ごとに節点のずれ $e(j)$ を置換で入れ、Hermite ブロックの後に
+置換で取り除く。
+
+左右いずれかの移動元の各段の大きさが $\xi e^{wL}$ 以下なら、箱の各成分は
+$s\xi e^{wL}$ 以内しか動かず、境界の帯の割合を足すと箱から出る割合は
+$2s^3\xi$ 以下。語の途中の積を $F$ とすると節点を入れるには
+$gF e(j)=(gF e(j)F^{-1})F$ を使う。
+$F,F^{-1}$ の段数 $w$ の成分は積の展開から $(2U_s)^w e^{wr_0L}$ 以下。
+行列単位の両側の段数の和は $w-1$ で、$m\le3L_0e^{L/16}$ なので
+$\xi_L=3L_0(2U_s)^s e^{-13L/16}$ が使える。
+最後の対応には $g$ を固定すると $\xi=e^{-L/(8s)}$ が使える。
+従って一歩の誤差は
+\[
+ U_s(C_a\sigma_L+4s^3\xi_L)+2s^3e^{-L/(8s)}
+\]
+以下となる。分布の比較は、固定した語や節点ごとに列を反復し、
+一致するマスクを最大数対応させて残りを任意に全単射で結ぶ操作で実現する。
+
+\step{全歩の和}
+歩数を $j_0$ とすると $\sum_L\sqrt{L/L_{\mathrm{end}}}\le(\sqrt{r_0}-1)^{-1}$ であり、指数減衰の
+和は最初の項の二倍以下にできる。従って誤差の和は
+\begin{align}
+ &U_s C_a\big((2+(\sqrt{r_0}-1)^{-1})e^{-L_*/32}+j_0\eta\big)
+  +8s^3U_s\xi_{L_*}+4s^3e^{-L_*/(8s)}
+ \le e^{-L_*/(64s)} .\label{eq:patherror}
+\end{align}
+$\eta$ 以外の項には $B$、$\eta$ の項には $n$ を大きく使った。
+一歩の高さは順逆とも $\log(2+m+\ceil{e^{r_0L}})\le3L$ より
+$90L_0U_s qL/\sigma_L$ 以下。従って全体では
+\begin{equation}\label{eq:pathheight}
+ h_{\mathrm{row}}\le C_s e^{L_*/32}qL_{\mathrm{end}},\qquad
+ C_s=90L_0U_s/(\sqrt{r_0}-1).
+\end{equation}
+一歩に必要な長さ $\#\cX_L\,\#\cX_{r_0L}\,m\nu$ の積にそろえて反復する。
+各歩は $O_s(1)$ 層で、長さの積の対数は $O_s(L_{\mathrm{end}}+\log^2 H_*)$。
+これは $\log(m\nu)\le3\log H_*$、$j_0\le2\log H_*/\log r_0$ と箱の個数から従う。
+移動がなければ初めの箱の恒等行列を使う。
+
+
+\subsection{標的での経路と補助ラベルでの置換の補正}
+チャネルを固定して $j$ を省略する。目標は $\mu_{L_-}$ を
+$\tau_i\mu_{L_+}$ に運ぶことである。最初は全ラベル共通の $P_0$ で $L_-$ から
+$L_+$ に広げる。$L_+$ から始まる格子上で
+\[
+ L_{\mathrm{sk}},\quad L_b,\quad L_{\mathrm{end}}
+ \qquad\text{をそれぞれ}\qquad
+ e^{-388X}H_*,\quad e^{-300X}H_*,\quad 10H_*/K
+\]
+以上の最初の点とする。各点はその下界の $r_0$ 倍以下で
+$L_{\mathrm{sk}}\le L_b/2<L_{\mathrm{end}}$ とできる。
+
+\step{標的の移動}
+$\mu_{L_{\mathrm{sk}}}$ から $L_{\mathrm{end}}$ まで $L_*=L_+$, $\eta=e^{-X}$ として広げる。
+$L_{\mathrm{end}}/L_{\mathrm{sk}}\le e^{500X}$ だから許される。
+そこで $\tau_*\mu_{L_{\mathrm{end}}}$ に置換で合わせ、全マスクに左から $\tau_*$ を掛けて
+逆の道をたどる。中央成分しか動かないため置換の不一致率は
+\[
+ \frac{|y_*|}{2\floor{e^{sL_{\mathrm{end}}}}+1}\le e^{-(10s-3)H_*/K}.
+\]
+これを中央の経路と呼ぶ。補助ラベルでの置換の修正に備え、
+$h\in\cX_{L_b}$ ごとにこの経路を複製し、各マスクに左から $h$ を掛ける。
+
+$\mu_b=\mu_{L_b}$ とし、独立な $h\sim\mu_b$, $g\sim\mu_{L_{\mathrm{sk}}}$ に対する
+$hg$ の分布を $\mu_{bg}$ と書く。$P_0$ の後の経路は
+\begin{equation}\label{eq:route}
+ \mu_{L_+}\to\mu_b\to\mu_{bg}
+ \xrightarrow{\ \text{中央}\ }\tau_i\mu_{bg}
+ \to\tau_i\mu_b\to\tau_i\mu_{L_+}.
+\end{equation}
+外側は通常の拡大と左移動した逆行程である。中央の隣の二本は $L_{\mathrm{sk}}\le L_b/2$ より
+不一致率 $\le2s^3e^{-L_b/2}$ の置換。出力は $\tau_i$ を外した順序で並べれば、
+中心元が $h$ と可換なのでこれら四本は共通にとれる。
+
+\step{補間ブロックを取り替える}
+$i\in I_\ell$ を固定。中央の経路は置換と補間を交互に、両端を置換として並べる。
+逆補間も $ge(t)$ から $-t$ だけ動く順補間として表せる。$h$ を掛ける前の各ブロックで、
+開始マスクの上三角成分とシフトだけを $[0,\ell^s)$ の代表に替える。
+両端のマスク列は元と $\ell^s$ を法として一致する。
+補題\ref{lem:correct} で元のシフトを $t_0$ として補正し、各 $h$ に同じ行列を使う。
+こうして補間行列は標的のものと $\ell^{b_{\mathrm{sim}}}$ を法として一致する。
+中央の経路全体の両端には元の入力列と $\tau_i$ による出力列を指定する。
+
+\step{合っていたマスクが合わなくなった所を直す}
+一つの置換で対応する両端の新しいマスクを $h$ を掛ける前で $u,v$ とする。
+それらの最大成分の対数は $e^{-380X}H_*$ 以下である。
+端の箱、補助点の $y_i$、還元した代表の対数上界はそれぞれ
+$sr_0e^{-388X}H_*, e^{-389X}H_*, se^{-399X}H_*$、節点は $3L_0e^{2X}$ 未満であり、
+積の対数にはさらに一回につき $\log(s+1)$ を足せばよい。
+
+元から不一致ならそのまま費用に含める。合っていた辺では $u\equiv v\bmod\ell^s$。
+列 $(hu)_h$ を $(hv)_h$ に移す行列を $\ell^{b_{\mathrm{sim}}}$ を法として恒等になるように作る。
+$u^{-1}v$ の段数 $w$ の各成分 $a'$ は $\ell^s$ で割れる。
+$a'$ を $w-1$ 個の $\ell$ と $a'/\ell^{w-1}$ の積とすれば、全因子が $\ell$ の倍数である。
+行の降順の積と先ほどの交換子で $U_s$ 個以下の第一上対角移動に分解する。
+全シフトと途中のマスクの対数サイズは $e^{-370X}H_*$ 以下。
+逆行列の有限幾何級数と積の評価が、それまでの上界に $1$ を足したものの
+$s$ だけに依存する定数倍で済むからである。
+
+各 $h$ を $\sigma=e^{-X}$ での $m\nu$ 回反復する。一移動 $u_0\to u_0e(t)$ に
+$hu_0$ からの $t_0=0$ の補正ブロックを使う。
+節点 $j$ を入れる側の $h$ に対し、ずらさない側の $h'=hu_0 e(j)u_0^{-1}$ が箱に
+入る限りこれを対応させる。これが出力側でも正しいことは
+\[
+ h'u_0=hu_0e(j),\qquad h'u_0e(t)=hu_0e(t+j)
+\]
+から従う。部分単射を一度だけ置換 $\Pi$ に延長し、出口では $\Pi^{-1}$ を使う。
+平行移動元の対数サイズは $L_b/2$ 以下なので各置換の不一致率は $2s^3e^{-L_b/2}$ 以下。
+補正ブロックは $\ell^{b_{\mathrm{sim}}}$ を法として恒等であり、置換で共役しても
+任意に対応させた部分を含め同じ合同が成り立つ。一移動の誤差は
+\begin{equation}\label{eq:repcost}
+ \delta_{\mathrm{rep}}=C_a e^{-X}+e^{-8X}+4s^3e^{-L_b/2}
+\end{equation}
+以下である。元の各辺で独立に直し、同じ反復を再利用する。直和で平均をとるので
+一層の誤差の増加は $U_s\delta_{\mathrm{rep}}$ 以下、層全体は元の置換と合同である。
+
+\begin{proof}[命題\ref{prop:transport} の証明の完結]
+中央では標的にも同じ $m\nu$ の反復を使い、この反復数、$h$ の箱の個数、中央の拡大の
+長さの積をとる。さらに $L_-\to L_+$ と $L_+\to L_b$ の長さを掛け共通の $D$ とする。
+逆行程は順行程と同じ番号付けなので中央の入出力は同じ添字 $(x,h,c')$ で
+$hg(x),\tau_i hg(x)$ となる。従って結合部の反復と並べ替えを全ラベル、全チャネルで
+共通にでき、$m^\pm$ の各ファイバーは等しい。整性と \eqref{eq:Rcong} が保たれ、
+$\log D=O_s(H_*/K+L_b+L_++\log^2 H_*)\le H_*$。
+
+$R_{ij}=Q_{ij}P_0$ と書く。誤差は \eqref{eq:patherror} より $P_0$ で $e^{-\lambda B}$ 以下、
+$Q_{ij}$ の四つの拡大・逆行程で各 $e^{-(\kappa+1)B}$ 以下。
+補正前の中央の補間と置換の層数を $N_1,N_2=O_s(X)$ と書くと、$Q_{ij}$ の誤差は
+\[
+ 4e^{-(\kappa+1)B}+4s^3e^{-L_b/2}+e^{-(10s-3)H_*/K}
+       +N_1e^{-8X}+N_2U_s\delta_{\mathrm{rep}}\le e^{-\kappa B}.
+\]
+\eqref{eq:compose} の第一項を $E_{ij}$、第二項を $E'_{ij}$ とすれば、第一項は
+$P_0$ の誤差行列の共通核上で消える。これで \eqref{eq:leak} が示された。
+
+$nq\le T/\gamma$ と \eqref{eq:pathheight} から
+\[
+ \sum_j h(R_{*j})\le\frac{C_s e^{L_+/32}T}{\gamma}
+              (L_++2L_b+20r_0H_*/K)\le\zeta TH_*/4 .
+\]
+補助ラベルでは短い語を恒等写像で埋めて層をそろえる。中央は修正を含め $O_s(X)$ 層で、
+各層では $m,\nu$ が共通、シフトの対数は $e^{-370X}H_*$ 以下、$\sigma\ge e^{-X}$。
+よって \eqref{eq:correctcost} から一層の族全体の高さは $O_s(qe^{-369X}H_*)$。
+実際 $b_{\mathrm{sim}}\le2\gamma nq e^{-10X}$ で最後の項も吸収できる。従って
+\[
+ \sum_j h(\{R_{ij}:i\ne *\})
+ \le\frac T\gamma\big(C_s e^{L_+/32}(L_++2L_b)+O_s(Xe^{-369X}H_*)\big)
+ \le e^{-200X}TH_* .
+\]
+$B$ を固定後に $K$ を大きくし、次いで $n$ を大きくして $L_b/H_*\le r_0e^{-300X}$
+を使い、最後に $H_*$ を大きくした。全ての有理行列を決めた後に、十分大きい $p$ で
+冒頭の復号と階数比較を適用できる。
+\end{proof}
+
+\subj{テンソルの配置と標的を一度挿入する費用}\label{sec:tensors}
+\src{\vv\ \S\S5.1--5.3、\abc\ \S9、\cite[Thm.~A.1(1)--(3)]{ACH}。
+この節では $\cH$ は配置に依存するテンソルの値である。}
+
+\subsection{行列乗算との関係}
+二つのベクトル空間を結ぶ行列は、基底を選べば二添字の配列である。
+行列乗算を双線形写像とみて双対基底も同じ番号で表すと、その係数配列は
+\begin{equation}\label{eq:mm}
+ \mathsf{MM}_q=\sum_{i,j,k=1}^q e_{ij}\otimes e_{jk}\otimes e_{ki}.
+\end{equation}
+三点に順に二つずつ添字を置く。$i$ は第一点と第三点で共通、$j$ は第一点と第二点で共通、
+$k$ は第二点と第三点で共通である。従ってこれは三辺の\textbf{独立な}恒等行列の積である。
+一方、$\sum_i e_i\otimes e_i\otimes e_i$ ではただ一つの番号が三点に共有される。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,pt/.style={circle,inner sep=2pt,fill=ink},font=\small]
+\foreach \x in {0,6.4}{
+ \node[pt] (a\x) at (\x,0) {};\node[pt] (b\x) at (\x+3.6,0) {};
+ \node[pt] (c\x) at (\x+1.8,1.85) {};
+}
+\draw[very thick,sea] (a0)--node[above left] {$i$} (c0)--node[above right] {$k$} (b0)
+ --node[below] {$j$} (a0);
+\node[below left] at (a0) {$(i,j)$};\node[below right] at (b0) {$(j,k)$};
+\node[above] at (c0) {$(k,i)$};
+\draw[linecol,thick] (6.4,0)--(10,0)--(8.2,1.85)--cycle;
+\draw[thick,sea] (6.4,0)--(8.2,.62)--(10,0) (8.2,.62)--(8.2,1.85);
+\node[fill=pale,circle,text=sea,inner sep=2.2pt] at (8.2,.62) {$i$};
+\node[below left] at (6.4,0) {$i$};\node[below right] at (10,0) {$i$};
+\node[above] at (8.2,1.85) {$i$};
+\node[text=ink] at (1.8,-.9) {行列乗算の三つの添字};
+\node[text=ink] at (8.2,-.9) {一つの共有添字};
+\end{tikzpicture}
+\end{center}
+テンソルの各因子で線形写像を施して別のテンソルを作るには、元のテンソルがどれだけ
+必要か。大きなテンソル冪でこの比較を行うのが、行列乗算に動機を持つ Strassen の
+漸近スペクトルの考え方である \cite{Strassen,EG}。
+ここで用いる量は各添字に平面の点を割り当て、同じ点の添字はまとめて線形操作を許す。
+この幾何により、二点だけで番号を共有する費用と、四点全部で番号を共有する費用の
+差が定量化される。以下で「費用」は $\cH$ の増加の上界を指す。
+
+\subsection{配置、直和、大域と局所の比較}
+添字を置く有限集合を $S\subset\R^2$ とし、$w=W(S)$ を凸包の周長の半分とする。
+線分は往復で周長を測り、一点での幅は零とする。
+同じ点の添字をまとめた各点のベクトル空間を $V_x$ と書けば、配置したテンソルは
+$Y\in\bigotimes_{x\in S}V_x$ である。自明な一次元因子は省略・追加できる。
+\begin{itemize}
+\item \textbf{局所線形操作}は $\bigotimes_x L_x$ の作用である。同じ点の添字同士は
+混ぜられる。特に一つの添字を読み、それに従って同じ点の別の添字への操作を選べる。
+\item 積は点ごとに因子をまとめるテンソル積である。\textbf{直和}では全ての点に
+直和番号を与え、全番号が等しい所にだけ対応するテンソルを置く。
+\item 一点 $M$ にだけ番号 $i$ を付けた $\sum_i e_i^{(M)}\otimes Y_i$ を
+\textbf{スタック}と呼ぶ。$M$ での操作だけで各項の選択も線形結合もできる。
+\end{itemize}
+以下、$K_{\mathrm{t}}=\Q(\sqrt{-1})$ とし $n_v=[(K_{\mathrm{t}})_v:\Q_{v_0}]/2$ を使う。
+$F_v(Y)$ は有限素点では成分の最大絶対値、無限素点では全成分の Euclid ノルム。
+$\|\cdot\|_v$ は無限素点も最大絶対値である。
+$\operatorname{soft}_w(a_i)=w\log\sum_i\exp(a_i/w)$ とし、
+$w=0$ では $\max_i a_i$ と定める。
+
+\Needspace{14\baselineskip}
+\begin{thm}[テンソルのアデール比較、使用する部分]\label{thm:ach}
+\cite[Thm.~A.1]{ACH} により、$K_{\mathrm{t}}$ 上の配置テンソルに値 $\cH$ を与えられ、
+各 $\theta>0$ と各 $v$ に対し完備化上の局所汎関数 $P_v$ の確率分布がある。
+両者とも非零で有限、零で $-\infty$、積で加法的である。さらに
+\begin{enumerate}[label=(\roman*)]
+\item $\cH$ は非零スカラー倍に不変、配置の正の拡大で一次斉次、局所線形操作で増加しない。
+$S$ 上の直和の値は各値に $\operatorname{soft}_w$ を施したものである。
+\item $P_v$ はスカラー $c$ に $\theta\log|c|_v$ を与え、作用素ノルム $1$ 以下の
+各点の操作で増加しない。直和の規則は有限素点で $\operatorname{soft}_w$、
+無限素点で $\operatorname{soft}_{w+\theta/2}$ である。
+\item 固定した非零の大域テンソル $Y$ に対し、分布の台上で
+\begin{equation}\label{eq:ach}
+ P_v(Y)\le\cH(Y)+\theta\log F_v(Y),\qquad
+ \sum_v n_v\big(\mathbb E P_v(Y)-\cH(Y)\big)\ge0 .
+\end{equation}
+和は収束し、すべての $\theta$ に同じ $\cH$ を使う。
+\end{enumerate}
+\end{thm}
+この存在定理がテンソル幾何に関する大きな入力である。
+\ref{sec:spectrum}--\ref{sec:prices} で、そこで指定する基礎定理から証明を与える。
+一般のテンソルの値を計算するアルゴリズムや一意性は使わない。
+\cite{ACH} での幅は標準 Gaussian ベクトル $g$ に対する
+$\sqrt{2\pi}\mathbb E\max_{x\in S}\langle x,g\rangle$ である。
+凸包の辺 $e$ に沿う射影の全変動は射影の値域の長さの二倍だから、対称性と
+$\mathbb E|\langle e,g\rangle|=\sqrt{2/\pi}\,|e|$ より上記の半周長になる。
+
+\step{この定理の読み方}
+$\cH$ と有限素点の $P_v$ のどちらも $\cP$ と書く。直和のブロック番号を各点で
+忘れる写像は整数係数なので、通常の和では
+\begin{equation}\label{eq:soft}
+ \cP\Big(\sum_i Y_i\Big)\le\operatorname{soft}_w(\cP(Y_i))
+ \le\max_i\cP(Y_i)+w\log\#\{i\}.
+\end{equation}
+$q$ 個の $1$ の直和 $D_S(q)=\sum_{j=1}^q\bigotimes_{x\in S}e_j$ は $w\log q$ の値を持つ。
+二点 $a,b$ の場合をワイヤと呼び、その値は $|ab|\log q$。
+$\cH$ では任意の階数 $q$ の行列も双方向に基底変換できるので同じ値を持つ。
+従って \eqref{eq:mm} の値は三角形の周長と $\log q$ の積、一つの共有添字ならその半分である。
+次元 $q$ の添字はワイヤを掛け、一方の端で元の添字と縮約すれば他端に移せる。
+従って移動による増加は距離と $\log q$ の積以下である。
+
+局所値は係数の大きさにも反応する。\eqref{eq:ach} をスカラーに使えば加重和は通常の積公式で
+零になる。テンソルでは、右端の不等式により局所で $\cH$ より小さくなる分を全体で
+補わねばならない。
+
+\begin{ex}[階数と合同の精度]
+\cite[\S A.1]{ACH} の二点の例を計算する。距離 $1$ の二点に行と列を置き、
+$Y=\operatorname{diag}(1,p^m)$, $m\ge1$ とする。大域体では階数 $2$ なので
+$\cH(Y)=\log 2$ である。$v\mid p$ では二スカラーの直和として
+\[
+ P_v(Y)=\log(1+p^{-m\theta}),\qquad
+ \cH(Y)+\theta\log F_v(Y)-P_v(Y)=\log\frac{2}{1+p^{-m\theta}} .
+\]
+還元した行列の階数はどの $m$ でも $1$ だが、比較の差は $m$ とともに増える。
+一般にこの差は非負で、\eqref{eq:ach} によりその期待値の加重和は
+$\theta\sum_v n_v\log F_v(Y)$ 以下である。従って一つのテンソルで多くの素点に
+大きな差を生じさせるには、係数の高さがそれだけ必要である。
+\end{ex}
+
+
+\subsection{局所近似から幾何的な増分を抑える}
+\begin{lem}\label{lem:entropy}
+$Y\ne0$、$w>0$ とし、一点 $M$ の操作で $U$ を得る。
+$Y$ が整な有限素点の有限非空集合 $\Sigma$ の各 $v$ で、$U$ に再び $M$ で大域体上の
+操作を施した $V_v$ が $Y$ と同じ形で $F_v(Y-V_v)\le e^{-a}$ ($a>0$) を満たすとする。
+\[
+ R=\sum_{v\in\Sigma}n_v,\qquad
+ \Lambda=\sum_v n_v\log^+F_v(Y),\qquad u=\Lambda/(Ra)
+\]
+とおく。$u<1$ なら $U\ne0$、かつ $0\log0=0$ として
+\begin{equation}\label{eq:entropy}
+ 0\le\cH(Y)-\cH(U)\le
+ w\frac{-u\log u-(1-u)\log(1-u)}{1-u}.
+\end{equation}
+\end{lem}
+\begin{proof}
+$\Delta=\cH(Y)-\cH(U)$ とし一旦 $+\infty$ も許す。
+$\cH(V_v)\le\cH(U)$ であり、二つの操作が同じ点で行われるので
+恒等写像から合成を引く操作もその点ででき、$\cH(Y-V_v)\le\cH(Y)$。
+$V_v$ 自身は $v$ で整である。操作の行列の高さに条件はない。
+\eqref{eq:ach} と \eqref{eq:soft} から $v\in\Sigma$ で
+\[
+ P_v(Y)-\cH(Y)\le w\log(e^{-\Delta/w}+e^{-\theta a/w}).
+\]
+外側の寄与は上から $\theta\Lambda$。従って
+$0\le Rw\log(e^{-\Delta/w}+e^{-\theta a/w})+\theta\Lambda$。
+$z=\theta a/w$ とおくと全ての $z>0$ で
+$e^{-\Delta/w}\ge e^{-uz}-e^{-z}>0$。$U\ne0$ である。
+$u>0$ なら $z=\log(1/u)/(1-u)$、$u=0$ なら $z\to\infty$ とすればよい。
+\end{proof}
+
+\subsection{各素点で異なる小さい項を選べる理由}
+\begin{lem}[素点別の選択]\label{lem:choice}
+$Y\ne0$、$w>0$ とし、有限リストから各 $v$ で分解 $Y=E_v+Y_v$、$E_v\ne0$
+を選ぶ。全て大域体上のテンソルとし、$\sigma>0$, $h>2\log2/\sigma$ に対し
+\[
+ \sum_v n_v\log F_v(E_v)\le-\sigma h,\qquad
+ \max\left(\sum_v n_v\log^+ F_v(E_v),\sum_v n_v\log^+ F_v(Y_v)\right)\le10h .
+\]
+このとき $\alpha=\sigma/(2(\sigma+20))$ として
+\begin{equation}\label{eq:choose}
+ \cH(Y)\le\max_v\cH(Y_v)+w\log\frac3{2^\alpha-1}.
+\end{equation}
+\end{lem}
+\begin{proof}
+\abc\ Lemma 9.2 と Proposition 9.3 の議論を示す。
+まず無限素点と $Y$ が非整の場所を含む有限集合 $\Sigma$ と
+$\sum_{\Sigma}n_v a_v<0$、$\delta>0$ を固定する。
+いくらでも大きな整数 $m$ に対して各 $v\in\Sigma$ で同時に
+\[
+ Y^{\otimes m}=E'_v+Z_v,\quad
+ \log F_v(E'_v)\le ma_v,\quad\cH(Z_v)\le m(\cH(Y)-\delta)
+\]
+となることはない。実際、$B_v=\max(\log F_v(Y),a_v)$ とすれば
+$\cH(E'_v)\le m\cH(Y)+w\log2$、$\log F_v(Z_v)\le mB_v+\log2$。
+$\theta(B_v-a_v)<\delta/2$ が全ての $v\in\Sigma$ で成り立つように $\theta>0$ をとる。
+\eqref{eq:ach} は両者の $P_v$ を $m(\cH(Y)+\theta a_v)+O(1)$ 以下に抑える。
+和をとるときも $O(1)$ しか増えない。無限素点でも二項直和の費用は有界であり、
+各点のブロックを畳む写像の作用素ノルムは $\sqrt2$ 以下だからである。
+$P_v$ の積の加法性により $P_v(Y)-\cH(Y)\le\theta a_v+O(1/m)$ となる。
+$\Sigma$ の外は非正なので、期待値を足すと \eqref{eq:ach} に反する。
+
+次に $\Sigma$ を拡げ、外でリストの全非零テンソルのノルムを $1$ とする。
+$(E_v+Y_v)^{\otimes m}$ の $Y_v$ 因子が $\alpha m$ 個以下の項を集め $E'_v$ とする。
+ノルムの乗法性より $\log F_v(E'_v)\le ma_v$、
+\[
+ a_v=(1-\alpha)\log F_v(E_v)
+  +\alpha\max\{\log F_v(E_v),\log^+F_v(Y_v)\}
+  +\one_{v\mid\infty}\log2 .
+\]
+その加重和は $-(1-\alpha)\sigma h+20\alpha h+\log2=-\sigma h/2+\log2<0$ 以下である。
+残りの和を $Z_v$ とし $u=\exp((\max_v\cH(Y_v)-\cH(Y))/w)$ とおく。
+$E_v=Y-Y_v$ への \eqref{eq:soft} から $e^{(\cH(E_v)-\cH(Y))/w}\le1+u$。
+再び \eqref{eq:soft} を使い、$j>\alpha m$ で $2^{j-\alpha m}\ge1$ を掛けると
+\[
+ e^{(\cH(Z_v)-m\cH(Y))/w}
+ \le\sum_{j>\alpha m}\binom mj(1+u)^{m-j}u^j
+ \le\left(\frac{1+3u}{2^\alpha}\right)^m .
+\]
+$1+3u<2^\alpha$ なら先に否定した分解が得られる。逆向きの不等式が \eqref{eq:choose} である。
+\end{proof}
+
+
+\subsection{四点に添字を置く}
+\begin{equation}\label{eq:four}
+ \begin{gathered}
+ \lambda_h=1/100,\quad G_0=2C_{\mathrm{mask}},\quad c_0=\lambda_h\beta\lambda/100,\quad
+ t=\frac{c_0}{100(J+C_{\mathrm{mask}}+5)},\\
+ A=(-1,0),\qquad L=(0,t),\qquad M=(\lambda_h,t),\qquad
+ T_0=(\lambda_h+G_0,0),\\
+ s_A=|AT_0|=1+\lambda_h+G_0,\quad
+ w=\tfrac12(|AL|+\lambda_h+|MT_0|+s_A),\qquad e_{\mathrm{gap}}=w-s_A .
+ \end{gathered}
+\end{equation}
+\begin{center}
+\begin{tikzpicture}[font=\small,pt/.style={circle,inner sep=2pt,fill=ink}]
+\coordinate (a) at (0,0);\coordinate (l) at (3,1.7);
+\coordinate (m) at (6.55,1.7);\coordinate (t) at (11,0);
+\draw[very thick,ink] (a)--node[above left] {$m_-^n$} (l)
+ --node[above] {$D^n$} (m)--node[above right] {$m_+^n$} (t);
+\draw[dashed,slate] (a)--(m);
+\draw[very thick,sea] (a)--node[below] {$s_A$} (t);
+\node[pt,label=left:{$A$}] at (a) {};\node[pt,label=above:{$L$}] at (l) {};
+\node[pt,label=above:{$M$}] at (m) {};\node[pt,label=right:{$T_0$}] at (t) {};
+\node[below right=2pt] at (a) {$\alpha$};\node[below=3.5pt] at (l) {$x$};
+\node[below=3.5pt] at (m) {$y$};\node[below left=2pt] at (t) {$\delta$};
+\end{tikzpicture}\\[2pt]
+{\small\color{slate}上の三辺の記入はワイヤの次元。下の辺には距離を記した。縦横比は模式的である。}
+\end{center}
+標的を挿入した位置を $M$、試す位置を $A,T_0$ で持つ。
+一致したときに $M$ の番号も $A,T_0$ に共有される。$L$ への複製には $AM$ から
+$ALM$ への迂回が要る。その費用は $w-s_A$ に比べて十分小さくする。
+実際、次が成り立つ。
+\begin{equation}\label{eq:detours}
+ \begin{aligned}
+ (|AL|-1)+C_{\mathrm{mask}}(|MT_0|-G_0)&\le5e_{\mathrm{gap}},&
+ |AL|+\lambda_h-|AM|&\le e_{\mathrm{gap}}/10,\\
+ t^2/6\le e_{\mathrm{gap}}&\le t^2/2,&100e_{\mathrm{gap}}&\le c_0 .
+ \end{aligned}
+\end{equation}
+$v\ge1$ で $\sqrt{v^2+t^2}-v$ は $t^2/(3v)$ と $t^2/(2v)$ の間である。
+$1$ から $1+\lambda_h$ までの減少量は微分から $\lambda_h t^2/2$ 以下。
+これと $2e_{\mathrm{gap}}=|AL|-1+|MT_0|-G_0$ から従う。
+
+$h=TH_*$、$m_*=\ceil{e^{100X}}$、全ラベル数の上界 $N=\ceil{e^{JX}}$ とする。
+$X=nB\ge100$、$e^X\ge\max(w,\zeta^{-1})$、$H_*\ge e^{150X}$ としてよい。
+$x,y\in\{1,\ldots,D\}^n$ とし $m^\pm$ は成分ごとに作用させる。
+\[
+ (W_i)_{\alpha,x,y,\delta}
+  =\one_{\alpha=m^-(x)}\one_{\delta=m^+(y)}
+       \prod_{j=1}^n (R_{ij})_{y_j,x_j}.
+\]
+添字を順に $A,L,M,T_0$ に置く。記録するのはラベルによる移動の前の共通記号である。
+$W_i\otimes S$ の行列 $S$ の列を $M$ に、行を $T_0$ に置く。
+$U$ は全補助ラベルの $W_i\otimes D_i$ の $M$ でのスタック、$U'$ はさらに
+$W_*\otimes D_*$ を追加したものとする。空のリストには零ブロックを使う。
+標的の非零行は互いに素で輸送は可逆だから $U'\ne0$。
+
+$\cL(Y)=\sum_v n_v\log^+\|Y\|_v$ とおく。
+\eqref{eq:Rheight} は各場所で補助ラベル全体の最大をとってから和をとるので
+\begin{equation}\label{eq:Uheight}
+ \cL(W_*)\le\zeta h/4,\qquad
+ \cL(U)\le(e^{-200X}+e^{-150X})h,\qquad \cL(U')\le4h .
+\end{equation}
+$\|D_*\|_v=\max_a\|S_a\|_v$ と各行列の整性も使った。
+$U'$ の成分数は $N m_-^n m_+^n D^{2n}rd\le ND^{4n}r^2\le e^{10XH_*}$ なので、
+無限素点のノルムを替えても補題\ref{lem:entropy} の $\Lambda$ は $4h+5XH_*\le5h$ 以下である。
+
+$v\mid\ell$ ごとに $I_\ell$ のブロックの和を $U$ に追加する。
+これは $M$ の操作だけででき、\eqref{eq:sim}, \eqref{eq:Rcong} により新しいテンソルは
+$U'$ と $\ell^{b_{\mathrm{sim}}}$ を法として一致する。各 $\ell$ の上の $n_v$ の和は $1$。
+従って同補題で $R\ge e^{900X}$、
+$a=\min_\ell b_{\mathrm{sim}}\log\ell\ge\tfrac12e^{-410X}h$ とできる。
+弱めて $R\ge e^{512X}$ としても $u\le10e^{-102X}$。二項エントロピーは
+$u(1-\log u)$ 以下、$1/(1-u)\le2$、$w\le e^X$ より
+\begin{equation}\label{eq:cheap}
+ U\ne0,\qquad m_*\big(\cH(U')-\cH(U)\big)
+ \le40(1+102X)e^{-X}<1 .
+\end{equation}
+つまり標的の\textbf{差}を一つ追加する費用は極めて小さい。
+
+
+\subsection{挿入する位置を一点だけに記録する}
+$\cH$ が全添字の配置について同時に凸であることを使う。
+この性質と、既に共有されている番号の複製費用は \ref{sec:convex} で示す。
+$H_0=\cH(U)$ とし
+\[
+ P_{\mathrm{ref}}=|AL|n\log m_-+\lambda_h n\log D+|MT_0|n\log m_+
+                         +|MT_0|\log d
+\]
+とおく。次の上下界がある。
+\begin{equation}\label{eq:reference}
+ H_0\le P_{\mathrm{ref}}+|MT_0|n,\qquad
+ \cH(W_*)+|MT_0|\log d\ge P_{\mathrm{ref}}-5e_{\mathrm{gap}}X .
+\end{equation}
+第一式は $L,M$ の $D^n$ ワイヤから作る。$L$ に $x$ を残しそのマスクを $A$ に送る。
+$M$ では入力 $x$ から一つの写像で、補助ラベル $i$、出力 $y$、列 $k$、行 $v$ に
+$(D_i)_{v,k}\prod_j(R_{ij})_{y_j,x_j}$ を対応させる。$y$ のマスクと行を $T_0$ に送る。
+余分は $|MT_0|\log(r/d)\le|MT_0|n$ である。
+
+第二式には $L,M$ の共通の高さを $v$ に動かしたときの $W_*$ の値 $f(v)$ を考える。
+上の構成で行列を除けば $P_{\mathrm{ref}}$ の初めの三項（高さ $v$ で）が上界となる。
+$v=0$ では等号である。実際 $x,y$ のマスクの各ファイバー内の番号を
+$A,T_0$ にそれぞれ $(D/m_-)^n,(D/m_+)^n$ のワイヤで送り、$L,M$ の添字を消すと、
+マスクと合わせて $A,T_0$ の間の $D^n$ 次可逆行列が復元される。従って
+\[
+ f(0)\ge s_A n\log D-n\log(D/m_-)-G_0n\log(D/m_+)
+\]
+はその上界に等しい。上界の $0$ での微分は零なので、左側の割線の傾きと凸性から
+$f(t)\ge f(0)$。上界の増分は \eqref{eq:detours} で高々 $5e_{\mathrm{gap}}X$ である。
+
+$C=W_*\otimes S_1$ とし、$M$ の一つの固定ブロックを使い $U$ と同じ形に零で埋める。
+$1\le m\le m_*$ に対し
+\begin{equation}\label{eq:word}
+ X_m=\sum_{k=1}^m e_k^{(M)}\otimes U^{\otimes(k-1)}\otimes C\otimes U^{\otimes(m-k)}
+\end{equation}
+を作る。位置 $k$ は $M$ だけに付く。
+\[
+ \sigma_0=\zeta/2,\qquad \alpha_0=\frac{\sigma_0}{2(\sigma_0+20)},\qquad
+ L_c=1+w\log\frac3{2^{\alpha_0}-1}.
+\]
+\begin{lem}\label{lem:insertion}
+$\cH(X_m)\le mH_0+L_c$。増分の上界は $m$ に依存しない。
+\end{lem}
+\begin{proof}
+各 $v$ で $\|S_a\|_v$ が小さい方の $a$ を一つ選び、全挿入位置で
+$S_1=S_a+(S_1-S_a)$ と分けて $X_m=E_v+Y_v$ とする。
+位置が区別され $E_v\ne0$。$a=1$ なら $Y_v=0$。
+$a=2$ なら $(U')^{\otimes m}$ の新ブロックを一度だけ使う項を選び、位置を記録して
+ブロック番号を固定番号に付け替えると $Y_v$ を得る。この全操作は $M$ ででき、
+\eqref{eq:cheap} より $\cH(Y_v)\le mH_0+1$。
+一方
+\[
+ \log\|E_v\|_v=(m-1)\log\|U\|_v+\log\|W_*\|_v+\min_a\log\|S_a\|_v .
+\]
+\eqref{eq:Uheight} より $m_*\cL(U)\le\zeta h/8$。
+無限素点での Euclid ノルムへの補正は各項で成分数の対数の半分、
+すなわち $(\log m+10mXH_*)/2\le\zeta h/8$ 以下である。
+ここで $m\le2e^{100X}$、$H_*\ge e^{150X}$、$h\ge H_*^2$ を用いた。
+$\Q$ からの重みは変わらず、\eqref{eq:saving} により
+$\sum_v n_v\log F_v(E_v)\le(1/8+1/4-1+1/8)\zeta h=-\sigma_0h$。
+正の部分の和は $E_v,Y_v$ とも $3h$ を $-\zeta h$ の代わりに使って
+$(3+\zeta/2)h<10h$。$h>2\log2/\sigma_0$ なので補題\ref{lem:choice} を適用する。
+\end{proof}
+
+\subj{剰余体で位置を検出して矛盾を得る}\label{sec:errors}
+\src{\vv\ \S\S5.4--5.6、\abc\ Proposition 9.4、Corollary 10.3.
+極限をとるのはここでは検査用素数 $p$ だけである。}
+
+\subsection{剰余体への移行で階数を保つ方法}
+$\F_p$ 上で階数の低い行列を標数零に持ち上げると階数が上がり得る。
+先に値が持ち上げ方によらないことを示し、階数を使う操作は剰余体上で行う。
+
+\begin{lem}\label{lem:residue}
+$K_{\mathrm{t}}$ 上の固定有限個の非零テンソルのリストと、幅・成分数の上界
+$W',p^{D'}$ を指定する。$p\equiv1\bmod4$ を無限大に向かわせると、
+上界内の $\F_p$ 上の配置テンソルに、次の性質を持つ値 $H_p$ を与えられる。
+\begin{enumerate}[label=(\roman*)]
+\item リストの還元では $H_p(\bar Y)=\cH(Y)+o(1)$。
+\item 積、局所操作、直和、通常の和、ワイヤと行列の階数の規則は、上界を満たす
+固定有限回の演算で $o(1)$ の加法誤差まで成立する。零の値は $-\infty$ とする。
+\item $a,b$ の二点の添字が同じ $1,\ldots,m$ の値で支えられるとき、それをさらに
+$z$ に複製する増分は $(|az|+|zb|-|ab|)\log m+o(1)$ 以下。
+幅 $\lambda_h$、高さ $t$ の長方形の四隅に置いた非零テンソルの、左対右、下対上の
+行列階数をそれぞれ $r_h,r_v$ とすれば
+\begin{equation}\label{eq:rectangle}
+ H_p(Y)\le\lambda_h\log r_h+t\log r_v+o(1).
+\end{equation}
+このときに使う配置も上界内に含める。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$p$ は $K_{\mathrm{t}}$ で分解するから不分岐で剰余体 $\F_p$ の $v\mid p$ を選べる。
+$\theta>W'D'+1$ を固定する。大域テンソル $Y$ は有限個を除き $F_v(Y)=1$ である。
+そのような素点で $\cH(Y)-P_v(Y)$ は非負で、\eqref{eq:ach} から
+その期待値の加重和は $\theta\sum_v n_v\log^+F_v(Y)$ 以下。
+$n_v\ge1/2$ なので選んだ素点列でリストの差の総和の期待値は零に収束する。
+各 $p$ で総和が期待値の二倍以下の共通の $P_v$ を一つ選べる。
+期待値が零ならほとんど確実に零である。
+
+非零の剰余テンソルに対し任意の整な持ち上げでの $P_v$ を $H_p$ とする。
+単元成分の抽出によりこの値は非負である。二つの持ち上げの差は各成分が $p$ の倍数で、
+座標テンソルに展開して \eqref{eq:soft} を使うと値は
+$-\theta\log p+W'D'\log p\le-\log p$ 以下。
+両方向に和の評価を使えば、幅 $w>0$ で持ち上げ間の差の絶対値は
+$w\log(1+p^{-1/w})\le W'\log(1+p^{-1/W'})=o(1)$。幅零なら両方とも零である。
+従って (i) が成り立つ。剰余体上の局所線形操作の行列を整に持ち上げると、
+結果は剰余体での結果の持ち上げになる。行列は剰余体で階数だけのワイヤに双方向に
+変換してから、その操作を持ち上げる。$\operatorname{soft}_w$ は各入力の変化の最大値で
+変化が抑えられる。これで (ii) が従う。
+
+(iii) には \ref{sec:convex} の二つの不等式を、固定した $p$ の $P_v$ に対し
+持ち上げ上で使う。複製には等値の台以外で零の持ち上げを使う。
+長方形では各点 $(u,v')$ を $(2u,0)$ と $(0,2v')$ の中点として配置の同時凸性を使う。
+両端は二点の行列なので (ii) より
+$\tfrac12(2\lambda_h\log r_h+2t\log r_v)+o(1)$ が上界となる。
+付録の証明中の大きな冪は $P_v$ 上の厳密な計算であり、ここでの成分数制限を受けない。
+\end{proof}
+
+リストには $U,X_{m_*},X_{m_*-1},W_*$ をとり、還元にも同じ記号を使う。
+$p$ を動かす前に $m_*$ まで固定したので、$b,d_V$ が $p$ の多項式で抑えられることから、
+以下の全演算をまかなう $W',D'$ を固定してよい。巨大な $m_*$ に一様な収束率は要らない。
+
+\subsection{一因子の検査}
+検査 $\operatorname{Act}$ は $A,T_0$ の間に次元 $d_V^n$ のワイヤを一本加える。
+$A$ では $\alpha$ に応じてその端に $\bigotimes_j F^-_{\alpha_j}$ の転置を作用させる。
+従って $A$ のパケット添字が $a=(a_j)$ なら $T_0$ の端では
+$\bigotimes_j F^-_{\alpha_j} e_{a_j}$ が得られる。ここに行列の行添字と共に
+$\cD_\delta$ を施す。両マスクは残す。ブロック番号を省略した次元は
+\[
+ \begin{array}{c|cccc}
+  & A & L & M & T_0\\ \hline
+  \text{検査前}&m_-^n&D^n&D^nd&m_+^nr\\
+  \text{検査後}&m_-^n b^n&D^n&D^nd&m_+^nb^nd
+ \end{array}
+\]
+となる。理想的には $U$ は零、$C$ は $W_*$ に固定番号、$MT_0$ の $d$ ワイヤ、
+$AT_0$ の $b^n$ ワイヤを掛けた $C_{\mathrm{id}}$ に移る。
+$P_{\mathrm{id}}=P_{\mathrm{ref}}+s_A n\log b$ とおくと \eqref{eq:reference} より
+\begin{equation}\label{eq:ideal}
+ H_p(C_{\mathrm{id}})\ge P_{\mathrm{id}}-5e_{\mathrm{gap}}X+o(1).
+\end{equation}
+
+\begin{lem}\label{lem:twoerrors}
+$B\ge1$, $\log4<\beta\lambda B/4$、
+$G_0\log C_{\mathrm{dim}}+|MT_0|<19c_0B$ なら
+\[
+ \max\{H_p(\operatorname{Act}(U)),\
+        H_p(\operatorname{Act}(C)-C_{\mathrm{id}})\}
+ \le P_{\mathrm{id}}-c_0X+o(1).
+\]
+\end{lem}
+\begin{proof}
+$B_{ij}=\mathbf F^+_{ij}(R_{ij}\otimes I_b)$ とおく。
+入力の切断を輸送した写像は $B_{ij}+\Delta_{ij}$ で、$Db$ 次元から $Dd_V$ 次元への写像である。
+各ブロックで
+\[
+ (R_{ij})_{y_j,x_j}F^-_{\alpha_j}
+ =(R_{ij})_{y_j,x_j}F^+_{ij,\delta_j}+\Delta_{ij}[y_j,x_j].
+\]
+$n$ チャネルで積を展開し、行列の指定列と共に復号する。
+$\Delta_{ij}$ が $\beta n$ 個以下なら \eqref{eq:decode} により補助ラベルは零になる。
+標的では各因子で $\pi$ による射影が行われ、両切断が $\pi$ を分裂させるので
+$\Delta_{ij}$ が一個でもあれば零、なければ正確に $C_{\mathrm{id}}$ が出る。
+
+残りから検査行列、マスクの複製、復号を一旦外し、
+\[
+ \cE_i=\sum_{|I|>\beta n}\bigotimes_{j=1}^n B_{ij}(I),\qquad
+ B_{ij}(I)=
+ \begin{cases}\Delta_{ij}&j\in I,\\ B_{ij}&j\notin I\end{cases}
+\]
+とする。$U$ 側では $\cE_i$ を $M$ に全補助ラベルについて重ね、$C$ 側では
+$\cE_*$ 一つを用いる。そのどちらかを $\cE$ と書く。
+ラベルごとの値を先に足すと $w\log N$ の損失が出るので、重ねたまま評価する。
+$x,y$ を $L,M$ に保ち、各パケット添字はその直下に置く。
+
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,pt/.style={circle,inner sep=1.9pt,fill=ink}]
+\draw[ink,thick] (0,0) rectangle (4.6,1.75);
+\draw[dashed,thick,sea] (2.3,-.36)--(2.3,2.04) node[above] {$r_h$};
+\draw[dashed,thick,sea] (-.5,.87)--(5.1,.87) node[right] {$r_v$};
+\node[pt,label=above:{$L\ (x)$}] at (0,1.75) {};
+\node[pt,label=above:{$M\ (y,i)$}] at (4.6,1.75) {};
+\node[pt,label=below:{$b^n$}] at (0,0) {};
+\node[pt,label=below:{$d_V^n$}] at (4.6,0) {};
+\node[below] at (1.1,0) {$\lambda_h$};\node[left] at (0,1.32) {$t$};
+\draw[->,ink,thick] (-.08,0)--node[above] {$1$} (-2.4,0) node[left] {$A$};
+\draw[->,ink,thick] (4.68,0)--node[above] {$G_0$} (7.3,0) node[right] {$T_0$};
+\end{tikzpicture}
+\end{center}
+$\cE=0$ なら結論は明らか。以下では同じ非零テンソルを二方向に切る。
+
+\step{左対右}
+$\cE$ を $(\F_p^{Db})^{\otimes n}$ からラベル別の出力の直和への写像とみる。
+$\Delta_{ij}=E_{ij}+E'_{ij}$ に展開する。$E$ が $u$ 個、$E'$ が $v$ 個、残りが $B$
+という各固定配置の階数は
+\[
+ (Db)^n e^{-\lambda Bu}\min\{1,N e^{-\kappa Bv}\}
+\]
+以下である。実際、$E_{ij}$ はそのチャネルの $\bigcap_i\ker E_{ij}$ による商を通るので
+初めの因子は共通である。個々のラベル内では $E'$ の分も小さくなるので、こちらは
+ラベル数を掛けてもよい。$u+v>\beta n$ なので $u\ge\beta n/2$ または
+$N e^{-\kappa Bv}\le2e^{-4JX}$。高々 $3^n$ 通りを足し
+$\log r_h\le n\log(Db)-\beta\lambda X/4$ を得る。
+
+\step{下対上}
+今度は $\Delta_{ij}$ を分解する前に戻る。
+$i,x,y$ を固定したパケット添字のスライスは、各 $j$ で記号全体にわたる
+$F^-_\alpha,F^+_{ij,\delta}$ の張る空間のテンソル積に入る。
+$\Delta_{ij}$ のブロックが二つの切断の差のスカラー倍だからである。
+この性質は $E_{ij}$ と $E'_{ij}$ には別々には要求していない。
+一チャネルの次元は $m_-+m_+$ 以下で $x,y,I$ に依存しない。従って
+$r_v\le N(m_-+m_+)^n$、
+$t\log r_v\le t(J+C_{\mathrm{mask}}+5)X\le c_0X$。
+$\lambda_h\beta\lambda/4=25c_0$ と \eqref{eq:rectangle} から
+\[
+ H_p(\cE)\le\lambda_h n\log(Db)-20c_0X+o(1).
+\]
+
+パケット添字を $A,T_0$ に移し、$L,M$ からそれぞれマスクのコピーを送る。
+$M$ で一つの写像
+$e_{i,y}\mapsto\sum_{k=1}^d\sum_{v=1}^r(D_i)_{v,k}e_{i,y,k,v}$ により行列を挿入する。
+標的では $S_1$ と固定番号を使う。ラベル、$y$ と列 $k$ は $M$ に保ち、
+行 $v$ だけを $T_0$ に送って復号する。線形性から求める誤差そのものが得られ、
+増分は高々
+\[
+ n\log b+G_0n\log d_V+|AL|n\log m_-+|MT_0|n\log m_+
+       +|MT_0|\log r+o(1).
+\]
+$\lambda_h n\log(Db)$ を足したものは
+$P_{\mathrm{id}}+G_0 n\log(d_V/b)+|MT_0|\log(r/d)+o(1)$。
+仮定により超過分は高々 $19c_0X+o(1)$ なので補題を得る。
+\end{proof}
+
+\subsection{挿入位置の回復}
+\begin{proof}[定理\ref{thm:obs} の証明の完結]
+$m=m_*$ とし、$B$ に最後の条件
+\begin{equation}\label{eq:Bcond}
+ L_c+|MT_0|+s_A\log C_{\mathrm{dim}}+(2w+e_{\mathrm{gap}})\log2<85e_{\mathrm{gap}}B
+\end{equation}
+を課す。$e_{\mathrm{gap}}>0$ でこの式の他の定数は $B$ の前に確定している。
+
+$X_m$ で $M$ が記録している位置を $k$ とする。
+$A,T_0$ に $m$ ワイヤで検査位置 $j$ を共通に与え、$d_V^n$ ワイヤを一本使って
+$j$ 番目の因子に $\operatorname{Act}$ を施す。両点で $j$ を残し、$T_0$ では
+未使用の行添字を順に並べ、その後に復号出力を置く。結果を $Y$ とし
+$Z=(m-1)H_0+P_{\mathrm{id}}+s_A\log m$ とおく。
+補題\ref{lem:insertion} と \eqref{eq:reference} より
+\begin{align}
+ H_p(Y)&\le mH_0+L_c+s_A\log m+s_A n\log d_V+o(1)\notag\\
+       &\le Z+L_c+n\big(|MT_0|+s_A\log C_{\mathrm{dim}}\big)+o(1).
+       \label{eq:testactual}
+\end{align}
+
+各 $(j,k)$ の操作を理想出力に替えたものを $Y_*$ とする。
+$j=k$ のときだけ生き残り、そこが $C_{\mathrm{id}}$、他は $U$ となる。
+番号は $A,M,T_0$ に共通になった。$A,M$ の番号をさらに $L$ に複製すると
+\eqref{eq:detours} より増分は $(e_{\mathrm{gap}}/10)\log m+o(1)$ 以下。
+すると全四点でブロックが分かれ、直和なので値は $w\log m$ だけ増えた形で計算できる。
+\eqref{eq:ideal} と複製の上界を使い
+\begin{equation}\label{eq:testideal}
+ H_p(Y_*)\ge Z-5e_{\mathrm{gap}}X+\tfrac9{10}e_{\mathrm{gap}}\log m+o(1)
+        \ge Z+85e_{\mathrm{gap}}X+o(1).
+\end{equation}
+
+\step{誤差を $2m$ 項にまとめる}
+ここまでの上下界は異なるテンソルに対するものなので、差を評価する必要がある。
+$m^2$ 個のまま足すと $2w\log m$ の費用となる。
+検査位置 $j$ を固定して $k$ についてまとめると、固定番号と局所的な並べ替えを除き
+\[
+ \begin{array}{c|l}
+ k=j&U^{\otimes(m-1)}\otimes(\operatorname{Act}(C)-C_{\mathrm{id}})\\
+ k\ne j&X_{m-1}\otimes\operatorname{Act}(U).
+ \end{array}
+\]
+第二行は、検査位置を除いた語が $X_{m-1}$ の全項であることによる。
+$M$ で $j$ を飛ばす順序保存の付け替えをすれば元に戻る。
+補題\ref{lem:insertion}, \ref{lem:twoerrors} と和の評価により
+\begin{align*}
+ H_p(Y-Y_*)&\le Z+L_c-c_0X+e_{\mathrm{gap}}\log m+w\log2+o(1)\\
+            &\le Z+L_c+(w+e_{\mathrm{gap}})\log2+o(1).
+\end{align*}
+最後は $\log m\le100X+\log2$、$100e_{\mathrm{gap}}\le c_0$ を使った。
+$Y_*=Y-(Y-Y_*)$ に再度和の評価を使い、\eqref{eq:testactual} と
+\eqref{eq:testideal} を合わせる。$p$ に依存する $b$ を含め $Z$ が消える。
+$p\to\infty$ とすると
+\[
+ 85e_{\mathrm{gap}}nB\le L_c+n\big(|MT_0|+s_A\log C_{\mathrm{dim}}\big)
+                          +(2w+e_{\mathrm{gap}})\log2 ,
+\]
+これは $n\ge1$ と \eqref{eq:Bcond} に反する。
+\end{proof}
+
+\step{「十分大きい」の依存関係}
+$s,C_*,\rho,\zeta$ が決まると \eqref{eq:trconst} の $q$ 以外の定数と
+\eqref{eq:boxes} の $r_0,\lambda,C_{\mathrm{mask}}$、四点の配置は確定する。
+$B$ は \eqref{eq:patherror} の $\eta$ を除く部分、補題\ref{lem:twoerrors}、
+\eqref{eq:Bcond} に十分大きくする。$K$ は $\log D/H_*$ と標的側の
+\eqref{eq:Rheight} の $1/K$ の項を小さくするためにとる。任意の $Q$ の後、
+$n$ は $Q^2$ の倍数で、$X=nB$ の指数減衰が固定定数と $n,X$ の多項式を吸収するようにとる。
+特に $L_b/H_*=O_s(e^{-300X})$、修正の誤差は $O_s(Xe^{-X})$ の項と
+$H_*$ に関して消える項からなる。最後に $H_*$ を大きくすると、箱の丸めと
+\eqref{eq:interpars}、$\log^2 H_*/H_*$ の誤差、$\ell>m$、成分数から来る誤差の全てを
+処理できる。中間の $H_*$ の下界は $p$ に依存しない。
+以上により定理\ref{thm:obs}、定理\ref{thm:marked}、従って主定理が順に従う。
+
+
+\medskip
+\noindent{\color{linecol}\rule{\linewidth}{.55pt}}
+\subsection*{証明を振り返る}
+\step{行列乗算に由来する量が必要になった箇所}
+検査位置の番号を二点だけで共有すれば、次元 $m$ の恒等行列が一つあればよい。
+検査が完全に成功すると、標的の挿入位置まで同じ番号になり、四点全体で共有できる。
+このときの値の差を、動かす添字とともに書くと
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+操作 & 番号を置く点 & 番号に由来する値の増分 \\ \midrule
+標的を一回挿入 & $M$ & 高々 $L_c$（補題\ref{lem:insertion}）\\
+検査位置を供給 & $A,T_0$ & $s_A\log m$\\
+理想的な検査後に複製 & $A,M,T_0$ から四点へ & 高々 $e_{\mathrm{gap}}\log m/10+o(1)$\\
+全点に同じ番号がある直和 & $A,L,M,T_0$ & $w\log m+o(1)$ \\ \bottomrule
+\end{tabular}
+\end{center}
+最終行は直和を構成する一項を基準にした値である。上の三行と最終行を比較すると、
+番号だけで $(9/10)(w-s_A)\log m$ の差が生じる。四点を一直線に置けば
+$w=s_A$ となってこの差は消える。高さをわずかに変えた四点を使い、
+$\log m$ を $100X$ 程度にした理由がここにある。実際の検査に誤差があっても、
+二種類の行列化の階数と \eqref{eq:testactual} 以下の評価がこの差を保つ。
+
+\step{算術への戻り方}
+挿入位置を一箇所に記録するだけなら安く済むという最初の行には、
+多数の $\ell$ での合同と、各素点で二行列の小さい方を使う操作が必要だった。
+後者が有利なのは、異なる座標の接触が共通因子に集まり、\eqref{eq:local-min} の
+右辺が負になったからである。従ってこの矛盾は、原点まで戻れば
+\eqref{eq:excess-integral} の一つの密度 $\ell_B$ だけを引いた後の余剰を制限している。
+これが標点付き直線の同時計数で一つの素数に係数 $1$ を与える。
+多様体上で再び係数 $1$ が残る理由は \eqref{eq:cost} の外積の計算であった。
+\appendix
+\renewcommand{\thethm}{\Alph{section}.\arabic{thm}}
+\renewcommand{\theequation}{\Alph{section}.\arabic{equation}}
+\subj{偏極補題と切断多項式環の自由性}\label{sec:polar}
+\src{\abc\ \S5. 補題\ref{lem:polar} の証明。}
+
+\step{長さ一の例}
+対角線 $z\mapsto(z,\ldots,z)$ 上で $z^d$ を復元したければ、$p>n\ge d$ のとき
+$\sigma_d(X)=\binom nd^{-1}\sum_{|I|=d}\prod_{i\in I}X_i$ が使える。
+一変数に次数が集中せず、さらに
+$\sigma_d(X+z\mathbf1)=\sum_{k=0}^d\binom dk\sigma_k(X)z^{d-k}$ である。
+これは固定 $k$ 部分集合が $\binom{n-k}{d-k}$ 回現れることによる。
+一般にも欲しいのは平行移動を保つ線形な延長であり、積を保つことは求めていない。
+
+\subsection{平行移動を加群構造に変える}
+$D=\floor{cnqP}$ とする。$W_s^f$ 上のスカラー多項式の次数付き双対
+$R=\bigoplus_d(\F_p[W_s^f]_d)^\vee$ に
+\[
+ (uv)(h)=(u\otimes v)(h(X+Y))
+\]
+で積を入れる。加法群の法則と斉次性により、これは零での評価を単位とする可換次数環である。
+$W_s^n$ 上の同じ環は各チャネルの次数付き双対のテンソル積である。
+これをどれかのチャネルで次数 $sqP$ を超える多重次数の和で割って $B$ とする。
+割る部分はイデアルで、その双対側の制限が各チャネルの次数上界になる。
+$\cA$ による引き戻しの転置とこの商を合成すると、加法性から次数環準同型
+$\cA_*:R\to B$ を得る。
+
+$R$ 加群 $M$ が「次数 $D$ まで自由」とは、斉次元 $m_\alpha$ があり
+$0\le d\le D$ で $\bigoplus_\alpha R_{d-\deg m_\alpha}\to M_d$,
+$(r_\alpha)\mapsto\sum_\alpha r_\alpha m_\alpha$ が同型であることをいう。
+もし $B$ がこの意味で自由なら次数零の生成元を $1$ にとり、その成分への射影
+$L:B\to R/R_{>D}$ を得る。$D$ より上では零とすれば次数をまたぐ積についても $R$ 線形。
+$\cT=L^\vee$ とすると、補題\ref{lem:polar} の恒等式の両辺に $z$ の係数抽出 $u$ と
+$\Xi$ の係数抽出 $v$ を施した式は $L((\cA_*u)v)=uL(v)$ を $g$ と対にしたものである。
+全係数抽出を使えるので形式的恒等式となる。
+
+\subsection{二度の特殊化}
+次数付きベクトル空間を固定し、構造定数をパラメータ $t$ の多項式として変化させる。
+$t\ne0$ が全て同型なら $t=0$ での次数 $D$ までの自由性で十分である。
+零での生成元の座標を固定すれば各次数の同型を検査する行列式は有限個であり、
+代数閉包上でそれらが全て非零の $t\ne0$ がとれる。この議論は $p$ ごとに行う。
+自由性は体拡大から降りる。小さい体で $M/R_{>0}M$ の斉次基底を持ち上げれば
+次数の帰納法で生成し、拡大後の自由性で各次数の全射が同次元と分かるためである。
+
+\step{Witt の繰り上がりを消す}
+両側で新座標 $Y_j=t^{jp^j}X_j$ を使う。
+加法と符号和の第 $j$ スロットの線形部分は不変。他の項は低いスロットだけを使い、
+次数 $p^j$ でエネルギー $e\le(j-1)p^j$ だから $t^{jp^j-e}$ が掛かる。
+零ではスロットごとに独立な加法となり、$\cA$ が各スロットに作用する。
+双対の積、写像、チャネルの商もこの特殊化を持つ。
+
+\step{指数の $p$ 進各桁を線形化する}
+一つの加法スロット $j$ で $m$ 次係数抽出を $u_m$ とすると
+$u_a u_b=\binom{a+b}a u_{a+b}$。その次数環は
+\[
+ \F_p[e_0,e_1,\ldots]/(e_h^p:h\ge0),\qquad e_h=u_{p^h},\quad\deg e_h=p^{j+h}.
+\]
+$m=\sum_h m_hp^h$ で $(1+z)^m=\prod_h(1+z^{p^h})^{m_h}$ を比較すれば
+$\prod_h e_h^{m_h}=(\prod_h m_h!)u_m$ と $e_h^p=0$ が従う。
+各組 $(j,h)$ の入力側の第 $l$ 生成元の像は、同じ組でチャネル側の生成元の
+$\sum_i a_{il}e_{i,j,h}$ と長さ二以上の積の和である。
+実際、チャネルの第 $j$ 変数の $p^h$ 乗は加法的だから正次数二因子以上の積を消し、
+線形係数 $a_{il}^{p^h}=a_{il}$ を読む。
+行先の全生成元を $t$ 倍し、元の全生成元を $t^{-1}$ 倍してから写す。
+関係とチャネルの切断は単項式だから可能で、長さ $u$ の項には $t^{u-1}$ が付く。
+従って零では各 $(j,h)$ に個別に $\cA$ の線形作用だけが残る。
+
+\subsection{チャネル間の制約を外す}
+$p>\max(sq,cnq)$ を仮定する。重みが $P$ を超えれば $pP$ 以上なので
+$0\le j<s$, $0\le h\le s-1-j$ の組だけを考える。
+各 $j$ で $h=s-1-j$ を最上位と呼ぶ。
+チャネル $i$ の環を $B_i$、最上位生成元の $q$ 乗でも割った環を $C_i$ とする。
+$C_i$ の基底は最上位の指数が $<q$、残りが $<p$ の全単項式である。
+一スロットの下位の最大寄与は $P-p^j$、最上位は $(q-1)P$ なので $s$ 個の和も
+$sqP$ 以下となる。
+
+核 $K_i=\ker(B_i\to C_i)$ は次数 $qP$ から始まる。$K_i$ を次数以上の部分空間で
+濾過し、テンソル積にチャネルごとにこれを適用する。各核の次数片では正次数の
+チャネル生成元は零として作用する。各入力生成元が一チャネルずつの作用の和であるため
+これは $R$ 加群の濾過となり、商は
+\[
+ \bigotimes_{i\in I}C_i\ \text{の次数を}\ e=\sum_{i\notin I}e_i\ge(n-|I|)qP
+ \ \text{だけ上げたものの直和}
+\]
+である。$D$ までに現れる商は高々 $cn$ 行しか失わない。
+短完全列の両端が次数 $D$ まで自由なら商の生成元を持ち上げ、部分加群の生成元と
+合わせれば中央も同範囲で自由である。従って各 $I$ で次数のずれを無視して
+$\bigotimes_{i\in I}C_i$ の自由性を $D$ まで示せばよい。
+
+ここでは各 $(j,h)$ に分解できる。$\sum\lambda_i^2\le cn$、$\lambda_i\ge0$ に対し
+\eqref{eq:moments} と Cauchy--Schwarz より
+\begin{equation}\label{eq:deletion}
+ \sum_i\lambda_i(a_i v)^2\le\sqrt{3c}\,n\|v\|_2^2 .
+\end{equation}
+除いた行の指示関数に適用すれば残る列は実数上独立であり、
+十分大きい素数でも小行列式により独立である。下位ではこの列を線形座標に補えばよい。
+標数 $p$ の可逆線形変換は変数の $p$ 乗のイデアルを保つので補座標の単項式が自由基底である。
+最上位では重み $P$ だから通常次数 $\floor{cnq}<p$ までしか使わず入力の $p$ 乗関係は
+無関係だが、出力には $q$ 乗関係がある。これだけを次で処理する。
+
+
+\clearpage
+\subsection{最上位の自由性を Koszul 複体で示す}
+$S=\R[x_i:i\in I]/(x_i^q:i\in I)$ に
+$E_j=\sum_{i\in I}a_{ij}x_i$ を掛けて $\R[t_1,\ldots,t_f]$ を作用させる。
+$S\otimes\bigwedge^\bullet\R^f$ の微分 $\partial=\sum_j E_j\iota_j$ を使う。
+$\iota_j$ は第 $j$ 座標での縮約であり、多項式次数と外次数の和は保存される。
+単項式を直交とし
+\[
+ \|x^d\|^2=\prod_{i\in I}\frac{d_i!(q-1)!}{(q-1-d_i)!}
+\]
+とおくと、乗算の随伴 $x_i^*$ は係数 $d_i(q-d_i)$ で指数を一つ下げる。
+$[x_i^*,x_i]$ の固有値は端点も含めて $q-1-2d_i$ である。
+外積の標準内積で $\iota_j\iota_l^*+\iota_l^*\iota_j=\delta_{jl}$ より
+\[
+ \partial\partial^*+\partial^*\partial
+ =\sum_j E_j E_j^*+\sum_{l,j}[E_l^*,E_j]\,\iota_l^*\iota_j .
+\]
+第一項は半正定値で、第二項の交換子行列は $x^d$ 上で
+$\sum_{i\in I}(q-1-2d_i)a_i^\top a_i$ となる。
+$\sum_i d_i\le cnq$ なら $\sum_i d_i^2\le q\sum_i d_i\le cnq^2$。
+\eqref{eq:deletion} を除いた行の指示関数と $d_i/q$ に適用すると行列の下界は
+\[
+ n\big((q-1)(1-\sqrt{3c})-2q\sqrt{3c}\big)\id
+ \ \succeq\ n(q-1)(1-5\sqrt{3c})\id\succ0 .
+\]
+外次数 $h>0$ の $\eta$ に対し $\sum_j\|\iota_j\eta\|^2=h\|\eta\|^2$ なので
+Laplacian は正定値である。境界に直交するサイクルは $\partial,\partial^*$ の両方で
+消えるから零。従って総次数 $\floor{cnq}$ まで正の外次数で完全である。
+
+次数別の Euler 標数をとると Hilbert 級数について
+\[
+ (1-z)^f H_S(z)=H_{S/(E_1,\ldots,E_f)}(z)\pmod{z^{\floor{cnq}+1}} .
+\]
+右辺の商の斉次基底を持ち上げれば生成し、級数の等式から必要範囲で自由に生成する。
+$\Q$ に降ろし、生成元の分母と同型の行列式が消える有限個の素数を除けば
+$\F_p$ でも全ての $I$ に対し同時に成立する。$I$ の候補は固定有限個である。
+
+以上を各桁でテンソル積にし、チャネルの濾過を戻し、二つの特殊化を逆にたどると
+$B$ の次数 $D$ までの自由性が得られる。最初の双対化により補題\ref{lem:polar} が従う。
+\hfill$\square$
+
+\subj{全添字の同時凸性と共有番号の複製}\label{sec:convex}
+\src{\abc\ Proposition 10.1 と Lemma 10.2。
+\eqref{eq:reference} と補題\ref{lem:residue} で使った幾何的な二つの評価を証明する。}
+
+ここで $\cP$ は $\cH$ または有限素点での一つの $P_v$ とする。
+演算の行列には整係数を用いる。従って剰余体に移る前の段階で厳密な不等式を得る。
+
+\subsection{一添字の移動に外積代数を使う}
+非零テンソル $Y$ の全添字の位置を $\mathbf x=(x_1,\ldots,x_h)$ として値を
+$\cP_Y(\mathbf x)$ と書く。示すべきは
+\begin{equation}\label{eq:conv}
+ \cP_Y((1-\alpha)\mathbf a+\alpha\mathbf b)
+ \le(1-\alpha)\cP_Y(\mathbf a)+\alpha\cP_Y(\mathbf b)\quad(0\le\alpha\le1).
+\end{equation}
+まず次元 $q>1$ の一添字だけを $a$ から $b$ に動かし、$d=|ab|>0$ とする。
+他の配置を固定して両端の値を $N_a,N_b$ と書く。
+$k$ 乗の対応する添字をまとめて
+$Y^{\otimes k}=\sum_{j=1}^Q e_j\otimes Y_j$、$Q=q^k$ とする。
+
+$Q$ 次元空間の外積代数上で $L_i u=e_i\wedge u$、$D_j$ は第 $j$ 双対基底での縮約とする。
+外次数 $1\le l<Q$ で $R=\binom Ql$, $R_\pm=\binom Q{l\pm1}$ とおけば
+$D_jL_i+L_iD_j=\delta_{ij}I_R$ である。
+$ab$ の $R$ ワイヤを追加し、列を $a$、行を $b$ に置き、添字 $i$ ごとに
+\[
+ Y_i\otimes I_R=
+ \underbrace{\sum_jY_j\otimes D_jL_i}_{U_i}
+   +\underbrace{\sum_jY_j\otimes L_iD_j}_{V_i}
+\]
+と分ける。$U=(U_i)_i,V=(V_i)_i$ とし、$i$ を $z=(1-\alpha)a+\alpha b$ に置く。
+$\nu(Z)=(\cP(Z)-d\log R)/k$ とすれば $\nu(U+V)$ は欲しい値であり、和の評価から
+$\max(\nu(U),\nu(V))+O(1/k)$ 以下である。各項の計算には次の次元のワイヤを使う。
+\[
+ \begin{array}{c@{\quad}ccccc}
+  &a&&z&&b\\
+  U&\id&\xrightarrow{\ R\ }&L_i&\xrightarrow{\ R_+\ }&D_j\\
+  V&D_j&\xrightarrow{\ R_-\ }&L_i&\xrightarrow{\ R\ }&\id
+ \end{array}
+\]
+元の添字 $j$ は $D_j$ のある場所に置いて総和をとり、$i$ は自由に残す。
+全ての演算は外積の標準基底で整である。$|az|+|zb|=d$ により
+\begin{equation}\label{eq:moveone}
+ \nu(U)\le N_b+\frac{|zb|}k\log(R_+/R),\qquad
+ \nu(V)\le N_a+\frac{|az|}k\log(R_-/R).
+\end{equation}
+$|c|\le d\log q$ のとき $l=l(k)$ を選んで
+$(d/k)\log(R_\pm/R)=\pm c+o(1)$ とできる。
+実際 $R_+/R=(Q-l)/(l+1)$、$R_-/R=l/(Q-l+1)$ で、
+$c>0$ なら $l=\floor{Q^{1-c/(d\log q)}}$、$c<0$ なら $-c$ に対する選択の $Q$ での補数、
+$c=0$ なら中央の次数をとる。$q$ ワイヤで両方向に移動できるから
+$|N_a-N_b|\le d\log q$。そこで $c=N_a-N_b$ とすれば両上界が
+$(1-\alpha)N_a+\alpha N_b+o(1)$ になり、$k\to\infty$ として一添字の場合を得る。
+
+\subsection{混合した配置の係数を半分ずつ減らす}
+移動する添字の個数について帰納する。自明な移動は省き $0<\alpha<1$ とする。
+区別した一添字以外が全て始点にある場合と終点にある場合を $j=0,1$ として、
+端点の四通りの値を $N_{ja},N_{jb}$ とし $\delta_j=N_{ja}-N_{jb}$ と書く。
+$0\le\gamma\le\alpha(1-\alpha)$ に対し
+\[
+ F_\gamma(N)=(1-\alpha)N_{0a}+\alpha N_{1b}+\gamma(\delta_1-\delta_0)
+\]
+とする。これは順に $1-\alpha-\gamma,\gamma,\gamma,\alpha-\gamma$ を重みとする平均である。
+一添字の凸性と残る添字の帰納法を別々に適用すると、求める値は
+$F_{\alpha(1-\alpha)}(N)$ 以下である。対角二項だけの $F_0$ を得たい。
+
+任意のこの個数の移動と任意の静止添字について上界 $F_\gamma$ が成立すると仮定する。
+先ほどの分解を $c=(\delta_0+\delta_1)/2$ で行い、追加したワイヤの両端は静止させる。
+$U,V$ の正規化した端点値の上界は $o(1)$ を除きそれぞれ
+\[
+ N^U_{j,\cdot}=(\min(N_{ja},N_{jb}+c),N_{jb}),\qquad
+ N^V_{j,\cdot}=(N_{ja},\min(N_{jb},N_{ja}-c)).
+\]
+実際、元の添字が新添字と同じ端点にあれば、二つの外積演算をともにその点で行える。
+行列 $B_{iu}=D_uL_i$ または $L_iD_u$ を使い、元の添字 $u$ とワイヤの近い側の添字を
+$a$ では $e_u\otimes e_r\mapsto\sum_{i,s}(B_{iu})_{rs}e_i\otimes e_s$、
+$b$ では $e_u\otimes e_s\mapsto\sum_{i,r}(B_{iu})_{rs}e_i\otimes e_r$ とすればよい。
+もう一方の上界は \eqref{eq:moveone} を $z=a,b$ で使う。
+
+各行で二列の差は $\min(\delta_j,c)$ と $\max(\delta_j,c)$ になる。
+$c$ が中点だから両表で差の変化は符号も含めて $(\delta_1-\delta_0)/2$。
+対角項は増えない。よって
+$\max(F_\gamma(N^U),F_\gamma(N^V))\le F_{\gamma/2}(N)$。
+各重みが非負で和が一なのでこの正規化で仮定を使え、和の費用は $O(1/k)$。
+$k\to\infty$ で半減が示され、反復すれば \eqref{eq:conv} となる。
+
+\subsection{共有されている番号の複製}
+$a,b$ の添字が $1,\ldots,M$ の同じ番号 $x$ の所でのみ非零の $Y$ をとる。
+$z$ にも同じ添字を追加した $Y'$ に対して
+\begin{equation}\label{eq:copy}
+ \cP(Y')\le\cP(Y)+(|az|+|zb|-|ab|)\log M .
+\end{equation}
+これを証明する。元の添字は保ち、$az$ に $M$ ワイヤ $i$、$zb$ に $2M$ ワイヤ $j$
+を付ける。$a$ で $i$ を残し、$z$ で $y=j-i$、$b$ で $j-x$ を出力し、
+$1,\ldots,M$ の範囲外を捨てる。もし $x=y$ を課せれば各 $i,x$ に対し
+$j=i+x$ が唯一に決まり、$Y'$ と独立な $ab$ の $M$ ワイヤが得られる。
+
+三つの線形写像の非零成分に整数の重みを
+\[
+ \underbrace{x^2+2xi}_{a}+\underbrace{y^2}_{z}+\underbrace{(-2xj)}_{b}
+ =(x-y)^2
+\]
+と割り当てる。$k$ 乗して各点で重みの総和を固定した写像に分解し、三総和の和が零のもの
+だけを足す。総和は各々 $O_M(k)$ で二つ決めれば残りも決まり、項数は $O_M((k+1)^2)$。
+平方和の消滅により全てのコピーで $x=y$ のものをちょうど一度ずつ選ぶ。
+整数の比較は添字に対して行い、線形写像の成分は零と一だけでよい。従って
+\[
+ k(\cP(Y')+|ab|\log M)
+ \le k(\cP(Y)+|az|\log M+|zb|\log(2M))+O(\log(k+1)).
+\]
+$k$ で割って極限をとる。さらに $Y^{\otimes h}$ で番号を $M^h$ 個の一つの添字にまとめて
+同じ結果を適用し、$h$ で割って極限をとれば余分な $|zb|\log2$ が消える。
+\hfill$\square$
+
+\subj{定理 2.3 の有限次数版と通常の部分列による証明}\label{sec:finitetest}
+\tagline{ここでいう定理 2.3 は \vv\ の番号である。この付録では本文の証明から有限次数版を取り出す。}
+
+\subsection{極限体を出さない主張}
+$y=(y_1,\ldots,y_r)\in\Q^r$ に対し
+\[
+ b_D(y)=\min\{\log\|P\|_\infty:0\ne P\in\Z[T_1,\ldots,T_r],\
+                      \deg P\le D,\ P(y)=0\}
+\]
+とする。ノルムは係数の絶対値の最大である。$y_i$ は有理数なので
+$D\ge1$ なら関係式は必ずある。問題はそれをどれだけ小さい係数で書けるかである。
+$\cM_i\subset\PP^1(\Q)$ が有限集合で $y_i\notin\cM_i$ のとき
+$R(y,\cM)$ は、どれかの $y_i$ とどれかの対応する標点の還元が一致する
+素数 $q$ に対する $\log q$ の和とする。同じ素数は一回だけ加える。
+
+\begin{cor}[固定次数までの関係だけを用いる形]\label{cor:finite-criterion}
+正整数 $r$, $d_i\ge2$ と実数 $C>0$, $\epsilon>0$ を与える。
+ある整数 $D\ge1$ があり、任意の $\delta>0$ に対して $\eta>0$, $H_0\ge1$ が存在し、
+次が成立する。$H\ge H_0$、$\#\cM_i=d_i$ とし、
+\begin{equation}\label{eq:finite-hyp}
+ h(1,y_i)\le CH,\qquad
+ \max_{i,\,a\in\cM_i}h(a)\le\eta H,\qquad b_D(y)\ge\delta H
+\end{equation}
+なら、$y_i\notin\cM_i$ であり
+\begin{equation}\label{eq:finite-count}
+ \sum_i(d_i-2)h(1,y_i)\le R(y,\cM)+\epsilon H .
+\end{equation}
+ここで $D$ は $\delta$ を与える前に選べる。
+\end{cor}
+例えば $r=1$ では、有理根定理で $b_D(y)=h(1,y)$ である。
+二変数では $y_2=c y_1$ で $h(1,c)$ が小さければ、各 $y_i$ の高さが大きくても
+$b_D(y)\le h(1,c)$ となる。これが個別の高さと独立性の違いである。
+
+\step{同時計数の定理との関係}
+この系から定理\ref{thm:marked} は直ちに従う。任意の $\epsilon>0$ について
+$C$ を定め、系の $D$ を取り、\eqref{eq:indep} からその次数での下限
+$\delta>0$ をとる。標点は $\htw$ が零なので得られた任意の固定 $\eta$ について
+\eqref{eq:finite-hyp} がほとんどすべての添字で成立する。
+\eqref{eq:finite-count} を $H$ で割って超極限をとり $\epsilon\downarrow0$ とすればよい。
+
+逆に、極限体での定理の主張だけから、次数が $\delta$ に依存しないことまでを
+形式的に得たわけではない。この点には \Sect{sec:vanish}--\Sect{sec:probes} で
+どの次数を使ったかが必要である。次の証明では通常の部分列だけを用いる。
+
+\subsection{必要な次数を決める}
+\begin{proof}[系\ref{cor:finite-criterion} の証明]
+記号は \Sect{sec:vanish} に従う。$m=2r$、$L=(C+1)\sum_i d_i$ とする。
+型の丸めの整数 $E$ とスカラー倍の大きさ $\xi$ を
+\[
+ (r+1)L/E<\epsilon/8,\qquad 0<\xi<1,\qquad 2r\xi<\epsilon/8
+\]
+と選ぶ。型の候補数は $(\prod_i d_i)(2E+1)^r$ 以下である。
+次に $\varepsilon_0$ を十分小さく固定し、補題\ref{lem:sim-div} の次元計算が
+全ての型で通るよう $s,A$ を選ぶ。特に
+\[
+ \varepsilon_0\big(L+2r(C+1)\big)+L/A<\epsilon/2
+\]
+を課す。補題\ref{lem:eliminate} に合わせて
+\[
+ a_0=(m+1)A,\quad a_{j+1}=a_j(1+a_j),\qquad
+ D=a_{m(s-1)}
+\]
+とする。ここまでの選択は $\delta$、点、標点、素数のいずれにも依存しない。
+
+この $D$ で主張が偽なら、ある $\delta>0$ に対し $\eta\to0$、$H\to\infty$ とともに
+\eqref{eq:finite-hyp} を満たす反例の列がある。$\eta<\delta$ とする。
+一次関係の下界からどの $y_i$ も対応する標点と一致しない。
+各因子に \Sect{sec:vanish} のユニモジュラー変換を施して原始整数座標の対
+$\widetilde x_i$ を得る。行列と逆行列の各成分の対数サイズは $o(H)$ である。
+いずれかの座標が零なら同じく一次関係の下界に反する。
+$S\le LH$ であり、\eqref{eq:excess} の $c_0$ は $3\epsilon/4$ にとれる。
+
+\step{ここで有限個の多項式だけを避ける}
+$M_D=\binom{m+D}{m}$ とし、$0<\chi<\min(\delta/2,\xi/(2M_D))$ とする。
+全次数 $\le D$、係数の絶対値 $\le e^{\chi H}$ の非零整数多項式 $P$ を考える。
+任意のそのような $P$ について
+\[
+ Q_P(t_1,\ldots,t_r)=P(t_1\widetilde x_1,\ldots,t_r\widetilde x_r)
+\]
+は零多項式ではない。実際、変数を二個ずつまとめて多重斉次成分を一つ非零にとる。
+その多重次数を $(u_i)$ とする。$Q_P=0$ なら $t_1^{u_1}\cdots t_r^{u_r}$ の係数は零。
+この多重斉次成分にユニモジュラー変換を代入し、各対の第二座標を $1$ とすると
+$y$ で消える非零整数多項式を得る。可逆変換と多重斉次式の非斉次化は
+非零性を保つ。全次数は $\sum u_i\le D$、係数の対数サイズは
+$\chi H+o(H)<\delta H$ であり矛盾する。ここで誤差は次数が固定のため $P$ に一様である。
+
+$T=\floor{e^{\xi H}}$ とする。$Q_P$ の零点は $\{1,\ldots,T\}^r$ に高々
+$DT^{r-1}$ 個ある。最終変数について最高次係数が消える組に帰納法を使い、
+残りには一変数の根の個数を使えばよい。全 $P$ で除外される個数は
+\[
+ (2e^{\chi H}+1)^{M_D}DT^{r-1}<T^r .
+\]
+よって対ごとに $t_i$ を掛けた後の $m$ 個の整数 $x$ について $b_D(x)>\chi H$
+とできる。以後この整数組に対して次数 $D$ を超える関係を調べる箇所はない。
+
+\step{残りのパラメータ}
+固定個数の型の $\log g_\lambda/H$ と座標の $\log|x_j|/H$ は有界なので、
+通常の部分列で同時に収束させる。対応する極限を $w$ と書く。
+\eqref{eq:round} と選択した $\xi$ により
+\[
+ \sum_\lambda(d_\lambda^*-1)w_{g_\lambda}
+   \ \ge\ \sum_j w_{x_j}+\epsilon/2,\qquad
+ \sum_\lambda w_{g_\lambda}\le L,\qquad \sum_j w_{x_j}\le 2r(C+1).
+\]
+従って選んだ $\varepsilon_0,A$ で \eqref{eq:gain} が厳密に成立する。
+補題\ref{lem:shortrows} の証明は $0<2c<\chi$ とすればそのまま成立する。
+ここから先の $c,M,C_*,\rho,\zeta,B,K,Q,n$ などは $\delta$ に依存してよい。
+
+$K$ を固定した後に現れる新しい整数の対数サイズの比も有限個なので、
+さらに部分列をとって重みと桁数を固定する。
+\Sect{sec:digits} での「ほとんどすべて」はこの部分列の「十分先のすべて」と読める。
+定理\ref{thm:obs} の下界を満たす一つの添字で整数データを止める。
+\Sect{sec:probes} によりその四条件がそろって矛盾する。
+\end{proof}
+
+\step{有効性について}
+この系の主張は一回ごとの検査対象が有限であることを明示する。
+$\eta,H_0$ を求める手続きや、一般の多様体上での例外集合の方程式を与えてはいない。
+また \Sect{sec:charts} 以降では動く座標系、閉包、有限拡大を一つの体の中で扱う利点があり、
+本文では引き続き $\omega$ を用いる。
+
+\clearpage
+\subsection{反例列の処理に超フィルターを使わない方法}\label{sec:sequential}
+\tagline{系\ref{cor:finite-criterion} から \eqref{eq:target} までを、通常の部分列の言葉でたどり直す。}
+
+本文の極限体の利点は、さまざまな補助変数を後からでも同じ体の中で比較できることにある。
+どの体に属する元をいつ使うかを管理すれば、反例列の処理には通常の部分列だけでも足りる。
+以下では「一般的な列」とは、定義体上の各固定真閉集合を十分先で避ける列をいう。
+部分列に移ってもこの性質は保たれる。$o(H)$ は通常の意味に戻す。
+
+\begin{defn}\label{def:stability}
+$H_\nu\to\infty$ とし、高さ $O(H_\nu)$ の有理数の組 $u_\nu$ に対し、次の条件を使う。
+\begin{equation}\label{eq:ind-seq}
+ \text{任意の固定整数 }D\ge1\text{ に対し}\qquad
+ \liminf_{\nu\to\infty} b_D(u_\nu)/H_\nu>0 .
+\end{equation}
+空の組にもこの条件を課せたものとする。
+\end{defn}
+この条件は任意の部分列の上でも成り立つ。系\ref{cor:finite-criterion} により、
+この条件を満たす組と高さ $o(H)$ の動く標点に対する
+$\sum_i(d_i-2)h(1,u_{i,\nu})\le R_\nu+o(H)$ を得る。
+左辺と右辺それぞれの正規化極限の存在を仮定する必要はない。
+
+\begin{lem}\label{lem:keepind}
+次の二つの操作で \eqref{eq:ind-seq} を保てる。
+\begin{enumerate}[label=(\roman*)]
+\item 各項で優越的な有理写像により座標を取り替える。写像の次数を一様有界とし、
+その表示の係数の高さを $o(H)$ とする。像の次元は下がってもよい。
+\item 各項で高さ $O(H)$ の有理数が少なくとも $e^{\eta H}$ 個ある集合から、
+適切なものを一つ選んで座標に加える。$\eta>0$ は固定である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(i) 分母が非零多項式なら、代入した値が零となるのは有限個の添字に限られる。
+分母を払えば有界次数で対数サイズ $o(H)$ の関係式ができるからである。
+像に関する条件が破れれば、ある部分列の上で固定次数以下、対数サイズ $o(H)$ の
+非零関係式がある。各項で写像を代入し分母を払う。優越性により多項式として非零で、
+次数に一様上界があり、係数の対数サイズも $o(H)$ である。これは元の条件に反する。
+
+(ii) 次数 $D$ について $N_D$ を一変数増やした後の単項式数とする。
+十分小さい $\lambda_D>0$ を $N_D\lambda_D<\eta/3$、
+$b_D(u_\nu)>2\lambda_D H_\nu$ が十分先で成り立つように選ぶ。
+対数サイズ $\le\lambda_D H_\nu$ の非零整数多項式に $u_\nu$ を代入すると、
+新変数の多項式として非零である。従って排除される候補は高々
+$D(2e^{\lambda_D H_\nu}+1)^{N_D}$ 個。補題\ref{lem:avoid} のように、
+$D\le d_\nu$ までの各下限と除外総数の条件が同時に成立するよう
+$d_\nu\to\infty$ として残る元を選べばよい。
+\end{proof}
+
+\step{どの操作に使うか}
+\Sect{sec:charts} の標点の分裂には (i) を使う。中国剰余定理の後の $t$ の選択には (ii)、
+次に $(x,t)\mapsto(g_t(x),t)$ に (i) を使う。後者の優越性は $t=0$ の特殊化で確かめられる。
+有限個の係数の非消滅を保つ限り、同じ有限リストで証明できる。無限素点でどちらの
+補間を選ぶかは二通りだから、添字を二つに分けて各無限部分列を扱えばよい。
+各段階で示すのは、左辺から右辺を引いて $H$ で割った上極限が非正という主張である。
+従って任意の固定 $\eta>0$ で上極限を $\eta$ 以下にした後に $\eta\downarrow0$ とできる。
+
+\clearpage
+\subsection{有限個の動く係数から関数体を作る}
+\begin{prop}\label{prop:seqrat}
+定理\ref{thm:rat} の $(Y,E)/\Q$ に対し、有理点の一般的な列 $y_\nu$ で
+$h_0(y_\nu)=O(H_\nu)$ なら
+\begin{equation}\label{eq:seqrat}
+ \limsup_{\nu\to\infty}
+ \frac{h_{K_Y+E}(y_\nu)-N^{(1)}_\Q(E,y_\nu)}{H_\nu}\le0 .
+\end{equation}
+\end{prop}
+\begin{proof}
+式が破れるなら比がある正数以上である部分列をとり、固定アフィンチャートでの
+座標を $(y_{1,\nu},\ldots,y_{a,\nu})$ と書く。以下この下界を保ったまま部分列をとる。
+
+\step{座標の一部を超越基底にする}
+それぞれの空でない部分組 $u$ と全ての $D\ge1$ について $b_D(u_\nu)/H_\nu$ が
+収束するよう対角部分列をとる。各列は一次関係の存在により有界である。
+\eqref{eq:ind-seq} を満たす極大の部分組 $x$ を一つとる。
+その外の各座標 $y_j$ を一つ加えると、ある固定次数で極限が零である。
+従って各 $\nu$ で
+\[
+ P_{j,\nu}(x_\nu,y_{j,\nu})=0,\qquad
+ 0\ne P_{j,\nu}\in\Z[X,T],\qquad
+ \log\|P_{j,\nu}\|_\infty=o(H_\nu)
+\]
+という関係をとれる。次数には一様上界がある。$x$ の条件により十分先では
+$P_{j,\nu}(x_\nu,T)$ は非零である。こうして必要な小さい係数列は有限個になった。
+
+\step{零になる関係を安定させる}
+全座標列と上の係数列を合わせた有限組を $z_\nu$ とする。
+$\Q$ 係数多項式 $P$ は可算個なので、各 $P(z_\nu)$ がやがて恒等的に零になるか、
+やがて常に非零になるようにもう一度対角部分列をとる。
+このときやがて零となる多項式のイデアルは素である。実際、二つの因子がいずれも
+やがて非零なら積もそうなる。商の分数体を $L_0$ とすると、各元はやがて定義される
+有理数列で表され、各非零元はやがて非零である。ここでは全ての列の環を
+有限個の項の違いで割っただけで体になるとは仮定していない。
+
+係数列だけが生成する部分体を $k'$ とし、その $L_0$ 内での相対代数閉包を $k_0$ とする。
+$L_0/k'$ は有限生成だから $k_0/k'$ は有限である。実際、超越基底を固定すると、
+任意の有限定数拡大の次数はその基底の生成する有理関数体上の $L_0$ の次数以下である。
+$k'$ の元の高さは全て $o(H)$ であり、有理根定理から $k_0$ の元も同様である。
+\eqref{eq:ind-seq} から $x$ は $k_0$ 上代数的独立である。
+$P_j$ のうち各一つの係数は体の中で非零であり、$x$ に関する独立性により
+$P_j(x,T)\ne0$。従って $L_0=k_0(y)$ は $k_0(x)$ の有限拡大である。
+
+\step{微分と特殊化}
+$\Q$ 上では $Y$ の一般点が得られ、$k_0$ 上の閉包は幾何学的整である。
+\Sect{sec:rat} と同じくその閉包を解消すると、$x$ はある開集合でエタール座標になる。
+$x$ が空なら閉包は零次元である。係数を微分する \eqref{eq:dcoeff} は
+有限生成体 $k_0$ に対してそのまま使える。
+補題\ref{lem:height} の証明も、各固定した有限表示が十分先の全ての添字で特殊化できるから通る。
+
+補題\ref{lem:dominate} でさらに必要な代数関数の有限リストは、
+$L_0$ の有限分離拡大の中で扱える。原始元のモニック最小多項式、判別式と
+必要な分母のノルムを特殊化し、各項で $\ol\Q$ に根を一つ選べばよい。
+非零性が必要な元のノルムも逆にしておく。根の高さは $O(H)$ である。
+下の有理関数のリストには補題\ref{lem:keepind} を用いた \eqref{eq:jac} が使える。
+従って命題\ref{prop:rat-k} の局所枠の証明と \eqref{eq:dcoeff} から
+\eqref{eq:seqrat} を得て、選んだ正の下界に反する。
+\end{proof}
+
+\Needspace{13\baselineskip}
+\subsection{有界次数での部分列の取り方}
+\step{閉包をとる操作}
+固定した $\Q$ 多様体の有理点の無限列には、ある幾何学的整な閉部分多様体上で
+一般的となる部分列がある。無限個の添字の点を含む $\Q$ 上の閉集合のうち
+極小のものをとり、その上の項に限る。極小性から既約であり、各真閉集合に入るのは
+有限個の添字だけである。また滑らかな開集合に有理点がある。相異なる幾何的成分は
+Galois 作用で推移的に置換されるので、滑らかな有理点が複数の成分に入ることはできず、
+幾何的にも整である。この操作を対称積上と動く余接直線の空間上で使う。
+
+\step{傾きの議論と格子の議論}
+まず \Sect{sec:vectors} の有理点の列について
+$\limsup H^{-1}(h_{M_1}(y,U)-N(y,U))\le0$ を示す。
+反すれば正の下界を保つ部分列で直線の高さも $O(H)$ となる。上の方法で閉包を固定する。
+$N$ の各値について初期モデルを一つ選び、各 $M$ について交叉を処理したモデルをとる。
+それらは可算個であり、$\ol\Q$ 上の直線束や境界成分の定義データも可算個である。
+各モデルで使う正規化高さと切断計数が全て収束するよう対角部分列をとる。
+上界は各固定モデルでの高さ比較から従う。
+
+これで \eqref{eq:aclass} の数値類と $\beta_j$ が通常の極限で定義できる。
+\Sect{sec:slopes} の議論はこの数値類に適用でき、定理\ref{thm:rat} の代わりに
+\eqref{eq:seqrat} を使えばよい。第一積分の像や修正上の持ち上げは一般的な列であり、
+\eqref{eq:u-support} の両辺に現れる $h_V$ は極限前に引いてよい。
+こうして \eqref{eq:upst} が通常の極限で成り立つ。
+命題\ref{prop:line} の最後で $M$、次に $N$ を無限大にして矛盾する。
+特に各項で選んだ最短双対ベクトルの直線に適用すれば \eqref{eq:shortest} から
+短い有理接ベクトルが得られる。
+
+\step{反例列に戻る}
+\eqref{eq:counter} の列が存在すれば、次数を一定にし、対称積で上の極小閉集合を
+選び、その解消上の有理点列に直前の結果を用いる。\Sect{sec:lift} の有限チャートと
+\Sect{sec:finish} の積公式は各項での議論である。従って
+\[
+ \limsup_{\nu\to\infty}\frac{
+  h_{K_X+D}(x_\nu)-N^{(1)}_{S,F_\nu}(D,x_\nu)-d(F_\nu)}{H_\nu}\le0
+\]
+がこの部分列で成立し、反例の下界に矛盾する。一般の固有対への移行も同じである。
+
+このように、有限行列の定理を入力として、反例列からの論証全体を
+通常の部分列だけで行える。この経路では極限の体はその都度必要な有限生成体で済む。
+一方、本文で扱った素点の極限空間そのものを得たいなら、$\omega$ を選ぶことで
+高さ、切断、分岐の各項を \eqref{eq:final-fiber} という一つの積分にまとめられる。
+\subj{算術的な漸近スペクトルから平面を選ぶ}\label{sec:spectrum}
+\src{\cite{ACH} \S A.2、特に補題 A.3--A.5。\cite{ATG} \S\S3--5、\cite{EG} \S\S3--5。}
+
+ここから \ref{sec:prices} までは独立して読める補足である。本文は
+定理\ref{thm:ach} を引用した。以下では、そのうち実際に必要な部分を
+$K=\Q(\sqrt{-1})$ と有限個の配置点に限って導く。特に $K$ の無限素点は一つで、
+そこでの完備化は $\C$ である。使うのは次の三段階である。
+\begin{enumerate}[label=(\arabic*)]
+\item 多数のコピーの間の線形変換を、数値的不等式で判定できるようにする。
+得られる評価の中から、ユークリッド平面上で極小の $\cH$ を選ぶ。
+\item 各素点で別々に単純なテンソルを引いて残りを小さくする操作に、積公式に
+相当する制約があることを示す。核心は正方形上での拡大と体のトレースにある。
+\item この制約から、局所的に積に対して加法的な値 $P_v$ の分布を作る。
+一つの番号を複数の点で共有する場合の値を求め、直和の式を導く。
+\end{enumerate}
+
+\subsection{スペクトル点は何を測るか}
+少なくとも二つの点を持つ有限集合上、各点に一つの線形写像を施して $Y$ から $X$ を作れるとき
+$X\le_{\mathrm{res}}Y$ と書く。互いに作れるものを同一視すると、直和とテンソル積で
+可換半環となる。積の単位はスカラー $1$ で、自然数 $q$ は $q$ 個の単位の直和である。
+\textbf{スペクトル点} $\varphi$ とは $\le_{\mathrm{res}}$ で単調な単位的半環準同型
+（値域は非負実数）である。非零 $X$ の成分を一つ取り出す操作と、純テンソルの和で表す操作から
+\[
+ 1\le\varphi(X)\le \operatorname{rank}_{\otimes}X .
+\]
+従ってスペクトル点全体は点ごとの収束についてコンパクトである。
+右辺の階数は純テンソルの和に必要な最小項数で、行列化の階数とは区別する。
+$w>0$ として $p=w\log\varphi$ と書くと、積は和、直和は $\operatorname{soft}_w$ に変わる。
+
+部分集合 $S$ だけで $q$ 個の番号を共有させた値は $W_p(S)\log q$ の形となる。
+実際、アルファベットの大きさに関して単調かつ乗法を加法に写すので、$q^k$ を
+二つの隣接する $2$ 冪で挟めばよい。二点の場合に $W_p(\{x,y\})$ を距離とする。
+三角不等式は二本のワイヤから直結の一本を作ることから従う。任意の $S$ で幅は直径以上、
+$S$ の点を結ぶ任意の木の長さ以下である。前者は不要な添字を消し、後者は枝に沿って
+同じ番号だけを残せばよい。距離ゼロの点は同一視できる。有限リストの間で、不要な点の削除や
+同じ位置の添字のまとめ方と整合するこのような値を持つ空間をスペクトル空間と呼ぶ。
+
+\step{ここで引用する基礎定理}
+以下の結果はテンソル理論からの入力とする。
+\begin{itemize}
+\item 全スペクトル点で $\varphi(X)<\varphi(Y)$ なら、
+$X^{\otimes n}$ は $Y^{\otimes n}$ の有界個の直和の制限になる
+\cite[Prop.~3.1]{ATG}。以下で累乗はテンソル冪を表す。
+\item 通常のスペクトル空間は値を保ったまま完備な測地的 $\operatorname{CAT}(0)$ 空間に
+拡張でき、値は添字の測地線に沿って同時凸である。ユークリッド平面上での幅は
+半周長に一致する \cite[Lemma 3.2, Prop.~3.3, Thm.~3.4, Thm.~4.2]{ATG},
+\cite[Thms.~4.3, 5.3]{EG}。平面上の値は平行移動に関して凸で、幅と階数で上に
+有界なので平行移動不変である。
+\item 有理数上の下記の二誤差の比較には、ユークリッド平面全体を実現するスペクトル空間がある
+\cite[Def.~5.1, Lemma 5.2, Thm.~5.8]{ATG}。これは通常のスペクトルの存在より強い入力である。
+\end{itemize}
+$\operatorname{CAT}(0)$ はここでは、定速測地線上の割合 $t$ の点 $[x,y]_t$ に対し
+\begin{equation}\label{eq:cn}
+ d(z,[x,y]_t)^2\le(1-t)d(z,x)^2+t d(z,y)^2-t(1-t)d(x,y)^2
+\end{equation}
+が成立する非正曲率の条件である。後で使うのはこの式と、測地線に沿う距離の凸性である。
+
+\subsection{二種類の誤差を許す比較}
+$X,Y$ に整な代表を選び $\cO=\Z[\sqrt{-1}]$ とする。
+$X\preceq Y$ とは、全ての整数 $c,b\ge1$ と $\epsilon>0$ に対し、十分先の全ての
+$n$ で、$n$ 個の位置を大きさ $\le b$ の集合にあらかじめどう分割しても
+\begin{equation}\label{eq:blocked}
+ X^n=P_n+G_n+L_n,\qquad
+ (G_n)_i\in2^{cn}\cO,\qquad |(L_n)_i|_\infty\le2^{-cn}
+\end{equation}
+とできることをいう。$P_n$ の条件は次の通り。
+\begin{itemize}
+\item $e^{\epsilon n}$ 個以下の項の和。各項では、与えられた分割をまとめて、有界な
+大きさのブロックにする。各ブロックで $Y$ の対応する冪に、各点一つの整行列を作用させる。
+出力の形は $X$ の同じ冪とする。使うブロック行列は固定有限リストからとる。
+\item ブロック全体の積に、分母が $2^{O(n)}$ を割り無限素点での大きさが $e^{O(n)}$ の
+$\cO[1/2]$ の元を掛ける。上界とリストは $n$ や最初の分割に依存しない。
+\end{itemize}
+有理数上の \cite[Def.~5.1]{ATG} では分割を指定せず、制限行列の成分自体に
+同じ二進分母と大きさの上界を要求する。どちらの比較についても、それに対して単調な
+スペクトル点を以下「算術的」と呼ぶ。
+
+\begin{lem}\label{lem:blocked}
+$\preceq$ は通常の制限を含む半環の前順序で、点の併合と自明な因子の追加に適合する。
+有理テンソル間で $\preceq$ が成立すれば有理数上の二誤差の比較も成立する。
+\end{lem}
+\begin{proof}
+有限リストの $K$ 上の行列は分母をスカラーにまとめ、最後に各スカラーを
+$2^{-an}\cO$ に丸めてよい。全成分数、大きさ、項数は高々指数的だから、$a$ を
+十分大きく固定すれば小さい方の誤差の任意の余裕に入る。複素スカラーも同様である。
+これで通常の制限が使える。推移性には、外側の各項のブロック分割を内側の比較の
+指定分割とする。外側の分母で失う $2$ の指数、項数と成分の積和で失う精度は $O(n)$。
+まず外の精度を余裕をもって指定し、その後で内の精度を決める。項数の指数は加算されるので
+半分ずつ割り当てる。代表の独立性と積の両立性もこれで従う。
+
+直和について $X\oplus Z$ の各語を個別に扱うと $2^n$ 通りになる。
+指定された小集合を、順にまとめて長さ $[d,3d]$ の群にする（余りは直前の群に入れる）。
+$d\ge b$ は大きな固定数である。各群内で $X$ の位置の個数だけを指定すれば、
+型の数は $(3d+1)^{n/d}$ 以下となる。同じ型の全語には同じ比較を使える。各点の
+直和番号を読んで群内の第一成分を順に集め、比較を適用して戻す操作を一つの
+ブロック対角写像で行う。$Z$ と直和番号は保つ。
+
+総個数 $j\ge\tau n$ なら、各群の第一成分の空でない集合を指定分割として長さ $j$ で比較する。
+$Z^{n-j}$ を掛ける損失には精度を上げる。ブロックは群全体を含めるまで拡げられる。
+$j<\tau n$ なら $Y\ne0$ として $X$ を有限個 $R$ の $Y$ の制限の和で表し、
+$R^j$ 項で足りる。$Y=0$ の場合は $X=0$ である。実際、非零成分があれば
+\eqref{eq:blocked} で小さい方の誤差は絶対値 $<1$ の Gaussian 整数なので零、
+大きい方の整除性は任意の $c$ で成立できない。$d$ を大きく、$\tau$ と内部の項数の
+指数を小さくして結論を得る。点の操作は定義から明らかである。
+
+最後に $X,Y$ が有理なら \eqref{eq:blocked} の実部をとる。各点の全ブロックをまとめ、
+一つの点にスカラーを含めて実部・虚部に分解すれば、点数だけで決まる個数の有理写像の
+積和になる。高い整除性を保ち、残りも所要の上界を満たす。
+\end{proof}
+\begin{lem}[数値から線形変換へ]\label{lem:dualspec}
+$X\preceq Y$ と、全ての算術的スペクトル点で $\varphi(X)\le\varphi(Y)$ であることは
+同値である。また有理数上の算術的スペクトル点は $K$ 上の算術的スペクトル点に延長できる。
+\end{lem}
+\begin{proof}
+自然数上の順序は通常の順序である。逆向きに比較できれば有理数上に戻した後、
+行列化の階数の単調性 \cite[Lemma 5.2]{ATG} に反する。非零テンソルは $1$ と
+ある自然数の間にあり、直和から各項を取り出せるから、Strassen の漸近スペクトルの双対定理
+\cite[Thm.~3.22]{WZ} が使える。従って全ての算術的スペクトル点での比較から
+$X^j\preceq l_jY^j$、$\log l_j=o(j)$ が出る。$l_j$ は直和の個数である。
+
+$\log l_j/j<\epsilon/3$ となる $j$ を固定する。指定分割の同じ長さの集合を
+$j$ 組ずつ束ね、束の中の先頭同士、二番目同士、と並べて各々を一単位とする。
+一つの束が単位の集合を与え、これを長さ $j$ を一単位とする比較の指定分割にできる。
+元の分割の余りは $O_{b,j}(1)$ 個の位置であり、そこでは通常の有限和で $X$ を作る。
+大きな部分に単位あたり $cj$ より十分高い精度と小さい項数の指数を指定して比較し、
+入力の直和番号を展開する。追加の指数は元の一位置あたり $\log l_j/j$ 以下であり、
+分割を切らない。これが元のテストを与える。零のときは補題\ref{lem:blocked} の議論を使う。
+
+延長の証明には次の近似を使う。固定した半環のスペクトル点の任意のコンパクト部分集合上で
+\begin{equation}\label{eq:logdiff}
+ \frac{\log\varphi(C)-\log\varphi(D)}{m},\qquad C,D\ne0,\quad m\ge1
+\end{equation}
+は連続関数の空間で一様稠密である。積で有理線形結合を作れ、自然数で定数を近似でき、
+点を分離する。分母をそろえて大きな冪の直和を使えば、二つの値の最大を
+$k^{-1}\log(e^{ku}+e^{kv})$ で一様近似できる。従って格子版 Stone--Weierstrass が使える。
+$K$ 上の算術的スペクトルの有理テンソルへの制限像は、通常の有理スペクトルの中で
+コンパクトである。この像に含まれない有理数上の算術的スペクトル点があれば、両者の合併上で
+前者に負、後者に正の関数を近似する。するとある有理 $C,D$ で $K$ 上 $C\preceq D$ だが
+指定した点では不等式が逆となり、補題\ref{lem:blocked} に矛盾する。
+\end{proof}
+
+\subsection{極小な評価の存在}
+\begin{prop}\label{prop:minimalplane}
+有限の算術的スペクトル空間は、値を保って完備な測地的 $\operatorname{CAT}(0)$ の
+算術的スペクトル空間に埋め込める。平面のユークリッド距離を与え、配置の正の拡大で
+一次斉次となる算術的な評価 $\cH$ が存在する。同じ距離を与える任意の算術的評価 $p$ が
+全テンソルで $p\le\cH$ を満たせば $p=\cH$ となるように選べる。
+\end{prop}
+\begin{proof}
+補題\ref{lem:dualspec} を有理数上の算術的平面 \cite[Thm.~5.8]{ATG} の有限部分に適用する。
+同じワイヤと共有番号は有理数上で書けるので距離と幅が保存される。
+整合条件は閉じており、有限個のリストにはその合併上の延長を使えるから、コンパクト性で
+一つの算術的平面を得る。
+
+\clearpage
+\step{一点の追加}
+古い有限配置に、異なる二点 $a,b$ の中点 $z$ を追加したい。
+古い評価を $w\log\varphi_0$ と書く。新しいスペクトル点について古い全テンソルでは
+$\varphi_0$ を指定し、二本の二値ワイヤ $az,bz$ では $ab$ の値の平方根を指定する。
+実現できなければ、コンパクト性によりこの二本を含む有限個 $s$ の非零テストと
+$\sigma>0$ があり、どの算術的スペクトル点でも一つは、実際の値と指定値の比または逆比が
+$1+\sigma$ 以上である。指定値を形式的な積に乗法的に延長して $f$ と書く。
+
+$(1+\sigma)^e>8s$ とし、全テストの $e$ 乗の積を $T$ とする。
+各テストの指数を一つだけ $0$ または $2e$ に変えた $2s$ 個の積を $T_i$ とする。
+正整数 $r,r_i$ を
+\[
+ \frac{1}{8s}<\frac{r_i f(T_i)}{r f(T)}<\frac{1}{4s}
+\]
+と選ぶ。どの算術的点でもある $\varphi(T_i)/f(T_i)$ は
+$8s\,\varphi(T)/f(T)$ より大きい。よって $rT\preceq\bigoplus_i r_iT_i$。
+
+この比較から新しい点を消す。各積の $az,bz$ が $u,v$ 本ずつなら
+$\ceil{(u+v)/2}$ 本の $ab$ ワイヤに置換する。左辺は $u=v$ であり、
+$z$ で二組の添字を対にし、直和番号を足して消せばよい。この整な縮約を
+\eqref{eq:blocked} の各項の各ブロックの $z$ の写像へ引き戻す。
+右辺のブロックでは直和の語ごとに、$a,b$ に残った二組の添字間の整行列が必要になる。
+置換後のワイヤは二組のうち短い方の全番号を運べる。そこで短い方の番号を送り、
+他端で行列の成分を挿入すればよい。これを各点で直和番号に従う写像にまとめる。
+ブロックの長さが有界なのでリストは有限で、縮約による無限素点での損失も指数的である。
+最初の精度に余裕をとれば置換後にも比較が成立する。一方 $\varphi_0$ での値は
+左辺で $rf(T)$、右辺は各丸めによる増分が倍率で高々 $2$ だから
+$\sum_i2r_if(T_i)<rf(T)$。これは古い点での単調性に反する。
+
+\step{完備化と縮小}
+中点を有限回ずつ、全ての対に順次加える。通常のスペクトル空間での凸性をワイヤに使えば、
+二つの中点の距離は対応する両端の距離の平均以下である。従って中点は完備化へ延長し、
+二分法で測地線を得る。\eqref{eq:cn} と算術的比較の閉条件も延長する。
+全点が一致する場合は一点でよい。
+
+平面上の算術的評価 $p$ の配置を $t$ 倍し値を $t$ で割る。全点が原点の配置の値は
+非零テンソル上で零だから、同時凸性によりこの商は $t\downarrow0$ で単調に減り、
+極限は一次斉次である。一次斉次な算術的平面の全体は幅と階数による上界から
+コンパクトであり、減少鎖の下界をとれる。極小元を $\cH$ とする。
+$p\le\cH$ のとき先ほどの縮小で得た極限は $p$ 以下の一次斉次な元で、
+極小性により $\cH$ と一致する。従って $p=\cH$ である。
+\end{proof}
+
+以上で、行列のときの「距離と対数階数の積」を一般の配置テンソルに延長する
+$\cH$ が決まった。これは線形代数で閉じた式を書く方法とは異なり、実現可能な
+比較に矛盾しない一組の評価を同時に選ぶ存在証明である。次の付録ではこの極小性を、
+小さなスケールに拡大しても評価が下がらないことに使う。
+\subj{正方形での拡大と体のトレースによる高さ評価}\label{sec:square}
+\src{\cite{ACH} \S\S A.3--A.6。補題 A.6--A.8 と系 A.9 を $K=\Q(\sqrt{-1})$ でたどる。}
+
+\begin{thm}[テンソル冪の高さ評価]\label{thm:height-tensor}
+命題\ref{prop:minimalplane} の $\cH$ をとり、$T_0$ を非零の配置テンソルとする。
+$\Sigma$ は無限素点、$2$ の上と $T_0$ が非整な素点を含む有限集合とする。
+$\sum_{\Sigma} n_v a_v<0$, $\delta>0$ とすれば、十分大きい $m$ では
+全ての $v\in\Sigma$ で同時に
+\begin{equation}\label{eq:height-input}
+ T_0^m=E_v+Z_v,\qquad
+ \log F_v(E_v)\le ma_v,\qquad
+ \cH(Z_v)\le m(\cH(T_0)-\delta)
+\end{equation}
+となる $K$ 上の分解は存在しない。
+\end{thm}
+スカラーの場合には $\cH$ は非零で零だから $Z_v=0$ となり、積公式に帰着する。
+テンソルの場合、各素点で異なる $Z_v$ を引けるため、元の一成分に積公式を使うだけでは
+足りない。定理\ref{thm:ach} からこの定理が従うことは補題\ref{lem:choice} で見た。
+ここでは逆に、定理\ref{thm:ach} を使わずに以下の順に示す。
+
+\subsection{二つの不等式に余裕を作る}
+任意に大きな $m$ で分解が存在すると仮定する。配置を有理点で近似する。次元 $q$ の
+添字の $m$ 乗を距離 $d$ だけ動かすときの値の変化は高々 $dm\log q$ で、
+分解の仕方に一様である。従って $\delta$ を少し小さくし、正の拡大と平行移動を使って
+配置点 $S$ を原点を含む整数格子点にできる。
+$2\eta=-\sum_{\Sigma} n_v a_v/\sum_{\Sigma} n_v$ とする。
+$\Sigma$ 単数定理により各 $v\in\Sigma$ で対数絶対値が
+$-m(a_v+2\eta)+O(1)$ になる共通の $\Sigma$ 単数を掛けられる。以下 $T$ を
+こうして拡大した $T_0^m$ とし、右辺の二項にも同じ文字を使う。
+$T$ は $\Sigma$ 外で整で、$\log F_v(E_v)\le-\eta m$、
+$\log F_v(Z_v)\le O(m)$ となる。
+
+$S$ を結ぶ木の長さを $l$、$W_*=1+4l$ とする。
+$\cH(E_v)\le\cH(T)+W(S)\log 2$、$\cH(Z_v)\le\cH(T)-m\delta$ である。
+小さい有理数 $0<\alpha<1$ を先に選び、その後十分大きな $m$ を一つ固定すれば
+\begin{equation}\label{eq:fraction}
+ \begin{aligned}
+ (1-u)\log F_v(E_v)+u\log F_v(Z_v)&\le-100 &&(0\le u\le\alpha),\\
+ (1-u)\cH(E_v)+u\cH(Z_v)&\le\cH(T)-100W_* &&(\alpha\le u\le1).
+ \end{aligned}
+\end{equation}
+零因子を持つ積は捨て、頻度零の項も省略する。第一式でノルムが小さくなる部分と、
+第二式で $\cH$ が小さくなる部分にテンソル冪の展開を分けるのである。
+
+\subsection{残す点と最後に消す点}
+単位正方形を境界も含めて細かく分割する二進格子 $B$ を一つ固定する。これが最後まで残す点である。
+別に刻み $1/J$ の格子を置き、こちらの点を最後に消す。両者は座標が一致しても別の
+添字群として扱う。次の二種類のテンソルを掛けて $G_J$ とする。
+\begin{itemize}
+\item $x+S/J$ が正方形に入る格子点 $x$ ごとに、その位置の後者の格子に
+$T$ を一つ配置する。個数は $J^2+O_S(J)$ である。
+\item 後者の格子の各水平線と垂直線の両端に、$B$ の一番近い点を付け加える。
+この道を $\sqrt J$ と同程度の長さのステップ数ごとに、端点を共有するように分割する。
+各区間に属する全点に $q$ 値の番号を一つ共有させる。$A=\log q$ は後で大きくとる。
+\end{itemize}
+番号の個数は $O(J^{3/2})$、$B$ に触れるものは $O(J)$ である。従って番号の全体の
+対数ノルムは $o(J^2)$ 以下、$B$ にある添字次元の対数和は $O(J)$ である。
+一方、基準の平面上での値は $T$ の一個ごとに $\cH(T)/J$ であり、線ごとの番号は
+合計でほぼ $A$ を与える。そこで $N=2A+\cH(T)$ とおく。
+
+\begin{center}
+\begin{tikzpicture}[x=.38cm,y=.38cm,>=Stealth,font=\small]
+ \draw[linecol] (0,0) rectangle (10,10);
+ \foreach \x in {0,...,10} \foreach \y in {0,...,10}
+     \fill[slate!64] (\x,\y) circle (1.05pt);
+ \foreach \x in {0,2.5,5,7.5,10} \foreach \y in {0,2.5,5,7.5,10}
+     \draw[sea,thick] (\x,\y) circle (3pt);
+ \draw[ink,very thick] (0,5)--(0,4)--(3,4);
+ \draw[ink,very thick,dashed] (3,4)--(7,4);
+ \draw[ink,very thick] (7,4)--(10,4)--(10,5);
+ \foreach \x in {0,3,7,10} \fill[ink] (\x,4) circle (2pt);
+ \draw[sea,very thick] (2,7)--(3,9)--(5,8)--cycle;
+ \foreach \x/\y in {2/7,3/9,5/8} \fill[sea] (\x,\y) circle (2.2pt);
+ \draw[->,sea] (5.3,8.1)--(12,8.1) node[right] {$T$ の一つの配置 $x+S/J$};
+ \draw[->,ink] (10.2,4)--(12,4) node[right] {一行を三つの区間に分けた例};
+ \draw[sea,thick] (13,1.9) circle (3pt);\node[right] at (13.6,1.9) {残す格子 $B$};
+ \fill[slate] (13,.35) circle (1.1pt);\node[right] at (13.6,.35) {消す格子};
+\end{tikzpicture}
+\end{center}
+
+$B$ 上の通常のスペクトル点には $W(B)$ 倍した対数を使う。全体のスペクトル点で
+$B$ の幅が正のものはその幅が $W(B)$ となるよう規格化する。
+$B$ 上の全テンソルであらかじめ指定した値を持つものをその延長と呼ぶ。
+
+\begin{lem}[正方形上の評価]\label{lem:square-estimate}
+$A,B$ と $\cH|_B$ の通常のスペクトルにおける近傍 $\cU$ を適切に選べば、
+十分大きい全ての $J$ で次が成り立つ。
+\begin{enumerate}[label=(\roman*)]
+\item $\cU$ の元の算術的な延長 $p$ は全て $p(G_J)\ge(N-1)J$ を満たす。
+\item $\cU$ の各元は次を満たす通常の延長 $p$ を一つ持つ。番号全体の寄与は
+$(2A+1)J$ 以下、各 $x+S/J$ の幅は $W_*/J$ 以下となり、全ての非零の $E_v,Z_v$
+を $L$ と書いて
+\[
+ Jp(L\text{ を }x+S/J\text{ に置いたもの})\le\cH(L)+e_x
+\]
+となる。ここで $e_x\ge0$ は $x$ に関する平均が $1$ 以下である。
+\end{enumerate}
+\end{lem}
+
+\step{固定したスケールと $1/J$ のスケール}
+次の局所的な事実から示す。固定した開正方形上の写像 $g=g_J$ が、完備な測地的
+$\operatorname{CAT}(0)$ スペクトル空間に値をとり、Lipschitz 定数は $1+o(1)$、
+任意の固定配置で像の値が $\cH$ に収束するとする。値を $p$ と略記する。
+距離の収束はコンパクト部分集合上で一様である。内部の閉小正方形で $x$ を面積に従い取り、
+固定した有理ベクトル $w_i$ と非零テンソル $L$ について考える。
+\begin{enumerate}[label=(\alph*)]
+\item $g(x+w_i/J)$ 間の距離を $J$ 倍すると対応するユークリッド距離に測度収束する。
+\item この配置での $Jp(L)$ と $w_i$ での $\cH(L)$ の差の正部分の平均は零に収束する。
+\item 空間が算術的なら、差の絶対値の平均も零に収束する。
+\end{enumerate}
+
+$w\ne0$、小さな固定 $\delta_1>0$ に対し、小正方形を中心 $b$ の小箱に分ける。
+各箱で $y=g(b+\delta_1w)$, $f(x)=d(g(x),y)$ とおき
+\[
+ D(x)=J\{f(x)-f(x+w/J)\}\le(1+o(1))|w|
+\]
+とする。各箱上での積分では平行移動した箱との共通部分が消える。残る帯の面積は
+$O(1/J)$ なので、$f(x)$ を一様極限 $|x-b-\delta_1w|$ に置換しても積分の誤差は $o(1)$。
+従って極限はこの距離関数の $w$ 方向微分の負の積分である。
+箱の直径を $\delta_1|w|$ に比べて小さくすれば、被積分関数は $|w|$ にいくらでも近い。
+一様な上界と合わせると、$D$ は平均絶対誤差を任意に小さくできる。
+これが拡大した距離の下界だから、$x$ の微小な平行移動も許して (a) が従う。
+
+$t=1/(J\delta_1)$ として $g(x+w/J)$ を $[g(x),y]_t$ に替える。
+\eqref{eq:cn} に $d(g(x+w/J),y)=f(x)-D(x)/J$ を入れれば、置き換えた距離の
+二乗の $J^2$ 倍は
+\[
+ (1-t)(1+o(1))|w|^2-2 f(x)D(x)/\delta_1
+             +tD(x)^2+ f(x)^2/\delta_1^2
+\]
+以下である。$f/\delta_1,D$ は有界かつ平均で $|w|$ に近いので、この平均は任意に小さくなる。
+$w=0$ なら $g(b)$ に向かう同じ割合を使い、拡大距離は $(1+o(1))|x-b|/\delta_1$ 以下。
+全添字を同時に替えると、出発点が一致しているため同時凸性から、値の $J$ 倍は終点値の
+$1/\delta_1$ 倍以下となる。終点は箱ごとに固定され、極限は平行移動不変性と斉次性で
+$\cH(L)$ である。ワイヤによる移動費用を戻せば (b) を得る。
+
+算術的な場合に (c) が偽なら一つのテストで固定の正の差だけ小さい集合が正の面積を
+保つ部分列をとれる。実際、拡大値は幅と階数により一様有界である。
+有理ベクトルと $K$ 上のテンソルのテストは可算個だから、この集合から有限個ずつ増やして
+(a),(b) の誤差を同時に零に近づける点を選べる。拡大値を対角部分列で収束させると、
+有理平面上にユークリッド距離を持つ算術的評価を得る。添字の移動費用から平面全体に延び、
+全テストで $\cH$ 以下、一つで真に小さい。命題\ref{prop:minimalplane} に矛盾する。
+
+\step{配置を滑らかにする}
+二進格子を細かくし、各段階でその有限個の距離の誤差を一様に零に近づけ、
+固定した二進配置の各テストも順に $\cH$ に収束させる近傍をとる。
+$a(x)$ を最も近い $B$ の点の像とする。有限値の階段関数 $f$ が
+$\int d(f(x),a(x))\,\dd x=o(1)$ を満たすとき、固定半径の滑らかな動径非増加の
+非負確率核 $\rho$ を使い、内部で $f$ の値の $\rho(x-\cdot)$ による重心を $g(x)$ とする。
+
+重心とは二乗距離の平均を最小にする点である。\eqref{eq:cn} により最小化列は Cauchy 列となり
+存在と一意性が従う。閉凸集合への射影も同じ理由で存在し、射影先の任意の点への二乗距離は
+移動距離の二乗以上減る（射影点からその点への線分に \eqref{eq:cn} を使い $t\downarrow0$ とする）。
+よって重心は台を含む閉凸集合に入る。積空間の重心は成分ごとにとれるため、
+連続凸関数のエピグラフにこれを使えば Jensen の不等式が出る。特に二つの重心間の距離は、
+任意の結合による距離の平均以下である。
+
+$g(x)$ は $a(x)$ に一様に $o(1)$ まで近い。まず $f=a$ とする。
+核を有限個の点に集めて近似すれば、上の結合と格子の距離評価により誤差を任意に小さくできる。
+極限で格子が与える正方形は等長で凸であり、有限個の重心はユークリッド重心に一致する。
+詳しくは、中心の収束する部分列で距離空間の超極限をとり、有限個の点とその重心の
+距離を極限に移す。最小化の不等式は任意の有界な点列に対して保たれる。
+正方形外の点は射影で改善できるので、重心は正方形内にある。
+元の核の重心は中心そのものだから、コンパクト性で一様な主張を得る。
+一般の $f$ による増分は $\|\rho\|_\infty\int d(f,a)$ 以下。
+従って固定配置での値はワイヤによる評価から $\cH$ に収束する。
+
+Lipschitz 定数には相対誤差が必要である。中心 $x,x+h$ の核の共通部分を恒等に対応させ、
+残りを垂直二等分線での鏡映で移す。動径非増加性により変位は $h$ の非負倍である。
+従って変位の長さの平均は重心の差の長さ $|h|$ に等しい。残りの密度は
+$\|\nabla\rho\|_\infty |h|$ 以下なので、$f$ と $a$ の誤差と格子の加法誤差の影響は
+$o(1)|h|$ 以下である。重心間の距離の評価から Lipschitz 定数は $1+o(1)$ 以下となる。
+
+\begin{proof}[補題\ref{lem:square-estimate} の証明]
+まず (ii) を示す。$A$ を固定し、格子を細かくしながら $J\to\infty$ とする。
+通常のスペクトル空間を完備な測地空間に拡げ、$a$ を上の方法で滑らかにする。
+正方形の中心に関する比 $r<1$ の相似変換を前置し、$r$ を $1$ に近く、核の半径を
+十分小さくして少し大きい開正方形上で定義する。値と距離を $1/r$ 倍した後に (a),(b)
+を使えるので、戻した値の極限上界は $r\cH(L)\le\cH(L)$ である。
+
+格子全体を一つのセル内の一様なベクトルだけ移動してこの写像で配置する。
+木と Lipschitz 上界から幅の条件が出る。$x$ と移動ベクトルでの平均は面積平均の
+定数倍で抑えられる。有限リストでの正部分の最大の平均が零に近づくので、
+一回の共通移動で $e_x$ の平均を $1$ 以下にできる。線ごとの各区間の幅の和は
+道の全長以下で、両端の点への飛びも含め $1+O(1-r)+o(1)$ 以下。
+$r$ の選択により番号の寄与の条件が出る。この議論は任意の反例列を排除するので、
+固定した $A$ について十分細かい格子と小さい近傍で、十分大きな $J$ 全てに使える。
+
+次に (i) も同時に得られないと仮定する。$A\to\infty$、格子幅と加法的距離誤差を
+$o(1/A)$ とし、(ii) を満たす選択に対して、いくらでも大きい $J$ で (i) に反する
+算術的延長をとる。命題\ref{prop:minimalplane} の算術的拡張で考える。
+各線に沿う区間の直径の和は両端の距離以上だから、番号の寄与は $(2A-o(1))J$ 以上。
+仮定した上界と各 $T$ の値の非負性により、各線での直径の和と両端の距離の差は
+線に関する平均で $O(1/A)+o(1)$ となる。
+
+一つの格子点を通って両端を結ぶときの三角不等式の余りは、この差とその点を含む
+区間の直径の和以下である。一つの区間は $O(\sqrt J)$ 個の点を含むから、
+後者の全点平均も $O(1/\sqrt J)$ である。従って \eqref{eq:cn} で各点は行と列それぞれの
+両端を結ぶ測地線に測度収束の意味で近い。実際、両端からの距離の比で線分を分ける点を
+とって右辺を評価すればよい。二つの距離が零に近づくのに $a(x)$ から離れた点列があれば、
+その超極限では等長な正方形の縦横の線分が指定点以外で交わることになる。
+距離は定数とその線の余りで抑えられるから、平均でも $a(x)$ に近い。
+
+各セルの左下の点を値とする階段関数を $f$ として滑らかにする。
+$S$ のオフセットが整数格子上にあるので、全点を同じだけ平行移動した配置の値は
+セルごとに一定である。各添字を同じ移動で結合して Jensen の不等式を同時凸性に使う。
+滑らかにした配置の値は、元の配置の値と核との畳み込み以下である。
+内部の閉小正方形 $Q$ について (c) とこの上界を積分すれば
+\[
+ |Q|\cH(T)+o(1)
+ \le J^{-1}\sum_{x:\,x+S/J\subset[0,1]^2}p(T\text{ を }x+S/J\text{ に置いたもの}) .
+\]
+一つのセルの畳み込みの積分重みは高々 $J^{-2}$ であり、値は非負である。
+固定半径を十分小さくし $|Q|$ を $1$ に近づければ $(1-|Q|)\cH(T)<1$。
+番号の下界を加えると (i) への反例に矛盾する。
+\end{proof}
+
+\subsection{残した点で比較を逆転させる}
+補題\ref{lem:square-estimate} の $A,B,\cU$ を固定する。$B$ 上の整な非零テンソル
+$C,D,Y$ と整数 $m_0\ge1$ を、$J$ と独立に選んで
+\begin{equation}\label{eq:liftR}
+ \cH(Y)<\cH(D),\qquad D^J\preceq R,\qquad R=G_J^{m_0}C^J
+\end{equation}
+とする。最後には $D\preceq Y$ を示して矛盾を得る。そのため $Y$ にもう一つ条件を課す。
+
+一つの $v\in\Sigma$ に固定する。長さ $l$ の積 $R^l$ において、$R$ 中の各 $T$ の位置で
+$(E_v+Z_v)^l$ の展開から $Z_v$ の個数が指定した $i$ に等しい項の和だけをとる。
+$i$ は位置ごとに独立に指定する。このまとまりの重みを $\sum(i-\alpha l)$ とする。
+このテンソルに $K$ 上の制限を施して $B$ の点の添字だけを残す。
+追加条件は、同じ $v$ でこうして作ったテンソルをいくつでも掛け、
+元の重みの合計が非負で全長が $L>0$ なら、$B$ 上の全ての通常の評価で
+積の値が $Y^{JL}$ の値より真に小さいことである。
+
+\begin{lem}\label{lem:retained}
+十分大きな全ての $J$ に共通に、\eqref{eq:liftR} と追加条件を満たす選択がある。
+\end{lem}
+\begin{proof}
+$p\in\cU$ では補題\ref{lem:square-estimate}(ii) の延長を選ぶ。
+一つの位置で個数を指定した和の費用は、項数が $2^l$ 以下なので
+$(W_*/J)l\log2$ 以下の増分で済む。全部を合わせた $Z_v$ の割合は $\alpha$ 以上だから、
+\eqref{eq:fraction} の第二式が使える。拡大した誤差 $e_x$ の平均は $1$ 以下、
+$T$ の個数は $J^2+O(J)$、番号の費用は $(2A+1)J$ 以下である。
+従って追加条件の積の値は
+\[
+ JL\left(p(C)+m_0(N-10)\right)
+\]
+以下である。実際、$m_0$ を掛ける前の括弧の寄与は
+$2A+1+(1+O(1/J))(\cH(T)-100W_*+1+W_*\log2)$ 以下となる。
+
+任意の $p$ でも $N-10$ を固定の大きな $M>N$ で置き換えた上界がある。
+消す点を先に縮約すれば $C$ はその操作に関係せず、残る $C$ 以外の添字の
+対数次元の合計は $O(JLm_0)$ である。幅と純テンソル階数の上界を使えばよい。
+
+$B$ の通常のスペクトル上、$\cH|_B$ で $1$、$\cU$ の外で $0$ の $[0,1]$ 値連続関数を
+用い、$(-1,M+1)$ と $(N-2,N-5)$ を線形補間する。
+\eqref{eq:logdiff} に固定倍率 $W(B)$ を掛けた近似でこの二つの関数を誤差 $1/4$ 未満で近似する。
+整数分母をそろえ、減ずるテンソルも両者で共通にすれば、近似関数を
+$(p(D)-p(C))/m_0$, $(p(Y)-p(C))/m_0$ と書ける。
+後者は全域で $N-10$ より大きく、$\cU$ 外で $M$ より大きいので追加条件が出る。
+基準点では第一の方が真に大きい。前者は全域で $N-1$ 未満、$\cU$ 外では負。
+従って全ての算術的延長で $D^J$ の値は $R$ の値以下である。
+実際、$B$ の幅が正なら内側で同補題 (i)、外側では $C^J$ だけを使う。
+幅零なら $D^J$ の値は零である。補題\ref{lem:dualspec} により比較を得る。
+\end{proof}
+
+\begin{cor}\label{cor:blockproduce}
+$J,v$ を固定し、上記の操作で得た、長さ $l$ ごとに出力の形が $D^{Jl}$ の
+テンソルの固定有限リストを一つとる。それらの総重み非負の積は、任意の $\tau>0$ に対して
+$Y^{JL}$ の制限の $O_\tau(e^{\tau L})$ 個の和に正確に書ける。
+各項は元のまとまりを分割しない有界長のブロックを使い、整行列のリストは有限である。
+各項のスカラーは $K$ に属し、大きさは $e^{O(L)}$ 以下で分母は固定整数の $O(L)$ 乗を割る。
+\end{cor}
+\begin{proof}
+総重み非負の重複度ベクトルは $\alpha$ が有理数なので有理多面錐の格子点で、
+Gordan の補題によりモノイドとして有限生成である。各生成元の積には
+補題\ref{lem:retained} の狭義不等式がある。従って \cite[Prop.~3.1]{ATG} により
+その冪は、対応する $Y$ の冪の有界個の直和の制限になる。零の積は自明である。
+各生成元の出現を十分大きい固定個数ずつまとめ、直和を展開すると、
+一長さあたりの項数の対数は $\tau$ 以下にできる。余りは有界である。
+使った写像は有限リストからとれるので分母をスカラーに移せばよい。
+\end{proof}
+
+$R^n$ の展開で総重み非負の部分を $\cC_v$、残りを $\cF_v$ とすれば
+\begin{equation}\label{eq:smallerror}
+ R^n=\cF_v+\cC_v,\qquad F_v(\cF_v)\le e^{-10J^2n}.
+\end{equation}
+どの長さに分けてから個数を指定しても、条件は全出現数だけに依存する。
+$\cF_v$ の各項には \eqref{eq:fraction} の一行目を使える。個々の $T$ には平均で対数 $-100$
+以下があり、項数による増分は一個あたり高々 $\log2$。番号と $C$ の対数ノルムは
+それぞれ $o(J^2)n$, $O(J)n$ 以下となる。$R$ は $\Sigma$ の外で整である。
+
+\subsection{一つの埋め込みを残すトレース}
+\begin{proof}[定理\ref{thm:height-tensor} の証明の完結]
+所望の精度を $c\ge1$、項数の指数を $0<\epsilon<1$ とする。
+補題\ref{lem:dualspec} と同じ束ね方により、十分大きい固定 $J$ で $D^J,Y^J$ を一単位とし、
+任意の指定分割に対して精度 $(c+1)J$、指数 $\epsilon$ の比較を得ればよい。
+$h=(c+4)J,\ \tau=\epsilon/100$ とする。$J^2$ が $h$ と $D^J$ の添字次元の対数和の
+いずれの $100$ 倍も超えるようにする。$D^J\preceq R$ を精度 $2h$、指数 $\tau$ で使うと
+\[
+ (D^J)^n=P+G+L
+\]
+となる。$P$ は $R^n$ に整ブロック行列とスカラーを作用させた $e^{\tau n}$ 項以下の和である。
+比較に使った $R$ の整倍の倍率はスカラーに移す。各スカラーの大きさは $e^{O(n)}$ 以下である。
+この行列の大きさの指数は $J$ の後で決まるから、\eqref{eq:smallerror} を掛けても
+小さいとは限らない。これがトレースを使う理由である。
+
+\step{行列成分の持ち上げ}
+各項で、もとのブロックをまとめて長さ $l\in[d,3d]$ にする。$d$ はブロック長の上界より
+大きく、後で決める。各点の行列の次元、成分の大きさ、$R^l$ の同じ量を
+$e^{Cl}$ 以下、スカラーを $e^{Cn}$ 以下とする共通の $C$ は $d$ の前にとれる。
+小さい $\theta,\delta_2>0$、大きい $B'$、高次数の有限拡大 $L'/K$、十分大きい $d$ の順に選ぶ。
+$K$ の固定した複素埋め込みを延ばす $D'=[L':K]$ 個の埋め込みのうち一つを特別に選ぶ。
+各行列成分を独立に次の性質を持つランダムな $L'$ の整数に替える。各スカラーも
+$l=n$ として同様に替える。
+\begin{itemize}
+\item 特別な埋め込みでは元の成分との差が $e^{-B'l}$ 以下。
+\item 他の各埋め込みでは期待値零、大きさは $e^{\delta_2l}$ 以下。
+\end{itemize}
+実際、$(D'-1)\delta_2>B'$ とする。許容する対数の組
+$(-B'l,\delta_2 l,\ldots,\delta_2l)$ から平均を引いたものを、単数の対数で $O(1)$ の
+誤差で近似する。平均は正で $l$ に比例する。整数環の基底にこの単数を掛けると、
+各埋め込みで各基底ベクトルの大きさは許容値に比べ指数的に小さい。
+複素空間 $(L'\otimes_{\Q}\R)\simeq\C^{D'}$ において、一成分は元の値、他は零の点を
+この実基底で展開する。各実係数を、期待値を変えないよう両隣の整数に確率的に丸める。
+これで所望の整数を得る。固定長で使う行列の持ち上げ方は有限通りである。
+
+\step{特別な埋め込みで精度を失わない工夫}
+スカラーは常に持ち上げたものにする。各まとまりで全点の行列の積を、持ち上げた
+行列の積と元の積との差を用いて「持ち上げた積 $+$ 元の積から持ち上げた積を引いた差」
+に分ける。展開して、差を選んだまとまりの長さの合計が $\theta n$ 以下の項だけ残す。
+各差を元の二つの積に展開し直す。この符号付き和を $R^n$ に作用させた全出力を $P'$ とする。
+項数の倍率は $3^{n/d}\le e^{\tau n}$ である。
+
+特別な埋め込みでは一つの差の各成分は $e^{-B'l+O(l)}$ 以下である。
+捨てた項には $e^{-B'\theta n}$、スカラーの置き換えには $e^{-B'n}$ の因子がある。
+他の全ての損失は次元・成分数・項数を含め $e^{O(n)}$ で、指数定数は $B',d$ に
+依存しない。従って $\theta$ の後で $B'$ を大きくしておけば、
+$P'$ と $P$ の成分ごとの差は $2^{-2hn}$ 以下である。各まとまり単独の誤差
+$e^{-B'd}$ だけからはこの結論は出ない。
+
+\step{他の埋め込みでは二次モーメントを使う}
+無限素点を $v$ とする。他の埋め込みで一つの展開項と出力成分を固定し、
+$\cF_v$ の寄与を考える。まず、持ち上げずに残った長さ計 $\le\theta n$ の部分を縮約する。
+次元と成分の上界により Euclid ノルムの損失は $e^{C'\theta n}$ 以内で、
+$C'$ は $\theta,\delta_2$ より先にとれる。残りの入力の多重添字が異なる二つの項には、
+一方だけが使う平均零の独立な行列成分がある。従って絶対値の二乗の期待値で交差項が消え、
+対角項には入力の Euclid ノルムの二乗を使える。点数を $s'$ とすれば寄与の二乗平均平方根は
+\[
+ e^{-10J^2n}\,e^{C'\theta n}\,e^{(s'+1)\delta_2 n}
+\]
+以下である。$C'\theta+(s'+1)\delta_2<J^2$ としておく。
+展開した全 $e^{2\tau n}$ 項の和には $L^2$ の三角不等式を使う。出力成分数は
+$\exp(J^2 n/100)$ 以下、埋め込みは固定有限個である。
+Markov の不等式を二乗に使って全ての例外確率を足せば、全ての他の埋め込みで
+$R^n$ を $\cC_v$ に替えたときの各成分の変化が $e^{-3J^2n}$ 以下となる選択がある。
+ここでは展開後の項同士の独立性は不要である。
+
+\step{有限素点での整除性と無限素点での誤差を分ける}
+選択を固定し、$U=\operatorname{Tr}_{L'/K}P'$ を成分ごとにとる。
+$\Sigma$ の外で整である。各有限素点 $v\in\Sigma$ では $R^n$ を $\cC_v$ に替えて
+同じトレースをとり $V_v$ とする。作用させた全行列とスカラーの整性、
+\eqref{eq:smallerror} と強三角不等式から $\|U-V_v\|_v\le e^{-10J^2n}$。
+トレースを拡大次数で割らない。無限素点では、特別な埋め込み以外で $\cC_v$ に
+作用させた結果の和を $A_\infty$ とすると
+\[
+ U=P+A_\infty+O(2^{-hn})
+\]
+となる。特別な埋め込みから $P$ がちょうど一度だけ出る。
+
+$A_\infty,V_v$ に系\ref{cor:blockproduce} を適用する。各項のまとまりごとに
+$\cC_v$ を指定個数で展開する。$R$ 中の $T$ の個数を $a$ とすれば、
+一つのまとまりの選択は $(3d+1)^a$ 通り以下だから、
+全体の倍率は $d$ が十分大きければ $e^{\tau n}$ 以下である。
+各点の行列を固定した $K$ 上の $L'$ の基底で展開する。倍率は
+$(D')^{s'n/d}\le e^{\tau n}$。このため $d$ を拡大体より後に選んだ。
+基底元をスカラーに移せば $V_v$ ではトレースはスカラーにだけ作用する。
+残りは有限リストの元の積で、総重みは非負である。
+系を指数 $\tau$ で適用して、全てを $Y^{Jn}$ からの整ブロック行列の作用で
+表せる。ブロックはもとの指定分割を保つ。スカラーの無限素点での大きさは $e^{O(n)}$ 以下、
+$V_v$ のスカラーは $K$ にあり分母は固定整数の $O(n)$ 乗を割る。
+
+最後に各 $V_v$ のスカラーを、その $v$ では精度 $2^{-2hn}$ で近似し、
+他の有限素点 $v'\in\Sigma$ では同じ精度で零に近似する。
+共通分母を払った後、その分母の他の素因数での整性も同時に課して中国剰余定理を使う。
+全ての法が固定整数の $O(n)$ 乗を割るので、無限素点での大きさは指数的に抑えられる。
+これらをまとめた $V$ は $\Sigma$ の外で整、$U-V$ は全有限素点で整かつ
+$2$ の上では $2^{hn}$ で割り切れる。従って
+\[
+ P=(U-V)+(V-A_\infty)+O(2^{-hn}),\qquad U-V\in 2^{hn}\cO
+ \quad\text{（成分ごと）}.
+\]
+ここで初めて $V-A_\infty$ のスカラーを $2^{-an}\cO$ に丸め、
+成分誤差を $2^{-hn}$ 以下にする。先に切り離した $U-V$ の整除性は保たれる。
+項数は固定倍率と $e^{5\tau n}$ 以内の増加で、$n$ が十分大きければ $e^{\epsilon n}$ 以下。
+元の二誤差を加えても $(c+1)J$ の精度が残る。
+こうして $D\preceq Y$ が得られ、\eqref{eq:liftR} と算術的な単調性に矛盾した。
+\end{proof}
+\subj{高さ評価から各素点のテンソルの値を作る}\label{sec:prices}
+\src{\cite{ACH} \S\S A.7--A.9。有限個の配置点に必要な比較だけを取り出す。}
+
+\subsection{局所的な分解の下限}
+$K=\Q(\sqrt{-1})$、$\theta>0$ を固定する。大域平面上の非零テンソル $T$ に
+\[
+ c_v(T)=\cH(T)+\theta\log F_v(T)
+\]
+を対応させると、これは積に関して加法的だが、和で二つの項の異なる性質が混じる。
+例えば一方の $\cH$ が大きく他方のノルムが大きいとき、和についてそれぞれの最大値を
+別々にとるのでは不利である。そこで分解を選び直す。
+
+有限集合 $S$ に添字を置き $w=W(S)+\theta$ とおく。
+零の値は $-\infty$ とし、同じ形のテンソルの通常の和について
+\begin{equation}\label{eq:envelopelocal}
+ r_v(T)=\inf_{T=\sum_i T_i}\operatorname{soft}_{w}\big(c_v(T_i)\big),\qquad
+ p_v(T)=\lim_{n\to\infty}n^{-1}r_v(T^n)
+\end{equation}
+とする。分解は $K$ 上で行う。分解を掛け合わせると $r_v$ は積に対し劣加法的で、
+三角不等式と $\cH\ge0$ より $\theta\log F_v(T)\le r_v(T)\le c_v(T)$。
+従って極限が存在する。$p_v$ も同じ上下界と劣加法性を持ち、冪では等号である。
+$r_v$ は定義から $\operatorname{soft}_w$ による通常の和の上界を持つ。
+
+\step{項数が少ない分解}
+各 $n$ で $T^n$ を $e^{o(n)}$ 個の項に分け、各項の $c_v$ を
+$np_v(T)+o(n)$ 以下にできる。実際、固定した大きな冪で一つの良い分解をとり、
+さらにその冪をとって出現個数の組ごとにまとめる。型の数は後の指数の多項式である。
+同じ型の $M$ 個の語では $\cH$ とノルムが同じで、和をとるときの $c_v$ の増分は
+高々 $(W(S)+\theta)\log M$。これは最初の $\operatorname{soft}_w$ の冪に既に含まれる。
+割り切れない余りには有界な費用を使う。固定冪を段階的に増やせば主張を得る。
+逆も \eqref{eq:envelopelocal} から従う。従って $p_v$ は自明な添字の追加で変わらず、
+平行移動にも不変である。
+
+一点での写像 $L$ をどの項にも施せば、他に何個の因子があっても $p_v$ の増分は
+$\theta\log\|L\|_{v,\mathrm{op}}$ 以下である。$\cH$ が増えず、$F_v$ の作用素ノルムは
+恒等写像との積で変わらないからである。スカラー倍の公式は逆も使って等号となる。
+
+\subsection{積の指数について微分する}
+同じ $S$ で、積に関して加法的、$P\le p_v$、前段の一点写像とスカラーの規則、
+通常の和の $\operatorname{soft}_w$ 上界を満たす値 $P$ を考える。非零成分 $a$ の抽出から
+$P(T)\ge\theta\log|a|_v$。全ての条件は閉じているので、このような値の空間は
+点ごとの収束についてコンパクトである。
+
+\begin{lem}\label{lem:envelopeprice}
+各 $T\ne0$ について $p_v(T)=\max_P P(T)$ である。
+\end{lem}
+\begin{proof}
+非零テンソルの有限リストをとり、$[A]$ を $A$ の単位座標とする。
+非負整数ベクトル $x$ を各テンソルの指数とみなし、積の $p_v$ を $f(x)$ とする。
+積について劣加法的で冪について斉次なので、非負有理数の指数に斉次拡張できる。
+非零成分 $a$ を取り出すと
+\[
+ \theta\log|a|_v\le f(x+[A])-f(x)\le p_v(A).
+\]
+同じ上界を $r_v(A)$ とすれば整数指数で $r_v$ にも使える。
+従って $f$ は非負実数の錐上の Lipschitz 連続な凸関数に延びる。
+さらに整数指数 $x_n$ で $x_n/n\to x$ なら、その積での $r_v$ を $n$ で割った値も $f(x)$ に
+収束する。有理方向では定義と有界な余りによる。一般には今の Lipschitz 上界を使う。
+
+一点の操作で $A$ から $B$ が得られ、その増分上界が $b$ なら
+$f(x+u[B])\le f(x+u[A])+ub$ となる。積の恒等式も対応する指数の置換で保存される。
+さらに $A,B,A+B$ がリストにあるとき、$\mathfrak h(t)=-t\log t-(1-t)\log(1-t)$ として
+\begin{equation}\label{eq:differentiate}
+ f(x+u[A+B])\le\max_{0\le t\le1}
+    \{ f(x+ut[A]+u(1-t)[B])+uw\mathfrak h(t)\}.
+\end{equation}
+有理指数を拡大して整数にし、$(A+B)$ の冪を展開する。同一個数の語は各点での置換で移るので
+$r_v$ が等しい。その個数の対数は二項エントロピーで抑えられ、
+個数の型の数は指数の一次式である。$r_v$ の和の評価を使い、最大の型の比が収束する部分列を
+とって拡大率で割ると上式を得る。連続性により実数でもよい。
+
+錐の内部の微分可能な点で $u=0$ の右微分をとる。方向がコンパクト集合を動くので
+一次近似の誤差は一様である。勾配の $[A],[B]$ 成分を $a,b$ とすれば右辺の増分率は
+\[
+ \max_t\{ta+(1-t)b+w\mathfrak h(t)\}=w\log(e^{a/w}+e^{b/w}) .
+\]
+よって勾配は通常の和の上界を満たす。有限和には中間の和もリストに加え、零となる部分は
+省略すればよい。同様に一点操作、スカラー、積の条件を満たし、各成分は $p_v$ 以下である。
+凸関数は内部のほとんど至る所で微分可能である。指定した $[T]$ に近づく微分可能点をとると、
+斉次性による $\nabla f(x)\cdot x=f(x)$ と成分の上下界から、
+$[T]$ 成分は $p_v(T)$ に収束する。各有限個の条件について極限をとり、
+閉区間の直積のコンパクト性を使えば全てを同時に満たす $P$ を得る。
+\end{proof}
+
+\step{大域的な制約}
+まず
+\begin{equation}\label{eq:localproduct}
+ \sum_v n_v(p_v(T)-\cH(T))\ge0\qquad(T\ne0)
+\end{equation}
+である。偽なら定理\ref{thm:height-tensor} の有限集合 $\Sigma$ で既に負である。
+各 $v\in\Sigma$ で上の項数の少ない分解をとり、$\cH$ が
+$n(\cH(T)-2\delta)$ より小さい項の和を $Z_v$、残りを $E_v$ とする。
+\[
+ n^{-1}\cH(Z_v)\le \cH(T)-2\delta+o(1),\qquad
+ n^{-1}\theta\log F_v(E_v)\le p_v(T)-\cH(T)+2\delta+o(1).
+\]
+$\delta$ を十分小さくして右辺の加重和を負に保てば定理に反する。
+ただし \eqref{eq:localproduct} はテンソルごとに違う $P$ で最大をとった結果である。
+残る課題は一つの分布で全てのテストを扱うことと、直和の式を正確にすることである。
+
+\subsection{一つの共有ビットが無限素点で持つ値}
+\begin{lem}\label{lem:parity}
+$T\ne0$ が、任意の空でない点集合に置いた共有番号 $D_{S_j}(2)$ を
+$k$ 個、テンソル因子として持つとする。すると
+\begin{equation}\label{eq:parity}
+ \sum_v n_v(p_v(T)-\cH(T))\ \ge\ \tfrac12 k\theta\log2 .
+\end{equation}
+\end{lem}
+\begin{proof}
+各ビットの添字を $0,1$ で表す。異なる配置点 $x$ ごとに形式的な基底 $e_x$ を一つとり、
+整数格子から平面への線形写像を $e_x\mapsto x$ で定める。
+格子の一辺 $R$ の箱の $M$ 個の点 $o$ のそれぞれに、像だけ平行移動した $T$ を置く。
+一つの番号の共有点集合を $S_0$ とする。コピー $o$ の点 $x\in S_0$ にあるビットを
+格子点 $o+e_x$ に割り当てる。各格子点で $x\in S_0$ ごとに一つのビットが来るので、
+総和が偶数となるものだけを残して縮約する。端で足りない種類のビットは外に自由な添字として
+残し、これも含めて偶数の条件を課す。これは配置の各点における整係数の線形写像である。
+$k$ 個の番号それぞれで独立に行った結果を $U$ とする。
+
+\step{この操作で大域値が変わらないこと}
+一般の方向 $g$ を選び、各偶数条件で $\langle x,g\rangle$ が最大になる種類を出力、
+他を入力とする。格子点を平面への像の射影値が高い順に処理する。
+各コピーのビットは最も高い位置で決まり、それより低い位置で入力になる。
+従って外からの入力を指定すれば全内部ビットと外部出力は一意に決まる。
+外部に残るテンソルは二元線形符号 $C$ の指示関数で、重複はない。
+内部の各添字でビットを反転させたり符号 $(-1)^{\mathrm{bit}}$ を掛けたりしても、
+同じ順序で解ける。解集合は元の符号の平行移動で、掛かる符号の指数は外部入力のアフィン関数。
+よって外部の各点で符号付き置換を施せば元の出力に戻せる。
+
+ここで二元線形符号の Gaussian 切断公式 \cite[Thm.~A.1]{ATG} を引用する。
+一般の配置点の添字の集合を、標準 Gaussian 方向 $g$ への射影値が $t$ より大きい側
+$I$ と残りの側に分ける。符号テンソル $T_C$ に対し自然対数で
+\begin{equation}\label{eq:codecut}
+ \cH(T_C)=\sqrt{\pi/2}\,\mathbb E_g\int_\R \log r_C(I)\,\dd t,\quad
+ r_C(I)=\frac{|\operatorname{pr}_I C|\,|\operatorname{pr}_{I^c} C|}{|C|}.
+\end{equation}
+$r_C(I)$ はこの二群で行列化した階数である。両側の射影を各側だけに支えられた
+符号語で割ると二つの商は一対一に対応し、行列が全成分 $1$ のブロックに分かれるためである。
+
+$g$ の順序で高い側の外部入力は自由だから、その個数は高い側への射影の二元体上の
+次元以下である。低い側には $-g$ の順序を使う。どちらの順序でも全外部入力数は
+$\dim_{\F_2}C$ なので、$\log_2 r_C(I)$ は高い側の外部入力数の両順序での差以上となる。
+各検査位置の全入力数は同じである。従って差は内部入力数の逆向きの差で、
+各コピーで最高の位置と最低の位置が切断の両側に分かれたときだけ $1$ 出る。
+積分すれば一コピーあたり射影幅が現れ、期待値と係数により
+$\cH(T_C)\ge M W(S_0)\log2$。逆はもとの整な縮約から従う。
+$S_0$ が一点ならビットを零に固定して値零を保つ。他の因子には触れないので
+全体でも $\cH(U)=M\cH(T)$ である。
+
+\step{同じ操作で無限素点のノルムが下がること}
+有限素点では整な操作、平行移動不変性、劣加法性から $p_v(U)\le Mp_v(T)$。
+無限素点では $R$ を固定したまま $n$ 乗で考える。
+各コピーごとに $T^n$ の項数 $e^{o(n)}$ の分解を用い、全ての内部添字に独立に
+一様な反転と符号を選ぶ。上記の出力の補正も行う。展開の各項の $\cH$ は増加しない。
+一つの偶数条件で全添字数が $s$、内部が $b$ 個なら、各項の Euclid ノルムの二乗の
+期待値に掛かる倍率は $2^{s-1-b}$ である。独立な符号により違う内部添字の交差項が消え、
+反転が $2^b$ 通りの内部添字で平均をとり、外部添字で足すと偶数となる $2^{s-1}$ 通りを
+数える。補正はノルムを保つ。この計算は全ての検査に同時に適用できる。
+
+各番号ごとに $M+o_R(M)$ 個の検査があり、端の $o_R(M)$ 個を除き $b=s$ である。
+従って全倍率は $2^{n(-Mk+o_R(M))}$ である。固定 $R$ での全項数は $e^{o(n)}$ だから、
+Markov の不等式と和の上界で、全項で同時に二乗ノルムをこの倍率の $e^{o(n)}$ 倍以内に
+抑える一つの選択がある。項数の少ない分解による特徴付けから
+\[
+ p_\infty(U)\le Mp_\infty(T)-\tfrac12 Mk\theta\log2+o_R(M).
+\]
+\eqref{eq:localproduct} を $U$ に適用し、$M$ で割り、$R\to\infty$ とする。
+\end{proof}
+
+\subsection{全テストに共通の分布}
+固定 $S$ の各場所で補題\ref{lem:envelopeprice} の $P$ の確率分布を選び、
+\eqref{eq:parity} で $p_v$ を $\mathbb E P_v$ に替えた全ての不等式を満たしたい。
+無限素点を含み、外で各テストが整となる有限集合上で部分和の条件を課す。
+外の寄与は非正なので、この形の全条件があれば十分である。
+
+有限個の条件に対しては素点集合を合併してよい。各条件の左辺と右辺の差を
+座標とすると、分布を動かして得るベクトル全体はコンパクト凸である。
+各条件に非負整数の重みを付け、その回数ずつテストテンソルを掛ける。
+この一つの積について各素点で最大をとる $P$ を選べる。$P$ と $\cH$ の加法性、
+および \eqref{eq:parity} より、重み付きの差の和は非負となる。
+有理数の重みには通分し、実数の重みには連続性を使う。
+閉非負象限とコンパクト凸集合が交わらなければ、分離定理からこれに反する
+非負の重みがある。従って全条件を同時に満たす分布がある。
+各素点でコンパクト空間上の確率測度全体は弱位相でコンパクトだから、
+その直積と有限交叉性で全ての条件を課せる。
+
+一つの $D_{S_0}(2)$ で条件を調べると、上界
+$\cH+\theta\log F_v$ の $\cH$ を超える量は無限素点で $\theta\log2/2$、
+有限素点で零である。\eqref{eq:parity} の下界と総和が一致するので
+各素点で台全体にわたって等号である。実際、連続な非負の差の期待値が零である。
+二冪で挟む方法から全ての $q$ について
+\[
+ P_v(D_{S_0}(q))=(W(S_0)+\one_{v\mid\infty}\theta/2)\log q .
+\]
+
+空でない $S_0\subset S$ の全点に添字をもつ $T_i$ の直和を考える。
+全て零なら直和も零である。その他の場合、直和の $n$ 乗を出現個数ごとにまとめる。
+各点で直和番号を使って、同じ型の語のテンソル因子を同じ順に並べ替える。
+各型の和は、出現数通りの各テンソルの積に、多項係数の個数の共有番号を掛けたものである。
+各型への射影はノルム $1$ 以下であり、逆に型の和をとる費用は $w$ と型数の対数の積以下。
+$n$ で割るとこの費用は消え、型の割合を $t_i$ として
+\[
+ P_v\Big(\bigoplus_i T_i\Big)
+ =\max_{(t_i)}\left\{\sum_i t_i P_v(T_i)
+ -(W(S_0)+\one_{v\mid\infty}\theta/2)\sum_i t_i\log t_i\right\}
+\]
+となる。最大は非零項上の確率ベクトルでとる。これは定理\ref{thm:ach} の直和の式である。
+
+\step{完備化と点集合の拡大}
+同じ形の $T,T'$ について通常の和の評価を両方向に使うと
+\[
+ |e^{P_v(T)/w}-e^{P_v(T')/w}|
+       \le e^{P_v(T-T')/w}\le C F_v(T-T')^{\theta/w}.
+\]
+定数は形に依存し、純テンソル階数の一様上界でとれる。
+従って指数をとった値は $K_v$ の全テンソルに一様に連続延長し、成分抽出の下界から
+非零テンソル上の値は有限である。完備化上の線形写像を $K$ 上の写像で近似すれば
+作用素ノルムの規則も残る。分布は各点評価の極限により連続に押し出せる。
+
+本文では一度に有限個の位置を使えば足りる。全ての位置を一つの分布に含める場合にも、
+各 $K_v$ 上の各非零テンソルを座標とする閉区間の直積を使える。下端は非零成分の抽出、
+上端は今の階数上界とノルムで与える。必要な積・直和・線形操作の規則は閉条件で、
+分布にはその閉集合の質量が $1$ という条件を課す。大域体上の比較も有限部分和で
+閉条件となる。有限個の条件には点集合の合併で上の構成が使える。
+再びコンパクト性により同時に選べ、個々の閉条件は分布の台上で成立する。
+$k=0$ での \eqref{eq:parity} が \eqref{eq:ach} を与える。
+これで定理\ref{thm:ach} の本文で述べた性質を導いた。
+\subj{論証の依存関係と原稿の対応表}\label{sec:audit}
+\tagline{参照する番号のうち、角括弧付きの文献名の直後にある番号はその文献のもの。}
+
+\subsection{どこを先に読むか}
+まず \Sect{sec:limit} と \Sect{sec:measure} で $\htw$ と $\nw^{(1)}$ を区別し、
+定理\ref{thm:marked} を読む。次に最終段階の \eqref{eq:cost} を見ると、
+上からの評価に必要な接ベクトルの局所条件が決まる。そこから逆に
+\Sect{sec:lift}、\Sect{sec:vectors}、\Sect{sec:slopes} とたどれば、
+なぜ有理点に対する最高次の評価だけで有界次数まで進めるのかがわかる。
+\Sect{sec:charts} と \Sect{sec:rat} はその最高次の評価を証明する。
+
+残る定理\ref{thm:marked} の証明は、次の両端から読むことができる。
+整数の側からなら \eqref{eq:excess-integral}、\eqref{eq:P1}、\eqref{eq:gain} で
+重複度の余剰が共通因子の冪に変わる所から読む。テンソルの側からなら
+\eqref{eq:mm}、\eqref{eq:ach}、\eqref{eq:detours}、\eqref{eq:testideal} で
+共有番号の値がどう使われるかを確かめる。両者の間の仕様が定理\ref{thm:obs} である。
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{.18\linewidth}p{.33\linewidth}p{.43\linewidth}@{}}
+\toprule
+本稿 & 対応箇所（無印は \vv） & そこで得ること \\ \midrule
+\Sect{sec:limit}--\Sect{sec:measure} & \S2、補題 2.2 & 反例列の体、係数の特殊化、素点集合の測度 \\
+\Sect{sec:marked} & 定理 2.3、補題 6.1 & 同時計数の主張、補助変数の独立性 \\
+\Sect{sec:charts}--\Sect{sec:rat} & 命題 8.3--定理 8.8 & 座標ごとの局所最大から有理点の評価へ \\
+\Sect{sec:slopes} & 定理 9.1、系 9.2 & 対数余接部分層の次数と留数 \\
+\Sect{sec:vectors}--\Sect{sec:lift} & 補題 10.1、定理 10.2(1)、命題 10.4 & 双対格子の評価、共役を分離した上での引き戻し \\
+\Sect{sec:finish} & 補題 11.1、\S11 の最高次 & 判別式、固有対への降下、主定理 \\
+\Sect{sec:finite} & 定理 3.1 & 有限行列についての矛盾の条件 \\
+\Sect{sec:witt}--\Sect{sec:vanish} & \S6、補題 6.2--6.3 & 同時整除と微分による消去 \\
+\Sect{sec:digits}--\Sect{sec:probes} & \S7、命題 7.3、補題 7.4 & 二つの表示から検査行列を作る \\
+\Sect{sec:transport} & 命題 4.1、補題 4.2 & 低次数の補間と整数合同を保つ行列 \\
+\Sect{sec:tensors}--\Sect{sec:errors} & \S5、補題 5.1--5.3 & テンソルの局所値、誤差、標的の識別 \\
+\ref{sec:polar}、\ref{sec:convex} & \abc\ \S5、命題 10.1、補題 10.2 & 偏極、凸性、共有番号の複製 \\
+\ref{sec:finitetest} & 本稿での帰結（\S\S6--11 に基づく） & 有限次数版と部分列による別証明 \\
+\ref{sec:spectrum}--\ref{sec:prices} & \cite{ACH} \S\S A.2--A.9 & 算術的な平面、テンソルの高さ評価、局所値の分布 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\step{論理的な順序}
+定理\ref{thm:ach} と \Sect{sec:witt} の公式、 \ref{sec:polar}、\ref{sec:convex} を
+使うと \Sect{sec:transport}--\Sect{sec:errors} により定理\ref{thm:obs} が出る。
+この部分は反例列を用いない。次に \Sect{sec:vanish}--\Sect{sec:probes} から
+定理\ref{thm:marked} が出る。それを使って初めて
+定理\ref{thm:rat}、定理\ref{thm:slope}、定理\ref{thm:short}、
+命題\ref{prop:asymptotic} の順に進む。\abc\ の有効な $abc$ の結論は使っていない。
+
+\clearpage
+\subsection{退化を使って置き換えた操作}
+\begin{description}[style=nextline,leftmargin=1.2em,font=\gtfamily\bfseries\color{ink}]
+\item[論理的コンパクト性から通常の列へ]
+\eqref{eq:counter} の反例は、可算な閉集合のうち初めの有限個を除くだけで選べる。
+ここで使った仮定は、どの例外集合と定数でも成り立たないという数学的な否定である。
+証明を探索して見つけられないという仮定からこの列を選ぶことはできない。
+\item[内部の有理数と標準部から、体と実数値の高さへ]
+体の演算は \eqref{eq:gvf} で行い、有限表示の特殊化は補題\ref{lem:height} で行う。
+素点ごとの対数の和は各添字でとる。正規化した極限は選んだ可算個のデータごとに
+\eqref{eq:joint-height}、\eqref{eq:cutoff} で一つの空間に実現できる。
+切断の閾値は完備剰余体の値群から求める。
+この記述は本稿で与えたものであり、\cite{FG,Yap} から Vojta の不等式を引用しているわけではない。
+\item[可算飽和性から次数ごとの有限回避へ]
+補題\ref{lem:avoid} で候補の個数を数え、各添字で有限な次数 $d_\nu$ まで避ける。
+係数体 $k$ の元を可算個と仮定していない。各固定次数で許す係数の高さの上限は
+$\lambda_D H_\nu$ であり、任意の特定の $o(H)$ の係数列はこの範囲に入る。
+\item[内部有限集合から通常の有限集合へ]
+局所最大を指定する中国剰余定理、素因数の分類、格子の逐次極小は
+$\nu$ を止めて使う。高い次数での関係を検出する格子の行は、検査素数 $p$ に依存させない。
+\Sect{sec:probes} で $\nu$ を一つ選び終えた後に、無限に多くの $p$ を動かす。
+この順序により $\nu$ と $p$ で二重に極限を交換する必要がなくなる。
+\end{description}
+
+\step{残している選択}
+本文では非単項超フィルターを使用する。Berkovich スペクトルの境界点によって同じ選択を
+表現している。通常の列の商、超極限、有限個ずつの回避で十分であり、モデル理論の
+完全性定理、飽和モデル、移行原理は用いない。単一の局所体で全素点の情報を
+回復する主張も、抽象 GVF のみで切断計数が定義できるという主張もしていない。
+通常の部分列だけで反例列を処理する経路は \S\ref{sec:sequential} 以下に記した。
+
+\subsection{外部から用いる主な定理}
+\begin{itemize}
+\item 代数幾何と数論の基礎として、標数零の解消と主イデアル化、Chow の補題、
+Kodaira の補題、Northcott の有限性、Minkowski の第二定理、different の公式、
+Abhyankar の補題、純性を使う。解析ではコンパクト空間上の Riesz 表現定理を使う。
+\item \Sect{sec:slopes} の可動類の傾き \cite{GKP}、正の最小傾きからの葉層の代数的
+可積分性 \cite{CP}、非代数閉体上の弱トロイダル化 \cite{ADK} は引用する。
+複素数を使う箇所では、必要な有理第一積分までの降下を本文で行った。
+\item \Sect{sec:tensors} の定理\ref{thm:ach} は \cite{ACH} Theorem A.1 の一部である。
+\ref{sec:spectrum}--\ref{sec:prices} ではこの部分を導く際、Strassen の双対定理
+\cite{WZ}、スペクトル空間の幾何 \cite{EG,ATG}、とくに \cite{ATG} の
+有理数上の算術的平面の存在（定理 5.8）と二元線形符号の評価（定理 A.1）を引用した。
+Hodge 濾過への応用、行列乗算指数の値、Nevanlinna 理論は使わない。
+\end{itemize}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{文献と使用箇所}
+\markboth{文献と使用箇所}{}
+\begingroup
+\small
+\newcommand{\released}[2]{\href{https://github.com/openai/math/blob/main/preprints/#1/paper.pdf}{\emph{#2}}}
+\begin{thebibliography}{BDHS}
+\setlength{\itemsep}{4.5pt}
+\bibitem[V]{V} OpenAI,
+\released{Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}
+{Vojta's conjecture and strong Bombieri--Lang},
+2026 年 12 月 11 日版。Theorem A、特に \S\S2--11。
+\bibitem[ABC]{ABC} OpenAI,
+\released{The-abc-conjecture-December-11-2026}{The $abc$ conjecture},
+2026 年 12 月 11 日版。\S\S2, 5--7, 9--10 の有限的補題を使用。
+\bibitem[ACH]{ACH} OpenAI,
+\released{Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}
+{Adelic comparison for tensors and Hodge filtrations},
+2026 年 12 月 11 日公開版（表紙は 12 月 9 日）。Theorem A.1 の (1)--(3)、\S\S A.2--A.9。
+\bibitem[ATG]{ATG} OpenAI,
+\released{Arithmetic-tensor-geometry-December-11-2026}
+{Arithmetic tensor geometry},
+2026 年 12 月 11 日公開版。スペクトル空間に関する \S\S3--5 と付録 A。
+\bibitem[EG]{EG} OpenAI,
+\released{Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+{Euclidean geometry in the asymptotic spectrum of tensors},
+2026 年 11 月 24 日版。Theorems 1.1, 4.3, 5.3。
+\bibitem[WZ]{WZ} A.~Wigderson, J.~Zuiddam,
+\href{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf}
+{\emph{Asymptotic spectra: theory, applications, and extensions}},
+Bull. Amer. Math. Soc. \textbf{63} (2026), 199--331. 著者版の Theorem 3.22。
+\bibitem[Voj]{Voj98} P.~Vojta, \emph{A more general $abc$ conjecture},
+Int. Math. Res. Not. \textbf{1998} (1998), 1103--1116, Conjecture 2.3.
+\bibitem[BDHS]{BDHS} I.~Ben Yaacov, P.~Destic, E.~Hrushovski, M.~Szachniewicz,
+\href{https://arxiv.org/abs/2409.04570v2}{\emph{Globally valued fields: foundations}},
+arXiv:2409.04570v2. Definition 1.1 と Construction 11.9。
+\bibitem[LLY]{LLY} A.~Lin, F.~Lu, J.~W.~Yap,
+\href{https://arxiv.org/abs/2610.11905v1}{\emph{Uniform Height Gaps in Arbitrary Characteristics}},
+arXiv:2610.11905v1. Definition 4.3 の高さ有界な超積。
+\bibitem[FG]{FG} C.~Favre, C.~Gong,
+\href{https://arxiv.org/abs/2406.15892v4}{\emph{Non-Archimedean techniques and dynamical degenerations}},
+arXiv:2406.15892v4. Theorem 3.8 のスペクトルの同定。
+\bibitem[Yap]{Yap} J.~W.~Yap,
+\href{https://arxiv.org/abs/2510.12039v1}{\emph{On the Number of Small Points for Rational Maps}},
+arXiv:2510.12039v1. \S4 の退化の取り扱い。
+\bibitem[Kol]{Kol} J.~Kollár,
+\href{https://arxiv.org/abs/math/0508332v3}{\emph{Resolution of singularities---Seattle lecture}},
+arXiv:math/0508332v3. 標数零の解消と主イデアル化。
+\bibitem[GKP]{GKP} D.~Greb, S.~Kebekus, T.~Peternell,
+\href{https://arxiv.org/abs/1408.4308}{\emph{Movable curves and semistable sheaves}},
+Int. Math. Res. Not. \textbf{2016} (2016), 536--570. 可動類に対する傾き。
+\bibitem[CP]{CP} F.~Campana, M.~Păun,
+\href{https://doi.org/10.1007/s10240-019-00105-w}{\emph{Foliations with positive slopes and birational stability of orbifold cotangent bundles}},
+Publ. Math. IHÉS \textbf{129} (2019), 1--49. Theorem 1.1。
+\bibitem[ADK]{ADK} D.~Abramovich, J.~Denef, K.~Karu,
+\href{https://arxiv.org/abs/1010.6171}{\emph{Weak toroidalization over non-closed fields}},
+Manuscripta Math. \textbf{142} (2013), 257--271. Theorem 1.1。
+\bibitem[Sta]{Stacks} The Stacks Project Authors, \emph{The Stacks Project}.
+分岐と純性について
+\href{https://stacks.math.columbia.edu/tag/09EV}{09EV}、
+\href{https://stacks.math.columbia.edu/tag/0BRM}{0BRM}、
+\href{https://stacks.math.columbia.edu/tag/09E7}{09E7}、
+\href{https://stacks.math.columbia.edu/tag/0BMB}{0BMB}。
+\bibitem[Ser]{Serre} J.-P.~Serre, \emph{Local Fields}, GTM 67, Springer, 1979, Ch.~III.
+different と判別式。
+\bibitem[Cas]{Cassels} J.~W.~S.~Cassels, \emph{An Introduction to the Geometry of Numbers},
+Springer, 1997, Ch.~VIII, \S\S4--5. 逐次極小と双対格子。
+\bibitem[Str]{Strassen} V.~Strassen, \emph{The asymptotic spectrum of tensors},
+J. Reine Angew. Math. \textbf{384} (1988), 102--152.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,7 @@
+/.lake/
+/.work/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.ir

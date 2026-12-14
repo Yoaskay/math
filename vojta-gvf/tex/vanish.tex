@@ -1,0 +1,276 @@
+\subj{同時接触から補助多項式を作る}\label{sec:vanish}
+\src{\vv\ \S6. この節と次の二節で定理\ref{thm:marked} を定理\ref{thm:obs} に帰着する。}
+
+\subsection{切断で失った重複度をまとめる}
+定理\ref{thm:marked} の記号に戻る。$\nu$ は列の添字で、一般に省略する。
+$h_i=h(y_i)$、$m=2r$、$R=\sum_{q\text{ 接触}}\log q$ とする。
+\eqref{eq:joint} が破れていると仮定する。各 $y_i$ を原始整数座標で、
+各標点をそこで消える原始整数一次形式で表す。後者の係数の対数サイズは $o(H)$。
+独立性から形式の値はすべて非零とできる。
+
+各因子で形式の値の絶対値の対数の最小を $l_i$ とする。最小をとる一本を除くと、
+残りは $h_i+o(H)$ である。実際、どの二本も行列式が非零整数だから逆行列の各成分は
+$\exp(o(H))$ 以下であり、二つの値の大きい方で元の高さを回復できる。
+最小の形式を Bézout の等式でユニモジュラーな組に補い、
+座標を $(\widetilde x_{2i-1},\widetilde x_{2i})$ に変える。
+補う形式の係数の対数サイズも $o(H)$ ととれる。
+この二成分は独立性により非零で、
+$\log|\widetilde x_{2i-1}|=l_i$、$\log|\widetilde x_{2i}|\le h_i+o(H)$ である。
+
+接触素数 $q$ ごとに、各因子で値の位数 $v_i(q)$ が最大の形式を一つ選ぶ。
+最大値が零でも選び、同点の規則を固定する。他の形式の位数はその形式と選んだ形式の
+行列式の位数以下である。随伴行列を掛けると原始座標の行列式倍が得られるからである。
+全素数で捨てた重みは有限個の行列式の対数の和 $o(H)$ 以下である。よって整数の素因数分解で
+\[
+ S=\sum_{q\text{ 接触}}\sum_i v_i(q)\log q
+   =\sum_i\big((d_i-1)h_i+l_i\big)+o(H)=\Ow(H).
+\]
+仮定からある固定有理数 $c_0>0$ に対し
+\begin{equation}\label{eq:excess}
+ S-R\ge\sum_i(h_i+l_i)+c_0H
+\end{equation}
+がほとんどすべての添字で成り立つ。二因子で一回ずつ接触すれば、
+$\sum_i v_i-1=1$ という余剰がある。因子別に $1$ を引くとこれは失われる。
+
+\step{退化空間で見た余剰}
+$B_\nu$ を接触素数の和集合とする。命題\ref{prop:jointspace} で、座標と標点を含む
+可算体に対して $f_B$ と $v_i f_B$ を同時に入れられる。後者の絶対値の加重和を
+抑えるのが今示した $S=\Ow(H)$ である。対応する密度を $\ell_B,\ell_i$ とすれば
+\begin{equation}\label{eq:excess-integral}
+ \limw\frac{S-R}{H}=\int_{X_\omega}\left(\sum_i\ell_i-\ell_B\right)\,\dd\mu .
+\end{equation}
+具体的には、有限素点から来る開閉部分集合では \Sect{sec:marked} で定義した
+$\lambda_i$ を用いて
+\[
+ \ell_i=\lambda_i,\qquad
+ \ell_B=\min\{\max_i\lambda_i,\gamma\}
+\]
+となる。原始整数座標での各一次形式の付値の最大がちょうど $v_i(q)$ だからである。
+無限素点から来る部分では両密度とも零とする。
+この右辺で引くのは共通の密度一つである。各 $\ell_i$ を
+$\ell_B$ と付値の極限との積と解釈すると、$\ell_B=0$ の部分で情報を失う。
+正の余裕を持つ積分不等式を \eqref{eq:excess} の形で有限個の整数の問題に戻し、
+次の丸めを行う。
+
+\step{型の個数を固定する}
+整数 $E$ を大きく固定する。$a(q)=\max(1,\floor{\max_i v_i(q)/E})$、
+$e_i=\floor{v_i/a(q)}$ とおけば $0\le e_i\le2E$ で $\sum_i e_i\ge1$。
+選んだ各形式の番号と指数の組を型 $\lambda$ とし、形式を $M_{\lambda i}$、
+指数を $e_{\lambda i}$ と書く。あり得る型の集合は有限である。空積も許して
+\[
+ g_\lambda=\prod_{q\text{ が型 }\lambda}q^{a(q)},\quad
+ d_\lambda^*=\sum_i e_{\lambda i},\qquad
+ g_\lambda^{e_{\lambda i}}\mid M_{\lambda i}(\widetilde x).
+\]
+$g_\lambda$ は互いに素、$\sum_\lambda\log g_\lambda\le S$。丸めで失う量について
+\begin{equation}\label{eq:round}
+ \sum_\lambda(d_\lambda^*-1)\log g_\lambda
+ \ge S-R-\frac{r+1}E S .
+\end{equation}
+実際 $a=1$ なら損失は零。$a>1$ なら一素数での係数の損失は
+$\sum_i(v_i-ae_i)+a-1\le(r+1)a\le(r+1)\max_i v_i/E$。
+
+\step{整数座標をすべて独立にする}
+\eqref{eq:round} の誤差を $c_0H/4$ 以下にし、$2r\eta<c_0/4$ の有理数 $\eta>0$ をとる。
+補題\ref{lem:avoid} を $\eta/2$ で順次適用し、
+$1\le t_i\le\exp(\eta H)$ を $k(\widetilde x)$ 上代数的独立に選ぶ。
+第 $i$ 対に $t_i$ を掛けた $m$ 個の整数を $x_j$ とする。
+比は $k$ 上の一次分数変換の後の $y_i$ であり、第一成分 $t_i\widetilde x_{2i-1}$ たちは
+$k(\widetilde x)$ 上独立だから、$m$ 個の $x_j$ は $k$ 上代数的独立である。
+非零整数列 $u$ の重みを $w_u=\limw H^{-1}\log|u|$ と書く。
+座標の対数サイズの総増加は高々 $2r\eta H$。従って
+\begin{equation}\label{eq:P1}
+ g_\lambda^{e_{\lambda i}}\mid M_{\lambda i}(x),\qquad
+ \sum_\lambda(d_\lambda^*-1)w_{g_\lambda}>\sum_{j=1}^m w_{x_j}.
+\end{equation}
+左の整除関係は各添字の整数についてであり、右の数は通常の実数である。
+以後の厳密な大小関係には必要に応じて固定した有理数で上下から近似する。
+
+\subsection{共通因子に一つの Witt 変数を割り当てる}
+型ごとに第 $i$ 対をユニモジュラーな Witt 座標
+$(U_i,V_i)$, $U_i=M_{\lambda i}(X)$ に変える。
+整数係数には整数から Witt 環への写像を使う。
+$U_i=G^{e_{\lambda i}}Y_i$ と代入する際、$G$ はその型の全因子に共通とする。
+
+\begin{lem}[同時整除]\label{lem:sim-div}
+十分小さい固定有理数 $\varepsilon_0>0$、次に十分大きい整数 $s$、次に十分大きい整数
+$A$ を選び
+\[
+ b_\lambda=\max(0,\floor{(d_\lambda^*-1-\varepsilon_0)A}),\qquad D=AP
+\]
+とすれば
+\begin{equation}\label{eq:gain}
+ \sum_\lambda b_\lambda w_{g_\lambda}>(1+\varepsilon_0)A\sum_j w_{x_j}.
+\end{equation}
+十分大きい各素数 $p$ に対し、総次数 $\le(m+1)D$、各 Witt 変数での次数
+$\le(1+\varepsilon_0)D$ の非零スカラー多項式 $f(X)$ が $\kappa$ 上存在し、次を満たす。
+$|\alpha|_p\le2msP$ の $\partial^{[\alpha]}f$ を元の座標で作り、
+各型の座標に変えて $U_i=G^{e_{\lambda i}}Y_i+\Delta_i$ とおく。
+$\Delta$ の重み $\le P$ の各係数は、$G,Y,V$ のスロットの多項式として
+$G_0^{b_\lambda P}$ で割れる。
+\end{lem}
+
+\begin{proof}
+\eqref{eq:gain} は \eqref{eq:P1} の厳密不等式と $b_\lambda/A\ge d_\lambda^*-1-\varepsilon_0-1/A$
+から従う。$0<\tau<1$ を $m\tau\le\varepsilon_0$、
+$\tau d_\lambda^*+\tau/(4m)<\varepsilon_0/2$ が全型で成り立つように固定する。
+\[
+ s'=s-1,\qquad u=\sum_{j=1}^{s'}j^{-1},\qquad a_0=ms'+1,\qquad \Lambda=a_0/u .
+\]
+次数 $\le(m+\tau)D$、エネルギー $\le\Lambda D$ の単項式で張られる空間を $\cV$ とする。
+
+\step{正の添字のスロットの集中}
+エネルギーの上界だけを満たす正の添字の部分の個数を $N_+$ とする。指数 $I_{ij}$ を
+\[
+ t_{ij}=jp^j I_{ij}/D,\qquad t_{ij}\ge0,\quad\sum_{i,j}t_{ij}\le\Lambda,\qquad
+ Z_i=\sum_{j=1}^{s'}t_{ij}/j
+\]
+に移す。$Z_i$ は第 $i$ 変数での正のスロットの次数を $D$ で割った量である。
+全 $i$ で $|Z_i-1|\le\tau/(4m)$ となるものを典型的と呼ぶ。
+単体の一様体積では、余白も含め $\Lambda$ で割った $a_0$ 個の重心座標の二次モーメントは
+$(1+\delta_{ab})/(a_0(a_0+1))$ である（単体上の単項式の積分）。従って
+\[
+ \mathbb E Z_i=1,\qquad
+ \operatorname{Var} Z_i=
+ \frac{a_0\sum_{j=1}^{s'}j^{-2}-u^2}{(a_0+1)u^2}<\frac{2}{u^2}.
+\]
+各格子点から正方向に一刻みの直方体を貼る。体積は等しく内部は互いに素で、単体を覆い、
+各刻みは $s'/A$ 以下なので $\Lambda+\delta$ の単体に収まる。
+ここで $\delta=m(s')^2/A$。セル内に動き $\Lambda/(\Lambda+\delta)$ 倍しても
+$Z_i$ の変化は高々 $2\delta$。$2\delta<\tau/(8m)$ のとき、非典型の格子点の割合は
+体積比と Chebyshev の不等式から
+\[
+ \gamma\le(1+\delta/\Lambda)^{ms'}\,m(8m/\tau)^2\,2/u^2 .
+\]
+$s$ を大きくしてから $A$ を大きくすれば、$p$ に一様にいくらでも小さくなる。
+少なくとも半数の典型部分には各基底指数を独立に $\tau D/(2m)$ まで付けられるから
+\begin{equation}\label{eq:dimaux}
+ \dim\cV\ge \tfrac12(\tau/(2m))^m D^m N_+ .
+\end{equation}
+
+\step{同じ次元の空間で条件を課す}
+$f\in\cV$ の以下の各表示で、非典型の正の部分を持つ全係数を零にする。
+\begin{enumerate}[label=(\roman*)]
+\item 元の座標、および各型の組の座標での表示。
+\item 型ごとに $e_{\lambda i_0}>0$ の $i_0$ をとり、$U_i=G^{e_{\lambda i}}Y_i$ を代入して
+$Y_{i_0}=1$ とした表示。
+\end{enumerate}
+(ii) の変数は $G$ と $r-1$ 個の $Y_i$ と $r$ 個の $V_i$、計 $m$ 個である。
+補題\ref{lem:energy} によりエネルギー上界は保たれ、総次数は
+$C_0D$, $C_0=(2E+1)(m+1)$ 以下。各表示の線形条件は高々
+$\gamma N_+(C_0D+1)^m$ 本。表示の総数は $s,A$ の前に固定したから
+\eqref{eq:dimaux} より少なくでき、非零解がとれる。
+
+(i) の各変数の次数は少なくとも $(1-\tau)D$、総次数から高々 $(1+m\tau)D$ である。
+(ii) の $G$ 次数は双斉次性により $(1-\tau)d_\lambda^*D$ 以上。
+正のスロットの寄与は $(1+\tau/(4m))D$ 以下なので、$G_0$ の指数は少なくとも
+\[
+ \big((1-\tau)d_\lambda^*-1-\tau/(4m)\big)D
+ \ge(d_\lambda^*-1-\varepsilon_0/2)D .
+\]
+ここで引かれる $1$ は共通の $G$ の正のスロット一組の分である。
+
+\step{変数を戻し、二つの増分を扱う}
+$Y_{i_0}$ を単元に特殊化する。$p>2E$ なら基底での $e_{\lambda i_0}$ 乗根を
+冪零イデアルに沿って持ち上げ、Witt 環内で根 $v$ をとれる。
+(ii) で $G$ を $Gv$、他の $Y_i$ を $v^{-e_{\lambda i}}Y_i$ に替える。
+$G_0$ は単元倍されるだけなので整除性が保たれる。単元の集合は稠密だから
+$Y_{i_0}$ を不定元に戻せる。
+
+$c=[G_0]^{2E+s}$ とし $N'=G-[G_0]$ とおく。$(N')^s=0$ なので
+$(G-N')^{2E+s}$ を展開すると各 $i$ で $c=G^{e_{\lambda i}}W_i$ と多項式で書ける。
+$f(X+\Xi)$ に補題の代入を施し、$\Xi,\Delta$ をそれぞれ $c\Xi,c\Delta$ に置き換える。
+各対の第一座標は
+\[
+ G^{e_{\lambda i}}\big(Y_i+W_i(\Delta_i+M_{\lambda i}(\Xi))\big)
+\]
+となるので上の整除性が使える。$c$ の乗算は第 $j$ スロットを
+$G_0^{(2E+s)p^j}$ 倍する。$\Xi^\alpha\Delta^\beta$ の係数でスケールを元に戻すとき
+失う指数は高々 $(2E+s)(2ms+1)P$。$A$ を十分大きくすれば $\varepsilon_0D/2$ 以下である。
+\end{proof}
+
+
+\subsection{正のスロットを消し、基底だけの恒等式を残す}
+非零の補助多項式を得ても、標的で必要なジェットが非零とは限らない。
+そこで、消滅を検出する基底だけの方程式を得る。同時に、この方程式が許された微分の
+イデアルに入ることを乗数の次数も含めて記録する。
+
+\begin{lem}[微分イデアルでの消去]\label{lem:eliminate}
+$s,m,a\ge1$ を固定する。$P=p^{s-1}$ とし、$m$ 個の Witt 変数の
+次数 $\le aP$ の非零スカラー多項式 $f$ をとる。
+$J_*=m(s-1)$, $a_0=a$, $a_{j+1}=a_j(1+a_j)$ とおく。
+十分大きい $p$ に対し、基底スロットの組を $X_0$ と書けば
+\begin{equation}\label{eq:el}
+ B_{\mathrm{el}}(X_0^P)
+ =\sum_{|\alpha|_p\le2msP} R_\alpha(X)\partial^{[\alpha]}f(X),
+ \quad B_{\mathrm{el}}\ne0
+\end{equation}
+となる多項式が存在する。冪は成分ごとであり、
+$\deg B_{\mathrm{el}}\le a_{J_*}$（通常次数）、
+$\deg R_\alpha\le(J_*+\sum_{j=1}^{J_*}a_j)P$ とできる。
+\end{lem}
+\begin{proof}
+微分の線形結合について微分の重みの最大と乗数の次数の最大を追う。
+重み $w$ の不変微分を施すと前者は高々 $w$ だけ増え、後者は増えない。
+積の公式は係数抽出から、合成の公式は $f(X+(\Xi+\Xi'))$ における加法の斉次性から従う。
+すなわち重み $u,v$ の二つの微分の合成は重み $u+v$ の微分の定数係数線形結合である。
+
+長さ $s$ に関する帰納法を使う。$s=1$ では $B_{\mathrm{el}}=f$ でよい。
+以後 $s\ge2$ とする。
+
+\step{最後のスロット一つを行列式で消す}
+ある一変数の最後のスロットを $Y$、その一つ前のスロットの増分の一次係数をとる
+微分を $\mathfrak D$ とすると
+$\mathfrak D^p=\partial_Y$ が成り立つ。両者は不変な導分である。前者には標数 $p$ の
+Leibniz 公式を使う。最後の二つだけに支えられた部分群の座標を $z,Y$ とすると、
+長さ二の公式から $\mathfrak D=\partial_z-z^{p-1}\partial_Y$ である。
+その $p$ 乗は $z$ を零、$Y$ を $-(p-1)!=1$ に送る。他の座標はこの平行移動で不変。
+従って原点で一致し、不変性から全体で一致する。
+
+現在の多項式を $F$（初期値 $f$）とし、その次数が $\le a_jP$ とする。
+$d=\deg_Y F\le a_j$、$p>d$ とする。$Y$ 以外のスロットの有理関数体を $K_1$ とすると
+$F,\mathfrak DF,\ldots,\mathfrak D^dF$ は $K_1[Y]_{\le d}$ の基底である。
+実際、三角性から $\mathfrak D(K_1)\subset K_1$ で $\mathfrak D Y\in K_1$。
+初めて従属になる所までの張る空間は $\mathfrak D$ で安定となり、
+$\mathfrak D^{pi}F=\partial_Y^iF$ ($0\le i\le d$) をすべて含むが、
+これらは次数 $d-i$ が相異なる。
+
+この基底の $1,Y,\ldots,Y^d$ に関する係数行列の行列式は $Y$ に依存せず非零である。
+第 $i$ 次の列の $Y^i$ 倍を定数列に加え、その列に沿って展開すれば
+$\mathfrak D^iF$ の多項式結合として書ける。行列式と余因子の次数は
+$(d+1)a_jP\le a_{j+1}P$ 以下。使用した微分の重みの増分は $dP/p$ 以下である。
+他の Witt 変数の導分は既に消したスロットを復活させない。
+これを $m$ 回行うと、短い組 $U$ だけの非零多項式 $H'$ で、次数 $\le a_mP$、
+乗数次数 $\le P\sum_{j=1}^m a_j$ を得る。
+$p>\sum_{j=0}^{m-1}a_j$ なら微分の重みは合計で $P$ 以下に収まる。
+
+\step{次数尺度も短くする}
+係数体は完全なので
+\[
+ H'(U)=\sum_I U^I H_I(U)^p,\qquad 0\le I_{ij}<p,\qquad
+ \deg H_I\le a_mP/p
+\]
+と分解できる。短い Witt 増分 $\Theta$ の各成分の $p$ 乗で割った環で
+$H_I(U+\Theta)^p=H_I(U)^p$ である。
+$(\Theta^I)_I$ と $((U+\Theta)^I)_I$ は共に $\kappa[U]$ 上の基底になる。
+実際、普通の差 $(U+\Theta)_{ij}-U_{ij}$ は対角が $1$ の三角座標変換を与え、
+これと逆変換は零を保ち、Frobenius により各成分の $p$ 乗のイデアルを保つ。
+さらに通常の $U_{ij}$ による平行移動は単項式基底の三角変換である。
+両基底は $U,\Theta$ の同時次数で斉次で重みは
+$m\sum_{j=0}^{s-2}(p-1)p^j=m(P-1)$ 以下なので、双方向の変換係数もこの次数以下である。
+従って $H'(U+\Theta)$ を比較すれば $H_I^p$ は $H'$ の重み $\le m(P-1)$ の微分の
+結合で、乗数も同じ上界を持つ。短縮は Witt 加法と可換である。
+
+非零の $H_I$ に長さ $s-1$、次数因子 $a_m$ の帰納法を使い、得た式を $p$ 乗する。
+左辺は係数を $p$ 乗した $B_{\mathrm{el}}(X_0^P)$、右辺には
+$(\partial^{[\beta]}H_I)^p=\partial^{[p\beta]}(H_I^p)$ を使う。
+微分の重みは $P+m(P-1)+2m(s-1)P\le2msP$。
+乗数次数は行列式分と基底変換分に
+$(J_*-m+\sum_{j=m+1}^{J_*}a_j)P$ が加わるので所望の上界を得る。
+\end{proof}
+
+補題\ref{lem:sim-div} に $a=(m+1)A$ で補題\ref{lem:eliminate} を適用できる。
+ここで確定するのは $s,A$ と次数上界だけである。
+$B_{\mathrm{el}}$ の係数に依存した整数データを選ぶと、定理\ref{thm:obs} の量化の順序を
+満たせなくなる。次節でこの問題を解く。
+

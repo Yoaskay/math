@@ -1,0 +1,105 @@
+\subj{標点付き直線の積と超越元の選択}\label{sec:marked}
+\src{\vv\ Theorem 2.3 と Lemma 6.1。後者の可算飽和性を有限個ずつの回避に置き換える。}
+
+\begin{thm}[標点付き直線の同時計数]\label{thm:marked}
+$r,d_1,\ldots,d_r$ は固定し $r\ge1$, $d_i\ge2$ とする。
+$\PP^1(k)$ の $d_i$ 個の相異なる点の集合を $\cM_i$ とし、$y_i\in L$ は
+$k$ 上代数的独立とする。$T_i$ は $y_i$ が $\cM_i$ のどれかに還元で一致する
+$(\nu,p)$ の集合とする。このとき
+\begin{equation}\label{eq:joint}
+ \sum_i(d_i-2)\htw(1,y_i)
+ \le \mu_B\left(\bigcup_i\widehat T_i\right)
+ =\limw \frac{1}{H_\nu}\sum_{p:\,(\nu,p)\in\bigcup_i T_i}\log p .
+\end{equation}
+\end{thm}
+ここで $B_\nu$ は例えば全接触の和集合でよい。各座標と各標点の原始整数座標の
+二次行列式は非零で、対数サイズは $\Ow(H)$ だから \eqref{eq:window} を満たす。
+$\cM_i$ の点は $\nu$ とともに動いてよい。$d_i-2$ は
+$\deg(K_{\PP^1}+\sum_{a\in\cM_i}a)$ である。$r=1$、
+標点 $0,1,\infty$ のとき $a+b=c$ に対する $y=a/c$ の計数は
+$\log\rad(abc)$ となる（正の互いに素な三数を想定）。二因子以上では
+一因子の不等式を足しても \eqref{eq:joint} は出ない。
+通常の有理数上での有限次数版は \ref{sec:finitetest} で示す。
+
+\step{同じスペクトル上で書く}
+$y_i$ と標点の座標を含む可算体を使い、$\lambda_i$ を $\cM_i$ の各点を切る
+一次形式について命題\ref{prop:intrinsic} の局所関数を計算したものの最大とする。
+式 \eqref{eq:joint} は
+\[
+ \int_{X_\omega}\sum_i(d_i-2)\log^+|y_i|_\xi\,\dd\mu
+ \ \le\ \int_{X_\omega}\min\!\left\{\max_i\lambda_i(\xi),\gamma(\xi)\right\}\,\dd\mu
+\]
+と書ける。実際、各有限素点で一次形式のうち一つでも消えれば一回数えるからである。
+右辺を和に変えると同時接触の情報を失う。この不等式は積分した後の主張である。
+
+\step{独立性の判定}
+$z=(z_1,\ldots,z_m)\in L^m$ に対し、次数 $D$ 以下の非零整数多項式で
+$P(z_\nu)=0$ となるものの係数の最大絶対値の対数の最小値を $b_{\nu,D}$ と書く
+（空なら $+\infty$）。このとき
+\begin{equation}\label{eq:indep}
+ z\text{ が } k\text{ 上代数的独立}
+ \quad\Longleftrightarrow\quad
+ \text{各固定 }D\ge1\text{ に対し }\limw b_{\nu,D}/H_\nu>0 .
+\end{equation}
+一方向は分母を払えばよい。逆方向も、比の極限がゼロなら最小の多項式を
+各添字で選び、固定個数の係数列を $k$ の元とみなせば従う。
+少なくとも一つの係数は $\omega$ に沿って非零である。
+
+\begin{ex}[$\Q$ 上の独立性に弱めると偽になる]
+\Sect{sec:limit} の $(2^\nu,\nu 2^\nu)$ に戻り、今回は尺度を
+$H_\nu=\max(1,\nu\log2)$ とする。第一座標の標点を $0,1,\infty$、
+第二座標の標点を $0,\nu,\infty$ とする。$\log\nu=o(H)$ なので全ての標点は
+$k$ 上定義される。二座標は $\Q$ 上代数的独立である。ところが接触する素数は
+\[
+ \begin{array}{c|l}
+ \text{第一座標} & 2(2^\nu-1)\ \text{の素因数}\\
+ \text{第二座標} & 2\nu(2^\nu-1)\ \text{の素因数}
+ \end{array}
+\]
+である。従って和集合の重みは $\log(2\nu(2^\nu-1))\le H_\nu+o(H_\nu)$ 以下である。
+\eqref{eq:joint} の左辺は $2$、右辺は高々 $1$ になってしまう。
+二つの座標の間には $T_2-\nu T_1=0$ という小さい係数の関係がある。これを除くのが
+$k$ 上の独立性である。一般の有理点で同じ現象が起きた場合には、
+\Sect{sec:rat} で $k$ 上の閉包に移る。
+\end{ex}
+
+\clearpage
+\subsection*{補助変数を選ぶときに必要なこと}
+一つの座標を付け加えるとき、避けたい係数は $k$ の全元にわたる。
+その全てを一列に並べる必要はない。関係式の次数ごとに、どの固定した小さい係数も
+やがて入る有限個の候補を作る。これが飽和性の代わりになる。
+
+\begin{lem}[大きい有限集合からの選択]\label{lem:avoid}
+$u\in L^m$, $\eta>0$ を固定する。各 $\nu$ で、個数が $\exp(\eta H_\nu)$ 以上、
+各元の高さが一様に $\Ow(H)$ の有限集合 $A_\nu\subset\Q$ が与えられたとする。
+$t_\nu\in A_\nu$ を選んで $t=[t_\nu]\in L$ を $k(u)$ 上超越的にできる。
+\end{lem}
+\begin{proof}
+$u,T$ の全次数 $D$ 以下の単項式の数を $N_D$ とし、
+$\lambda_D=\eta/(10N_D)$ とおく。各係数の高さが $\lambda_D H_\nu$ 以下の
+有理係数多項式をすべて考える。$u_\nu$ を代入して $T$ の多項式として非零なら
+その根を候補から除く。固定 $D$ における除外数は、十分大きい $\nu$ で
+\[
+ D(3\exp(2\lambda_D H_\nu))^{N_D}<\exp(\eta H_\nu/2).
+\]
+各 $\nu$ で、次数 $1,\ldots,d$ の除外数の上界の和が $\#A_\nu$ 未満となる
+最大の $d\le\nu$ を $d_\nu$ とする。空和も許す。任意の固定 $d$ について
+やがてこの条件が成立するから $d_\nu\to\infty$。残る元から一つ選ぶ。
+もし関係があれば係数の分母を $u$ の式として払って $P(u,T)\in k[u,T]$ を得る。
+$P(u,T)\ne0$ であり、固定次数で、係数の高さは $o(H)$。
+ほとんどすべての添字で回避済みの関係となり矛盾する。
+\end{proof}
+
+\step{証明の順序}
+ここから \Sect{sec:finish} までは定理\ref{thm:marked} を仮定する。
+この間の議論を使わずに \Sect{sec:finite} 以下で同定理を示す。
+補題\ref{lem:avoid} は、局所座標の切り替えと、直線上の原始座標のスカラー倍の選択とに
+共通して現れる。
+
+\step{通常の部分列との対応}
+超フィルターが行ったのは、各固定次数について、どれだけ小さい係数の関係式があるかを
+一つの数に決める操作でもあった。座標の選択肢を先に有限個に絞れる段階なら、
+これらの数の極限をとるには対角部分列で足りる。
+\ref{sec:finitetest} 後半（\S\ref{sec:sequential} 以下）では、関係式の係数を有限個だけ
+取り出し、そこから得られる有限生成体を用いて反例列を扱う方法も示す。
+

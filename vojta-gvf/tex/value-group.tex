@@ -1,0 +1,98 @@
+\subsection{完備剰余体の値群で切断する}\label{sec:value-group}
+命題\ref{prop:jointspace} の有界直積を使うと、射影座標で表された接触は、
+素点の集合をあらかじめ指定せずに測れる。この点は、素点ごとの体を全て入れた直積を
+使う利点である。$E_0$ の絶対値と、その絶対値が延びている体の値群を区別する。
+
+$\xi\in X_\omega$ で、完備剰余体の正の対数付値の下限を
+\begin{equation}\label{eq:step-size}
+ \gamma(\xi)=\inf\{-\log |u|_\xi:u\in\cH(\xi),\ 0<|u|_\xi<1\},
+ \qquad \inf\varnothing=+\infty
+\end{equation}
+とする。非自明な離散付値なら一段の大きさ、稠密な値群なら $0$、
+自明な付値なら $+\infty$ である。
+
+\begin{lem}\label{lem:step-size}
+$I$ 上で
+\[
+ d_{\nu,w}=
+ \begin{cases}
+  (\log p)/(e(w/p)s_{\nu,w})& w\mid p,\\
+  0&w\mid\infty
+ \end{cases}
+\]
+とおく。すると $\gamma(\xi)=\lim_\xi d_{\nu,w}$ であり、
+$\gamma:X_\omega\to[0,+\infty]$ は連続である。
+\end{lem}
+\begin{proof}
+$\xi$ は有限素点の集合と無限素点の集合の一方を選ぶ。まず有限素点とし
+$d=\lim_\xi d_{\nu,w}$ と書く。$\mathscr A$ の元で $\xi$ における値が非零なら、
+その負の対数は整数倍 $m_{\nu,w}d_{\nu,w}$ の有限な極限である。
+$0<d<\infty$ なら整数は $\xi$ に沿い有界で、一つの整数に定まる。
+各成分で選んだ素元の列はノルム $1$ 以下で、その対数付値がちょうど $d$ になる。
+$d=\infty$ なら有限な極限のために $m_{\nu,w}=0$ が必要である。
+$\mathscr A/\ker\xi$ の分数体をとっても、この二つの場合の値群はそれぞれ
+$d\Z,\{0\}$ のままで、完備化でも変わらない。非零の元に十分近い元は同じ絶対値を持つからである。
+
+$d=0$ なら任意の $t>0$ に対して各素元の $\floor{t/d_{\nu,w}}$ 乗をとる。
+極限の対数付値は $t$ である。無限素点の場合にも各成分で $e^{-ts_{\nu,w}}$ をとれる。
+選んでいない側には $1$ を入れればいずれも有界直積の元となる。
+最後に $[0,+\infty]$ はコンパクトなので連続性も従う。
+\end{proof}
+
+\Needspace{13\baselineskip}
+\begin{prop}[局所 Weil 関数の切断公式]\label{prop:intrinsic}
+$x=[a_0:\cdots:a_N]\in\PP^N(E_0)$ とし、同次多項式 $P_j\in E_0[X_0,\ldots,X_N]$
+の有限族で閉集合 $D$ を定め、$x\notin D$ とする。各項の各有限素点で
+座標と各方程式の係数をそれぞれ原始的にして還元する。$P_j(a)=0$ の式は省き、
+$\|\cdot\|_\xi$ を座標または係数の最大絶対値として
+\[
+ \lambda_D(x,\xi)=
+ \min_j\left(\log\|P_j\|_\xi+(\deg P_j)\log\|a\|_\xi-\log|P_j(a)|_\xi\right)
+\]
+とおく。このとき
+\begin{equation}\label{eq:cutoff}
+ \boxed{\displaystyle
+ \nw^{(1)}(D,x)=\int_{X_\omega}
+            \min\{\lambda_D(x,\xi),\gamma(\xi)\}\,\dd\mu(\xi).}
+\end{equation}
+ここで左辺は上の還元規則で計算した値である。固定した射影モデルや
+$k$ 上の図式を拡げたモデルには補題\ref{lem:height} により同じ公式が使える。
+\end{prop}
+\begin{proof}
+$\lambda_D$ は強三角不等式から非負で、各非零要素の対数が連続有界だから連続有界である。
+体の元の和と積の関係を確認するのは有限個でよい。各項の有限素点では、座標と係数を
+原始的にした後での $P_j(a)$ の位数の最小を $m_{\nu,w}$ とすると、
+規格化した絶対値 $|\cdot|_w^{1/s_{\nu,w}}$ での上の式は $m_{\nu,w}d_{\nu,w}$ である。
+これと $d_{\nu,w}$ の小さい方は $\one_{m_{\nu,w}>0}d_{\nu,w}$ である。無限素点では
+上の式の正部分と $0$ の小さい方をとり、寄与を零とする。正部分は極限で不要になる。
+
+こうして得る有界関数の連続延長は被積分関数に等しい。実際、有限個の零でない
+係数・座標・評価値の代表を使い、必要なら $\omega$ に属する集合の外で零に替えればよい。
+有限素点で $n_ws_{\nu,w}d_{\nu,w}=c_w$ だから、測度の定義で積分すると
+一回ずつの計数が出る。モデルでの接触条件との比較で除いた素点の重みは $o(H)$ である。
+\end{proof}
+
+従って \eqref{eq:cutoff} の積分に寄与するのは、$\cH(\xi)$ が非自明な
+離散付値を持つ点だけである。実際 $\gamma=0$ では切断後に零であり、
+$\gamma=\infty$ では絶対値が自明なため $\lambda_D=0$ である。
+この結論は次数込みの計数には成立しない。
+
+\step{二つの整数列をもう一度見る}
+この節の初めの例で $D=\{0\}$ とし、正の整数 $u_\nu$ を $[u_\nu:1]$ とみる。
+それぞれの列に対し $E_0$ には $[u_\nu]$ を含め、唯一の素因数の列が定める
+ファイバーの点を $\xi$ とする。$s=s_{\nu,w}$ はここでは $H_\nu$ と同程度である。
+上界は $\sum n_ws\le3H_\nu$、下界は \eqref{eq:envelope} の $u$ の対数の項から従う。
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$u_\nu$ & 選んだ $w$ & $\lambda_D(x,\xi)$ & $\gamma(\xi)$ \\ \midrule
+$2^\nu$ & $2$ & $\limw\nu\log 2/s>0$ & $\limw(\log 2)/s=0$ \\
+$p_\nu$ & $p_\nu$ & $\limw(\log p_\nu)/s>0$ & $\limw(\log p_\nu)/s>0$ \\ \bottomrule
+\end{tabular}
+\end{center}
+この素因数のグラフの閉包はファイバー上で一点であり、その質量は $\limw s/H_\nu$ である。
+従って積分結果は順に $0,1$ である。第一行では、対角的に入れた
+$\Q(u)$ だけを見れば $u$ の付値は正で、定数の付値は零である。
+その値群は離散的であるにもかかわらず、周囲の $\cH(\xi)$ にはいくらでも小さな
+正の付値がある。式 \eqref{eq:step-size} で体を指定した理由がここにある。

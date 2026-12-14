@@ -1,0 +1,206 @@
+\subj{整数行列と検査多項式の構成}\label{sec:probes}
+\src{\vv\ \S\S7.5--7.6. 定理\ref{thm:obs} の四条件を作り、定理\ref{thm:marked} の証明を閉じる。}
+
+\subsection{パラメータを固定する順序}
+命題\ref{prop:reps} で $0<\delta<D_0$ としてよい。
+有理数 $D_0-\delta/2\le d_a<D_0$ をとり、
+$\Delta=D_0-d_a$, $d_b=C$, $C_*=C+4$ とする。
+有理数 $0<\rho<1/4$, $0<\zeta\le1$ を
+\begin{equation}\label{eq:rhozeta}
+ 2\rho C<\delta/2,\qquad 3\rho D_0<\Delta/4,\qquad
+ (C+1)\zeta<\Delta/4
+\end{equation}
+と選ぶ。$B$、次に $K$ を定理\ref{thm:obs} と前節までの要求に十分大きく、
+$1/K<\Delta/4$ と選ぶ。$K$ に対する $z_*$ の長さ $f_{\mathrm{lab}}$ を固定する。
+各添字で
+\[
+ H_*=(C+1)H,\quad T=\ceil{H_*},\qquad J=\floor{\rho T},\quad j_0=\floor{J/2}
+\]
+とおく。$H_*\le T\le2H_*$、$T>f_{\mathrm{lab}}$ とできる。
+標的では通常の Taylor 係数を次数 $j_0$ まで、補助ラベルでは $J$ まで使う。
+この余りの列を平行移動の精度に変える。
+
+\subsection{互いに素な二つの行ブロック}
+$Z'$ を $f_{\mathrm{lab}}$ 個の通常の変数とし
+\[
+ h_a(Z')=1,\quad h_b(Z')=m_0(Z')^{T-2J},\qquad
+ L_\bullet=\ceil{Kd_\bullet T}+J-\deg h_\bullet\quad(\bullet=a,b)
+\]
+とおく。\eqref{eq:m0} と $C>D_0+2$ から $K$ が大きければ $\deg m_0\le K(C-1)$ で、
+$L_\bullet\ge J$ となる。各ラベル $z$ に同じ形の二つの行列 $S_{z,a},S_{z,b}$ を対応させる。
+自分のブロック以外で零、自分のブロックでは
+\begin{equation}\label{eq:taylor}
+ S_{z,\bullet}[(\bullet,I),R]=[u^R]\big(h_\bullet(z+u)(z+u)^I\big),
+ \quad |I|\le L_\bullet,\quad |R|\le J .
+\end{equation}
+$u$ は通常の増分である。$S_1,S_2$ は $S_{z_*,a},S_{z_*,b}$ の $|R|\le j_0$ への制限とする。
+平行移動した次数 $j_0$ 以下の単項式はジェットを張り、$h_\bullet(z_*+u)$ は単元だから、
+両者の列階数は列数に等しい。
+
+行数 $r_{\mathrm{mat}}=\sum_\bullet\binom{f_{\mathrm{lab}}+L_\bullet}{f_{\mathrm{lab}}}$、
+列数 $d_{\mathrm{mat}}=\binom{f_{\mathrm{lab}}+j_0}{f_{\mathrm{lab}}}$ について、
+$L_\bullet=O_K(T)$、$j_0\ge\rho T/3$ より
+$r_{\mathrm{mat}}/d_{\mathrm{mat}}=O_K(1)$、
+$\log r_{\mathrm{mat}}=O_K(1+\log T)\le H_*$。
+ここから $O_K$ の定数は $K$ 以前の固定データにも依存してよい。
+
+各行多項式の係数絶対値の和は $\max(1,\|m_0\|_1)^T$ 以下である。
+$\|m_0\|_1$ は桁数から $K$ を固定すれば有界である。次数は $T(Kd_\bullet+1)$ 以下で、
+平行移動の係数を上から評価して
+\begin{equation}\label{eq:taylor-norm}
+ \log^+\|S_{z,\bullet}\|_\infty
+ \le T(Kd_\bullet+1)\log^+\|z\|_\infty+O_K(T).
+\end{equation}
+$\log\theta=H/K+o(1)$ より (i) のサイズ上界を満たす。
+無限素点で $S_1$、有限素点で $S_2$ を選ぶ。
+$S_2$ の各成分の計算では少なくとも $T-2J-j_0\ge T-3J$ 個の $m_0$ が定数項を出す。
+従って $m_0(z_*)^{T-3J}$ で割り切れ、
+\begin{equation}\label{eq:local-min}
+ \frac{\sum_v\min_a\log\|S_a\|_v}{TH_*}
+ \le\frac{d_a+1/K-(1-3\rho)D_0}{C+1}+o(1)<-\zeta .
+\end{equation}
+最後は \eqref{eq:rhozeta} による。これが大きな共通因子を使う場所である。
+
+\subsection{一つの添字での補助ラベル}
+$Q\ge\max(2,f_{\mathrm{lab}})$ を $2$ 冪とし、$Q^2$ の倍数 $n$ を十分大きくとる。
+$\log(r_{\mathrm{mat}}/d_{\mathrm{mat}})\le n$ とし、$X=nB$、$b_{\mathrm{sim}}=\floor{e^{-10X}T}$。
+以下の $n$ の下界はすべて $n$ より前のデータから決まる。
+
+$e^{-400X}H_*\le\log\ell\le e^{-399X}H_*$ でどの $g_\lambda$ も割らない素数を
+$\ceil{e^{901X}}$ 個とる。これは固定 $X$ で可能である。
+対数区間の長さが無限大に向かうから Bertrand の仮説（定理）を繰り返せば素数の個数は
+任意の固定数を超える。割る素数は高々 $e^{400X}\sum_\lambda\log g_\lambda/H_*$ 個であり、
+固定の上界を持つ。
+
+各 $\ell$ に対し $z_\ell\equiv z_*\bmod\ell^s$ でラベルの整数等式を保ち、
+$\log^+\|z_\ell\|_\infty=O_K(\log\ell)$ となるものを作る。
+以下の持ち上げでは常に $\ell^s$ を法とする値を保つ。
+\begin{enumerate}[label=(\roman*)]
+\item $g_\lambda$ を順に正整数 $\widehat g_\lambda$ に持ち上げ、先に持ち上げた数の積を
+法として $1$ とする。互いに素で $\ell$ とも素になる。
+$x$ の各成分を $(\prod_\lambda\widehat g_\lambda)^{2E}$ の倍数に持ち上げる。
+中国剰余定理が使え、形式の値から定めた商 $y'_{\lambda i}$ は整で正しい剰余を持つ。
+\item $P_\lambda=\prod_{\mu\ne\lambda}\widehat g_\mu^{b_\mu}$、$\sum_\lambda P_\lambda c_\lambda=1$
+ととり、$q_\lambda$ の小さい代表 $q_\lambda^0$ を
+$\widehat q_\lambda=q_\lambda^0+(1-\sum_\mu P_\mu q_\mu^0)c_\lambda$
+に置き換える。これで \eqref{eq:bezout} は整数で成立する。
+\item $\theta$ と各行の $u,w'_\beta$ を小さい代表に替え、$v_\beta$ を
+\eqref{eq:row} の等式から定める。
+\item 各桁多項式の一の位以外を小さい代表に替え、一の位を目標値から残りの寄与を引いて定める。
+\end{enumerate}
+演算回数と指数には $K$ までの選択による上界がある。
+中国剰余の代表は法の積以下、二項の Bézout 係数の絶対値は正の入力の最大以下とできる。
+形式の係数の対数は $o(H)$ だから $n$ を固定した後は $\log\ell$ 以下にできる。
+よってサイズ評価の定数は $n$ に依存しない。
+
+\step{余分な列による精度の増幅}
+$|R|\le J$, $|\alpha|\le j_0$ に対し $M_\ell[R,\alpha]$ を
+\[
+ \begin{cases}
+ \binom{R}{\alpha}(z_*-z_\ell)^{R-\alpha} & R\ge\alpha\ \text{成分ごと},\\
+ 0 &\text{その他}
+ \end{cases}
+\]
+の $\ell^{b_{\mathrm{sim}}}$ を法とする最小非負剰余とする。多重二項係数は成分ごとの積である。
+これは $z_\ell$ での Taylor 展開を $z_*$ に移す行列である。
+省略した $|R|>J$ の項は $\ell^{s(J+1-j_0)}$ で割れる。
+$e^{-10X}<\rho/4$ とすればその指数は $b_{\mathrm{sim}}$ より大きい。よって
+\begin{equation}\label{eq:Dhelper}
+ D_\ell=(S_{z_\ell,a}-S_{z_\ell,b})M_\ell
+       \equiv S_1-S_2\pmod{\ell^{b_{\mathrm{sim}}}}.
+\end{equation}
+\eqref{eq:taylor-norm}、$M_\ell$ の成分上界、内積の項数
+$\binom{f_{\mathrm{lab}}+J}{f_{\mathrm{lab}}}$ から
+$\log^+\|D_\ell\|_\infty=O_K(T\log\ell)$。
+$\log\ell\le e^{-399X}H_*$ なので $n$ を十分大きく固定すれば (ii) の両上界が得られる。
+各 $\ell$ に補助ラベルは一つで、個数と合同式は (iii) を満たす。
+
+
+\subsection{通常の増分と Witt 増分を分ける}
+ここで初めて添字 $\nu$ を一つに固定する。$s,C_*,\rho,\zeta,B,K,Q,n$ はすべて
+通常の定数である。前節までの極限から必要なのは有限個の評価である。
+定理\ref{thm:obs} の最後の下界を $H_*$ が超え、それらを同時に満たす添字の集合は
+$\omega$ に属する。そこから一つ選び、全整数データを固定する。
+
+任意に大きい $p\equiv1\bmod4$ をとる。任意の $N>0$ に対し $(2N!)^2+1$ の素因数は
+$N$ より大きく、$-1$ が平方なのでこの合同条件を満たす。ラベル $z$ で
+\[
+ Z=z+\xi\quad\text{（Witt 加法）},\qquad Z'=\bar z+u\quad\text{（通常の加法）}
+\]
+という二つの独立な増分を使う。$\xi$ の重み $\le\rho TP$ かつ $u$ の通常次数
+$\le J$ を残す商環を、ここでは積のジェット環と呼ぶ。
+
+\begin{lem}[係数の対]\label{lem:pairing}
+スカラー多項式 $\Psi_a,\Psi_b$ が標的と全補助ラベルで積のジェット上で一致し、
+標的で定数項が非零であるとする。さらに
+\begin{equation}\label{eq:split}
+ \deg_Z\Psi_\bullet\le(C+2)TP,\qquad
+ \deg_{Z'}\Psi_\bullet\le Kd_\bullet T,\qquad h_\bullet(Z')\mid\Psi_\bullet
+\end{equation}
+ならば \eqref{eq:cert} の $G$ が存在する。
+\end{lem}
+\begin{proof}
+$\Psi^\circ_\bullet=\Psi_\bullet/h_\bullet(Z')$ の通常次数は $L_\bullet-J$ 以下で、
+Witt 次数は増えない。共通ジェットを $\Omega_z$ と書く。
+$\Omega_{z_*}$ は増分のイデアルが冪零で定数項が非零だから単元である。
+$|\alpha|\le j_0$ ごとに $u^\alpha/\Omega_{z_*}$ を商環で計算し、切断した代表に
+$\xi=Z-z_*$ と $u=Z'-\bar z_*$ をそれぞれの加法で代入して $V_\alpha$ とする。
+平行移動は次数を増やさないので次数はそれぞれ $\rho TP,J$ 以下である。
+\[
+ G[\alpha,(\bullet,I)]=[(Z')^I](V_\alpha\Psi^\circ_\bullet)
+\]
+とすれば通常次数が $L_\bullet$ 以下なので係数をすべて拾っている。
+\eqref{eq:taylor} より Witt ジェット上で
+\[
+ (GS_{z,\bullet})[\alpha,R]=[u^R]\big(V_\alpha(Z,\bar z+u)\Omega_z\big)
+ \quad (|R|\le J).
+\]
+両ブロックで同じであり、標的では $[u^R]u^\alpha$ である。従って標的で制限すれば
+$GS_1\equiv GS_2\equiv I_{d_{\mathrm{mat}}}$、補助点では \eqref{eq:Dhelper} より $GD_\ell\equiv0$。
+$G$ の Witt 次数は $(C+2+\rho)TP\le C_*TP$。
+未知係数への条件は $\F_p$ 上の線形方程式だから $\kappa$ 上の解の存在から
+$\F_p$ 上にも解が存在する。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:marked} の証明の完結（定理\ref{thm:obs} を用いる）]
+命題\ref{prop:reps} を選んだ一つの添字で適用する。
+\[
+ \Phi_b=F_b^T,\qquad
+ \Phi_a=\sum_{0\le j\le2\rho T}\binom Tj F_a^{T-j}(F_b-F_a)^j .
+\]
+$F_b-F_a$ の指数は全ラベルで $P/2$ より大きい。従って省いた項の指数は
+$\rho TP$ より大きく、両者はこの重みまで一致し、標的で非零である。
+エネルギーは $CTP$ 以下、次数は $Kd_\bullet TP$ 以下である。
+$a$ 側には $D_0-\delta+2\rho C<d_a$ を使った。
+$b$ 側には $m_0(U)^T$ が因子としてある。
+
+$K$ を含む大きな次数を通常変数側に移す。$b$ 側ではまず $m_0(U)^T$ をくくる。
+残りの各単項式で基底指数を $P$ で割って商と余りに分け、くくった因子を戻すと
+$m(Z)Q_0(U)$ の形の項の和になる。$m$ の各基底指数は $P$ 未満、$b$ 側では
+$m_0(U)^T\mid Q_0(U)$。正のスロットの次数はエネルギー以下なので
+\[
+ \deg_Z m\le CTP+f_{\mathrm{lab}}(P-1)\le(C+1)TP,\qquad
+ \deg Q_0\le Kd_\bullet T .
+\]
+ここでは非零多項式の積で重み付き次数が加法的なこと、くくった因子のエネルギーが零で
+あることを使った。
+
+$Q_0(Z'+v)=\sum_\alpha Q_\alpha(Z')v^\alpha$ と展開し、$Q_0(U)$ の代わりに
+$\sum_{|\alpha|\le2J}Q_\alpha(Z')(U-Z')^\alpha$ を使った和を $\Psi_\bullet$ とする。
+積のジェット上で $U-Z'=\xi_0^P-u$ であり、$\xi_0^P$ の因子は $J$ 個まで、
+$u$ の因子も $J$ 個までしか残らない。従って切断は積のジェットを変えない。
+Witt 次数の増分は $2JP$ 以下、通常次数は $\deg Q_\alpha\le\deg Q_0-|\alpha|$ から
+$\deg Q_0$ 以下である。$b$ 側では $T$ 個の $m_0(Z'+v)$ のうち正の $v$ 次数を
+供給するのは高々 $2J$ 個なので、$m_0(Z')^{T-2J}$ が残る。これで \eqref{eq:split} を得た。
+
+補題\ref{lem:pairing} により、同じ整数データで任意に大きい $p$ に対し条件 (iv) が
+成り立つ。(i)--(iii) は既に用意した。定理\ref{thm:obs} と矛盾して
+\eqref{eq:joint} が従う。
+\end{proof}
+
+\step{超極限を抜ける位置}
+$p$ にわたる無限個の条件を $\omega$ の中で同時に課してはいない。
+$\nu$ を固定するまでに必要なのは次数上界と有限個の整数評価である。
+$p$ に関する主張は、その $\nu$ での行列式や整数を割る有限個の素数を除き、
+通常の有限体上で改めて証明した。以後、列や $\omega$ は使わない。
+

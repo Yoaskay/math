@@ -1,0 +1,137 @@
+\thispagestyle{plain}
+\pdfbookmark[0]{表題と主定理}{title}
+\noindent{\gtfamily\small\color{sea}ディオファントス幾何\quad ／\quad 証明の再構成\hfill 2026 年 12 月 13 日}\par
+\vspace{5mm}
+{\noindent\LARGE\gtfamily\bfseries\color{ink}高さの退化と Vojta の切断高さ不等式\par}
+\vspace{2mm}
+{\noindent\large\gtfamily\color{slate}大域的な高さを持つ体、素点の測度、対数接空間\par}
+\noindent{\color{sea}\rule{\linewidth}{.75pt}}\par
+\medskip
+反例の列があったとする。高さをその列の大きさで割り、極限で高さがゼロになる数を
+定数とみなす。すると動く係数を含むディオファントス幾何が、一つの体の拡大上の代数幾何に
+なる。一方、素因数の重複を取り除く操作には、各項での整モデルへの還元を覚えておく。
+この二つの操作を併用し、次の定理を示す。
+
+\begin{goal}[有界次数、非有効版]\label{thm:main}
+数体 $K$ 上の滑らかな固有整多様体 $X$、幾何的に正規交叉を持つ被約因子 $D$、
+巨大直線束 $A$ をとる。$D=\varnothing$ も許す。$K$ の無限素点を含む有限集合
+$S$ と、それを含む有限集合 $S_0$ の外での固有モデルと境界の閉モデルを固定する。
+任意の整数 $b\ge1$, 実数 $\eps>0$ に対して、$D$ を含む真の $K$ 閉部分集合 $Z\subset X$ と定数 $C$
+が存在し、$x\in(X\setminus Z)(\ol K)$, $F=K(x)$, $[F:K]\le b$ なら
+\begin{equation}\tag{V}\label{eq:target}
+ h_{K_X+D}(x)\ \le\ N^{(1)}_{S,F}(D,x)+d(F)+\eps h_A(x)+C .
+\end{equation}
+ここで高さは絶対対数高さであり
+\[
+ N^{(1)}_{S,F}(D,x)=
+ \frac{1}{[F:\Q]}
+ \sum_{\substack{w\nmid S_0\\ \widetilde x_w\in\widetilde D}}
+       \log\#\kappa(w),\qquad
+ d(F)=\frac{\log|\Disc(F)|}{[F:\Q]} .
+\]
+境界の何本の枝に、何次で接しても、一つの $w$ の寄与は一回である。
+固定したモデルや $S_0$ の変更、相対判別式の規約 $d(F)-d(K)$ への変更は $O(1)$ に収まる。
+$\dim X>0$ なら、$Z$ を拡げることで $C$ は任意に指定できる。
+\end{goal}
+
+\step{証明の入口}
+最初に $\PP^1$ の積の不等式（定理\ref{thm:marked}）を仮定し、
+\Sect{sec:finish} で \eqref{eq:target} を導く。その仮定を \Sect{sec:finite} 以降で証明する。
+終点で係数 $1$ を実現するのは、各有限素点で分母を許す方向を一本に絞る構成である。
+出発点の直線の積でも、同じ素数を一回だけ引くために、複数の座標に共通の
+Witt 変数を一本だけ使う。
+
+\step{範囲と出典}
+Vojta の予想 \cite[Conj.~2.3]{Voj98} に対する OpenAI の原稿 \vv\ の Theorem A のうち、
+存在の主張を通常の数体上の列で再構成する。大域的な高さの超積と、素点をも動かす退化を併用する。
+証明探索、計算可能性、Lang 予想に関する部分は扱わない。
+テンソルのアデール比較は、本文で使う部分を \ref{sec:spectrum}--\ref{sec:prices} で
+漸近スペクトルの基礎定理から導く。外部定理と依存関係は \ref{sec:audit} に記す。
+これは研究用の再構成であり、
+引用定理やプレプリント全体の正しさを独立に保証するものではない。
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,
+  b/.style={draw=linecol,fill=ink!2,align=center,rounded corners=2pt,minimum height=1.06cm,text width=3.68cm,inner sep=3pt},
+  a/.style={->,semithick,draw=sea}]
+ \node[b] (t) at (0,0) {テンソルの比較\\合同を保つ輸送};
+ \node[b] (o) at (5,0) {有限行列の障害定理\\\Sect{sec:finite}、\Sect{sec:transport}--\Sect{sec:errors}};
+ \node[b] (z) at (10,0) {整数の整除と Witt 多項式\\\Sect{sec:witt}--\Sect{sec:probes}};
+ \node[b,draw=sea,fill=pale] (j) at (10,-1.75) {直線の積の同時計数\\定理\ref{thm:marked}};
+ \node[b] (r) at (5,-1.75) {有理点と余接部分層\\\Sect{sec:charts}--\Sect{sec:slopes}};
+ \node[b,draw=sea,fill=pale] (v) at (0,-1.75) {有界次数の不等式 \eqref{eq:target}\\\Sect{sec:vectors}--\Sect{sec:finish}};
+ \draw[a] (t)--(o);
+ \draw[a] (o.south) -- (5,-.83) -- (9.4,-.83) -- ([xshift=-.6cm]j.north);
+ \draw[a] (z) -- (j);
+ \draw[a] (j) -- (r);
+ \draw[a] (r) -- (v);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\pdfbookmark[0]{目次}{content}
+\tableofcontents
+\clearpage
+\pdfbookmark[0]{一つの例で見る証明の構造}{guide}
+\markboth{一つの例で見る証明の構造}{}
+\section*{一つの例で見る証明の構造}
+\tagline{三つの標点をもつ射影直線から始めると、極限に何を残すべきかがわかる。}
+
+互いに素な整数 $0<a<b$ について $x=[a:b]$、$D=\{0,1,\infty\}$ とする。
+$\deg(K_{\PP^1}+D)=1$ だから \eqref{eq:target} の左辺は $\log b+O(1)$ である。
+$p$ での $x$ の還元を調べると、次の表が得られる。
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+還元先 & 条件 & 重複度を含む寄与 & 切断した寄与 \\ \midrule
+$0$      & $p\mid a$     & $\ord_p(a)\log p$     & $\log p$\\
+$1$      & $p\mid (b-a)$ & $\ord_p(b-a)\log p$   & $\log p$\\
+$\infty$ & $p\mid b$     & $\ord_p(b)\log p$     & $\log p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+三条件は排反である。従って右端を足すと $\log\rad(ab(b-a))$ になる。
+$D$ が複数の座標から来る場合には、同じ素数でいくつもの条件が起こりうる。
+それでも数えるのは一回である。これが定理\ref{thm:marked} で扱う問題である。
+
+\step{極限をとると何が残るか}
+$x_\nu=[a_\nu:b_\nu]$ の高さ $H_\nu=\log b_\nu$ が発散するとする。
+数 $a_\nu/b_\nu$ を極限の体の元とみなすことができる。高さを $H_\nu$ で割れば
+その元には高さ $1$ が残る。この手続きを有限個の元の任意の組について行い、
+体上の高さとして使えるようにしたものが \Sect{sec:limit} の GVF である。
+一方、ある $p$ で $a_\nu$ の位数がいくら大きくなっても、右端に入るのは
+$\log p/H_\nu$ だけである。そこで、どの素点で接触したかも記録する。
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,
+ b/.style={draw=linecol,fill=ink!2,align=center,rounded corners=2pt,minimum height=1.22cm,text width=4.05cm,inner sep=3pt},
+ a/.style={->,semithick,draw=sea}]
+ \node[b] (i) at (0,0) {各項の全素点\\$\coprod_\nu\{\nu\}\times M_{E_\nu}$};
+ \node[b,draw=sea,fill=pale] (s) at (5.1,0) {有界直積のスペクトル\\極限ファイバー $(X_\omega,\mu)$};
+ \node[b] (h) at (10.35,.84) {対数最大値の積分\\射影高さ \eqref{eq:joint-height}};
+ \node[b] (r) at (10.35,-.84) {値群の一段で切った積分\\切断計数 \eqref{eq:cutoff}};
+ \draw[a] (i)--(s);
+ \draw[a] (s.east)--(h.west);
+ \draw[a] (s.east)--(r.west);
+\end{tikzpicture}
+\end{center}
+図の二つの積分は同じ空間で計算できる。切断用の密度には、離散付値の一段の重みが入る。
+その密度を忘れると何が起きるかは \Sect{sec:measure} 冒頭の例で確認できる。
+
+\step{読み進める順序}
+初めは \Sect{sec:marked} の定理を認めて \Sect{sec:finish} まで読むとよい。
+多様体上で「一回」を実現するのは外積の交代性である。
+その後、整数の整除から読むなら \Sect{sec:witt}、行列乗算から読むなら
+\Sect{sec:tensors} の図と二点の例を入口にできる。定理 2.3 を有理数の式だけで
+読みたいときは \ref{sec:finitetest} を参照されたい。
+
+\medskip
+\noindent{\color{linecol}\rule{\linewidth}{.55pt}}
+\step{記号を読むとき}
+列の添字を $\nu$、固定した非単項超フィルターを $\omega$ とする。
+最初の数節の $K$ は数体、$H=H_\nu$ は高さの尺度、$k$ は極限の定数体である。
+有限行列の議論に入るとき記号を取り直す。特に底を示さない対数は自然対数である。
+文中の \vv、\abc はそれぞれ元の Vojta 論文、同じ論文集の
+abc 論文を表す。本文中の節番号と式番号は、このノート内の番号である。
+

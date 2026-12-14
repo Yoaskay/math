@@ -1,0 +1,112 @@
+% !TeX program = lualatex
+% LuaLaTeX (TeX Live 2023 以降) で相互参照が収束するまで組版。
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{booktabs,array,enumitem,graphicx,xcolor,tikz,fancyhdr,needspace}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{193956}
+\definecolor{sea}{HTML}{006962}
+\definecolor{pale}{HTML}{E8F4F2}
+\definecolor{linecol}{HTML}{B1C8C8}
+\definecolor{slate}{HTML}{455969}
+\usepackage[unicode,bookmarksnumbered,linktoc=all,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={高さの退化と Vojta の切断高さ不等式},pdfsubject={GVF・素点の測度・有界次数の代数的点},pdfauthor={研究用再構成ノート}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{高さの退化と Vojta の切断高さ不等式}}
+\fancyhead[R]{\small\color{slate}\leftmark}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headfont}{\sffamily\bfseries\gtfamily\color{ink}}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{文献と使用箇所}
+\renewcommand{\proofname}{証明}
+\newtheoremstyle{jp}{7pt}{6pt}{\normalfont}{}{\gtfamily\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{jp}
+\newtheorem{thm}{定理}[section]
+\newtheorem{prop}[thm]{命題}
+\newtheorem{lem}[thm]{補題}
+\newtheorem{cor}[thm]{系}
+\newtheorem{defn}[thm]{定義}
+\newtheorem{ex}[thm]{例}
+\newtheorem{obs}[thm]{注意}
+\newtheorem*{goal}{主定理}
+\newcommand{\step}[1]{\par\smallskip\Needspace{3\baselineskip}\noindent{\gtfamily\bfseries\color{sea}#1}\quad\ignorespaces}
+\newcommand{\tagline}[1]{\noindent{\small\gtfamily\color{sea}#1}\par\nobreak\smallskip}
+\newcommand{\src}[1]{\par\smallskip\noindent{\small\color{slate}対応箇所\quad #1}\par\smallskip}
+\newcommand{\Sect}[1]{\S\ref{#1}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}\newcommand{\AAf}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\cA}{\mathcal A}\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}\newcommand{\cM}{\mathcal M}
+\newcommand{\cO}{\mathcal O}\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}\newcommand{\cX}{\mathcal X}\newcommand{\cY}{\mathcal Y}
+\newcommand{\eps}{\varepsilon}\newcommand{\ol}{\overline}
+\newcommand{\wt}{\mathrm{wt}}\newcommand{\red}{\mathrm{red}}
+\newcommand{\id}{\mathrm{id}}\newcommand{\dlog}{\mathrm d\!\log}
+\newcommand{\dd}{\mathrm d}\newcommand{\one}{\mathbf 1}
+\newcommand{\htw}{\overline h}\newcommand{\nw}{\overline N}
+\newcommand{\limw}{\lim_{\omega}}\newcommand{\ow}{o_{\omega}}
+\newcommand{\Ow}{O_{\omega}}\newcommand{\leH}{\preccurlyeq_H}
+\newcommand{\eqH}{\sim_H}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}\newcommand{\ceil}[1]{\lceil #1\rceil}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\rank}{rk}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\trdeg}{tr.deg}\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Supp}{Supp}\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\Gr}{Gr}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\length}{length}\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\vv}{\cite{V}}\newcommand{\abc}{\cite{ABC}}
+\newcommand{\subj}[1]{\clearpage\section{#1}}
+\setlength{\emergencystretch}{2.5em}
+\setlist{nosep,topsep=4pt,leftmargin=2.2em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks[2]
+\begin{document}
+\input{tex/intro}
+\input{tex/limit}
+\input{tex/count}
+\input{tex/avoid}
+\input{tex/charts}
+\input{tex/rational}
+\input{tex/slopes}
+\input{tex/vectors}
+\input{tex/lift}
+\input{tex/end}
+\input{tex/obstruction}
+\input{tex/witt}
+\input{tex/vanish}
+\input{tex/digits}
+\input{tex/probes}
+\input{tex/transport}
+\input{tex/tensors}
+\input{tex/errors}
+\appendix
+\renewcommand{\thethm}{\Alph{section}.\arabic{thm}}
+\renewcommand{\theequation}{\Alph{section}.\arabic{equation}}
+\input{tex/polar}
+\input{tex/convex}
+\input{tex/finite-criterion}
+\input{tex/spectrum}
+\input{tex/square}
+\input{tex/prices}
+\input{tex/audit}
+\input{tex/bib}
+\end{document}

@@ -1,0 +1,112 @@
+\subj{全添字の同時凸性と共有番号の複製}\label{sec:convex}
+\src{\abc\ Proposition 10.1 と Lemma 10.2。
+\eqref{eq:reference} と補題\ref{lem:residue} で使った幾何的な二つの評価を証明する。}
+
+ここで $\cP$ は $\cH$ または有限素点での一つの $P_v$ とする。
+演算の行列には整係数を用いる。従って剰余体に移る前の段階で厳密な不等式を得る。
+
+\subsection{一添字の移動に外積代数を使う}
+非零テンソル $Y$ の全添字の位置を $\mathbf x=(x_1,\ldots,x_h)$ として値を
+$\cP_Y(\mathbf x)$ と書く。示すべきは
+\begin{equation}\label{eq:conv}
+ \cP_Y((1-\alpha)\mathbf a+\alpha\mathbf b)
+ \le(1-\alpha)\cP_Y(\mathbf a)+\alpha\cP_Y(\mathbf b)\quad(0\le\alpha\le1).
+\end{equation}
+まず次元 $q>1$ の一添字だけを $a$ から $b$ に動かし、$d=|ab|>0$ とする。
+他の配置を固定して両端の値を $N_a,N_b$ と書く。
+$k$ 乗の対応する添字をまとめて
+$Y^{\otimes k}=\sum_{j=1}^Q e_j\otimes Y_j$、$Q=q^k$ とする。
+
+$Q$ 次元空間の外積代数上で $L_i u=e_i\wedge u$、$D_j$ は第 $j$ 双対基底での縮約とする。
+外次数 $1\le l<Q$ で $R=\binom Ql$, $R_\pm=\binom Q{l\pm1}$ とおけば
+$D_jL_i+L_iD_j=\delta_{ij}I_R$ である。
+$ab$ の $R$ ワイヤを追加し、列を $a$、行を $b$ に置き、添字 $i$ ごとに
+\[
+ Y_i\otimes I_R=
+ \underbrace{\sum_jY_j\otimes D_jL_i}_{U_i}
+   +\underbrace{\sum_jY_j\otimes L_iD_j}_{V_i}
+\]
+と分ける。$U=(U_i)_i,V=(V_i)_i$ とし、$i$ を $z=(1-\alpha)a+\alpha b$ に置く。
+$\nu(Z)=(\cP(Z)-d\log R)/k$ とすれば $\nu(U+V)$ は欲しい値であり、和の評価から
+$\max(\nu(U),\nu(V))+O(1/k)$ 以下である。各項の計算には次の次元のワイヤを使う。
+\[
+ \begin{array}{c@{\quad}ccccc}
+  &a&&z&&b\\
+  U&\id&\xrightarrow{\ R\ }&L_i&\xrightarrow{\ R_+\ }&D_j\\
+  V&D_j&\xrightarrow{\ R_-\ }&L_i&\xrightarrow{\ R\ }&\id
+ \end{array}
+\]
+元の添字 $j$ は $D_j$ のある場所に置いて総和をとり、$i$ は自由に残す。
+全ての演算は外積の標準基底で整である。$|az|+|zb|=d$ により
+\begin{equation}\label{eq:moveone}
+ \nu(U)\le N_b+\frac{|zb|}k\log(R_+/R),\qquad
+ \nu(V)\le N_a+\frac{|az|}k\log(R_-/R).
+\end{equation}
+$|c|\le d\log q$ のとき $l=l(k)$ を選んで
+$(d/k)\log(R_\pm/R)=\pm c+o(1)$ とできる。
+実際 $R_+/R=(Q-l)/(l+1)$、$R_-/R=l/(Q-l+1)$ で、
+$c>0$ なら $l=\floor{Q^{1-c/(d\log q)}}$、$c<0$ なら $-c$ に対する選択の $Q$ での補数、
+$c=0$ なら中央の次数をとる。$q$ ワイヤで両方向に移動できるから
+$|N_a-N_b|\le d\log q$。そこで $c=N_a-N_b$ とすれば両上界が
+$(1-\alpha)N_a+\alpha N_b+o(1)$ になり、$k\to\infty$ として一添字の場合を得る。
+
+\subsection{混合した配置の係数を半分ずつ減らす}
+移動する添字の個数について帰納する。自明な移動は省き $0<\alpha<1$ とする。
+区別した一添字以外が全て始点にある場合と終点にある場合を $j=0,1$ として、
+端点の四通りの値を $N_{ja},N_{jb}$ とし $\delta_j=N_{ja}-N_{jb}$ と書く。
+$0\le\gamma\le\alpha(1-\alpha)$ に対し
+\[
+ F_\gamma(N)=(1-\alpha)N_{0a}+\alpha N_{1b}+\gamma(\delta_1-\delta_0)
+\]
+とする。これは順に $1-\alpha-\gamma,\gamma,\gamma,\alpha-\gamma$ を重みとする平均である。
+一添字の凸性と残る添字の帰納法を別々に適用すると、求める値は
+$F_{\alpha(1-\alpha)}(N)$ 以下である。対角二項だけの $F_0$ を得たい。
+
+任意のこの個数の移動と任意の静止添字について上界 $F_\gamma$ が成立すると仮定する。
+先ほどの分解を $c=(\delta_0+\delta_1)/2$ で行い、追加したワイヤの両端は静止させる。
+$U,V$ の正規化した端点値の上界は $o(1)$ を除きそれぞれ
+\[
+ N^U_{j,\cdot}=(\min(N_{ja},N_{jb}+c),N_{jb}),\qquad
+ N^V_{j,\cdot}=(N_{ja},\min(N_{jb},N_{ja}-c)).
+\]
+実際、元の添字が新添字と同じ端点にあれば、二つの外積演算をともにその点で行える。
+行列 $B_{iu}=D_uL_i$ または $L_iD_u$ を使い、元の添字 $u$ とワイヤの近い側の添字を
+$a$ では $e_u\otimes e_r\mapsto\sum_{i,s}(B_{iu})_{rs}e_i\otimes e_s$、
+$b$ では $e_u\otimes e_s\mapsto\sum_{i,r}(B_{iu})_{rs}e_i\otimes e_r$ とすればよい。
+もう一方の上界は \eqref{eq:moveone} を $z=a,b$ で使う。
+
+各行で二列の差は $\min(\delta_j,c)$ と $\max(\delta_j,c)$ になる。
+$c$ が中点だから両表で差の変化は符号も含めて $(\delta_1-\delta_0)/2$。
+対角項は増えない。よって
+$\max(F_\gamma(N^U),F_\gamma(N^V))\le F_{\gamma/2}(N)$。
+各重みが非負で和が一なのでこの正規化で仮定を使え、和の費用は $O(1/k)$。
+$k\to\infty$ で半減が示され、反復すれば \eqref{eq:conv} となる。
+
+\subsection{共有されている番号の複製}
+$a,b$ の添字が $1,\ldots,M$ の同じ番号 $x$ の所でのみ非零の $Y$ をとる。
+$z$ にも同じ添字を追加した $Y'$ に対して
+\begin{equation}\label{eq:copy}
+ \cP(Y')\le\cP(Y)+(|az|+|zb|-|ab|)\log M .
+\end{equation}
+これを証明する。元の添字は保ち、$az$ に $M$ ワイヤ $i$、$zb$ に $2M$ ワイヤ $j$
+を付ける。$a$ で $i$ を残し、$z$ で $y=j-i$、$b$ で $j-x$ を出力し、
+$1,\ldots,M$ の範囲外を捨てる。もし $x=y$ を課せれば各 $i,x$ に対し
+$j=i+x$ が唯一に決まり、$Y'$ と独立な $ab$ の $M$ ワイヤが得られる。
+
+三つの線形写像の非零成分に整数の重みを
+\[
+ \underbrace{x^2+2xi}_{a}+\underbrace{y^2}_{z}+\underbrace{(-2xj)}_{b}
+ =(x-y)^2
+\]
+と割り当てる。$k$ 乗して各点で重みの総和を固定した写像に分解し、三総和の和が零のもの
+だけを足す。総和は各々 $O_M(k)$ で二つ決めれば残りも決まり、項数は $O_M((k+1)^2)$。
+平方和の消滅により全てのコピーで $x=y$ のものをちょうど一度ずつ選ぶ。
+整数の比較は添字に対して行い、線形写像の成分は零と一だけでよい。従って
+\[
+ k(\cP(Y')+|ab|\log M)
+ \le k(\cP(Y)+|az|\log M+|zb|\log(2M))+O(\log(k+1)).
+\]
+$k$ で割って極限をとる。さらに $Y^{\otimes h}$ で番号を $M^h$ 個の一つの添字にまとめて
+同じ結果を適用し、$h$ で割って極限をとれば余分な $|zb|\log2$ が消える。
+\hfill$\square$
+

@@ -1,0 +1,122 @@
+\subj{定理 2.3 の有限次数版と通常の部分列による証明}\label{sec:finitetest}
+\tagline{ここでいう定理 2.3 は \vv\ の番号である。この付録では本文の証明から有限次数版を取り出す。}
+
+\subsection{極限体を出さない主張}
+$y=(y_1,\ldots,y_r)\in\Q^r$ に対し
+\[
+ b_D(y)=\min\{\log\|P\|_\infty:0\ne P\in\Z[T_1,\ldots,T_r],\
+                      \deg P\le D,\ P(y)=0\}
+\]
+とする。ノルムは係数の絶対値の最大である。$y_i$ は有理数なので
+$D\ge1$ なら関係式は必ずある。問題はそれをどれだけ小さい係数で書けるかである。
+$\cM_i\subset\PP^1(\Q)$ が有限集合で $y_i\notin\cM_i$ のとき
+$R(y,\cM)$ は、どれかの $y_i$ とどれかの対応する標点の還元が一致する
+素数 $q$ に対する $\log q$ の和とする。同じ素数は一回だけ加える。
+
+\begin{cor}[固定次数までの関係だけを用いる形]\label{cor:finite-criterion}
+正整数 $r$, $d_i\ge2$ と実数 $C>0$, $\epsilon>0$ を与える。
+ある整数 $D\ge1$ があり、任意の $\delta>0$ に対して $\eta>0$, $H_0\ge1$ が存在し、
+次が成立する。$H\ge H_0$、$\#\cM_i=d_i$ とし、
+\begin{equation}\label{eq:finite-hyp}
+ h(1,y_i)\le CH,\qquad
+ \max_{i,\,a\in\cM_i}h(a)\le\eta H,\qquad b_D(y)\ge\delta H
+\end{equation}
+なら、$y_i\notin\cM_i$ であり
+\begin{equation}\label{eq:finite-count}
+ \sum_i(d_i-2)h(1,y_i)\le R(y,\cM)+\epsilon H .
+\end{equation}
+ここで $D$ は $\delta$ を与える前に選べる。
+\end{cor}
+例えば $r=1$ では、有理根定理で $b_D(y)=h(1,y)$ である。
+二変数では $y_2=c y_1$ で $h(1,c)$ が小さければ、各 $y_i$ の高さが大きくても
+$b_D(y)\le h(1,c)$ となる。これが個別の高さと独立性の違いである。
+
+\step{同時計数の定理との関係}
+この系から定理\ref{thm:marked} は直ちに従う。任意の $\epsilon>0$ について
+$C$ を定め、系の $D$ を取り、\eqref{eq:indep} からその次数での下限
+$\delta>0$ をとる。標点は $\htw$ が零なので得られた任意の固定 $\eta$ について
+\eqref{eq:finite-hyp} がほとんどすべての添字で成立する。
+\eqref{eq:finite-count} を $H$ で割って超極限をとり $\epsilon\downarrow0$ とすればよい。
+
+逆に、極限体での定理の主張だけから、次数が $\delta$ に依存しないことまでを
+形式的に得たわけではない。この点には \Sect{sec:vanish}--\Sect{sec:probes} で
+どの次数を使ったかが必要である。次の証明では通常の部分列だけを用いる。
+
+\subsection{必要な次数を決める}
+\begin{proof}[系\ref{cor:finite-criterion} の証明]
+記号は \Sect{sec:vanish} に従う。$m=2r$、$L=(C+1)\sum_i d_i$ とする。
+型の丸めの整数 $E$ とスカラー倍の大きさ $\xi$ を
+\[
+ (r+1)L/E<\epsilon/8,\qquad 0<\xi<1,\qquad 2r\xi<\epsilon/8
+\]
+と選ぶ。型の候補数は $(\prod_i d_i)(2E+1)^r$ 以下である。
+次に $\varepsilon_0$ を十分小さく固定し、補題\ref{lem:sim-div} の次元計算が
+全ての型で通るよう $s,A$ を選ぶ。特に
+\[
+ \varepsilon_0\big(L+2r(C+1)\big)+L/A<\epsilon/2
+\]
+を課す。補題\ref{lem:eliminate} に合わせて
+\[
+ a_0=(m+1)A,\quad a_{j+1}=a_j(1+a_j),\qquad
+ D=a_{m(s-1)}
+\]
+とする。ここまでの選択は $\delta$、点、標点、素数のいずれにも依存しない。
+
+この $D$ で主張が偽なら、ある $\delta>0$ に対し $\eta\to0$、$H\to\infty$ とともに
+\eqref{eq:finite-hyp} を満たす反例の列がある。$\eta<\delta$ とする。
+一次関係の下界からどの $y_i$ も対応する標点と一致しない。
+各因子に \Sect{sec:vanish} のユニモジュラー変換を施して原始整数座標の対
+$\widetilde x_i$ を得る。行列と逆行列の各成分の対数サイズは $o(H)$ である。
+いずれかの座標が零なら同じく一次関係の下界に反する。
+$S\le LH$ であり、\eqref{eq:excess} の $c_0$ は $3\epsilon/4$ にとれる。
+
+\step{ここで有限個の多項式だけを避ける}
+$M_D=\binom{m+D}{m}$ とし、$0<\chi<\min(\delta/2,\xi/(2M_D))$ とする。
+全次数 $\le D$、係数の絶対値 $\le e^{\chi H}$ の非零整数多項式 $P$ を考える。
+任意のそのような $P$ について
+\[
+ Q_P(t_1,\ldots,t_r)=P(t_1\widetilde x_1,\ldots,t_r\widetilde x_r)
+\]
+は零多項式ではない。実際、変数を二個ずつまとめて多重斉次成分を一つ非零にとる。
+その多重次数を $(u_i)$ とする。$Q_P=0$ なら $t_1^{u_1}\cdots t_r^{u_r}$ の係数は零。
+この多重斉次成分にユニモジュラー変換を代入し、各対の第二座標を $1$ とすると
+$y$ で消える非零整数多項式を得る。可逆変換と多重斉次式の非斉次化は
+非零性を保つ。全次数は $\sum u_i\le D$、係数の対数サイズは
+$\chi H+o(H)<\delta H$ であり矛盾する。ここで誤差は次数が固定のため $P$ に一様である。
+
+$T=\floor{e^{\xi H}}$ とする。$Q_P$ の零点は $\{1,\ldots,T\}^r$ に高々
+$DT^{r-1}$ 個ある。最終変数について最高次係数が消える組に帰納法を使い、
+残りには一変数の根の個数を使えばよい。全 $P$ で除外される個数は
+\[
+ (2e^{\chi H}+1)^{M_D}DT^{r-1}<T^r .
+\]
+よって対ごとに $t_i$ を掛けた後の $m$ 個の整数 $x$ について $b_D(x)>\chi H$
+とできる。以後この整数組に対して次数 $D$ を超える関係を調べる箇所はない。
+
+\step{残りのパラメータ}
+固定個数の型の $\log g_\lambda/H$ と座標の $\log|x_j|/H$ は有界なので、
+通常の部分列で同時に収束させる。対応する極限を $w$ と書く。
+\eqref{eq:round} と選択した $\xi$ により
+\[
+ \sum_\lambda(d_\lambda^*-1)w_{g_\lambda}
+   \ \ge\ \sum_j w_{x_j}+\epsilon/2,\qquad
+ \sum_\lambda w_{g_\lambda}\le L,\qquad \sum_j w_{x_j}\le 2r(C+1).
+\]
+従って選んだ $\varepsilon_0,A$ で \eqref{eq:gain} が厳密に成立する。
+補題\ref{lem:shortrows} の証明は $0<2c<\chi$ とすればそのまま成立する。
+ここから先の $c,M,C_*,\rho,\zeta,B,K,Q,n$ などは $\delta$ に依存してよい。
+
+$K$ を固定した後に現れる新しい整数の対数サイズの比も有限個なので、
+さらに部分列をとって重みと桁数を固定する。
+\Sect{sec:digits} での「ほとんどすべて」はこの部分列の「十分先のすべて」と読める。
+定理\ref{thm:obs} の下界を満たす一つの添字で整数データを止める。
+\Sect{sec:probes} によりその四条件がそろって矛盾する。
+\end{proof}
+
+\step{有効性について}
+この系の主張は一回ごとの検査対象が有限であることを明示する。
+$\eta,H_0$ を求める手続きや、一般の多様体上での例外集合の方程式を与えてはいない。
+また \Sect{sec:charts} 以降では動く座標系、閉包、有限拡大を一つの体の中で扱う利点があり、
+本文では引き続き $\omega$ を用いる。
+
+\input{tex/subsequences}
