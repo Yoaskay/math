@@ -1,0 +1,195 @@
+\subj{標点付き直線の積と超越元の選択}\label{sec:marked}
+\tagline{三つの固定標点についての算術入力と、動く標点についての帰結を区別する。}
+\notn[二つの体]{高さの尺度 $H_\nu\ge1$, $H_\nu\to\infty$ と、$\N$ 上の非単項超フィルター
+$\omega$ を固定する。$h(1,a)$ は有理数 $a$ の既約分子・分母の絶対値の最大の対数とする。
+$\Ow(H)$ は $H_\nu$ で割ると $\omega$ に沿って有界となる量を表す。}
+\[
+ L=\{(a_\nu)\in\Q^\N:h(1,a_\nu)=\Ow(H)\}/\!\sim_\omega,\qquad
+ k=\{a\in L:\htw(1,a)=0\}.
+\]
+$\{\nu:a_\nu=b_\nu\}\in\omega$ なら二つの列を同一視し、$a=[a_\nu]$ と書く。
+正規化高さ $\htw(1,a)=\limw h(1,a_\nu)/H_\nu$ が有限な列の体が $L$、零になる列の体が $k$ である。
+定数列で $\Q\subset k\subset L$ とみる。
+
+\subsection{動く標点と小さい係数}\label{ss:marked-general}
+\notn[素数の集合]{各 $\nu$ で有限個の素数を集めた $B_\nu$ に対し
+$I_B=\{(\nu,p):p\in B_\nu\}$、$\beta I_B$ をその超フィルター全体とする。$T\subset I_B$ の閉包
+$\widehat T=\{\xi\in\beta I_B:T\in\xi\}$ を測るとは、各項で $T$ に入る素数の
+$\log p$ の和を $H_\nu$ で割り、$\omega$ 極限をとることである。この値を
+$\mu_B(\widehat T)$ と書く（\eqref{eq:place-mass}）。}
+
+\begin{thm}[標点付き直線の同時計数]\label{thm:marked}
+$r,d_1,\ldots,d_r$ は固定し $r\ge1$, $d_i\ge2$ とする。
+各 $i$ で $\cM_i\subset\PP^1(k)$ は相異なる $d_i$ 個の標点の集合とし、
+$y_1,\ldots,y_r\in L$ は $k$ 上代数的独立とする。各項でも $y_i$ と標点が異なるように代表列を選ぶ。$T_i$ を
+$y_{i,\nu}$ とある標点 $a\in\cM_i$ の第 $\nu$ 項 $a_\nu$ が $\PP^1(\F_p)$ で
+一致する組 $(\nu,p)$ 全体とする。$B_\nu$ を全座標で現れる素数の和集合とすると
+\begin{equation}\label{eq:joint}
+ \sum_i(d_i-2)\htw(1,y_i)
+ \le \mu_B\left(\bigcup_i\widehat T_i\right)
+ =\limw \frac{1}{H_\nu}\sum_{p:\,(\nu,p)\in\bigcup_i T_i}\log p .
+\end{equation}
+\end{thm}
+還元には互いに素な整数の組を使う。$y_i\notin k$ より、代表列を直す必要があるのは
+$\omega$ が無視する添字だけである。各組の二次行列式は非零で、その絶対値の対数は $\Ow(H)$ だから $\sum_{p\in B_\nu}\log p=\Ow(H)$ となる。
+$\cM_i$ の点は $\nu$ とともに動いてよい。$d_i-2$ は
+$\deg(K_{\PP^1}+\sum_{a\in\cM_i}a)$ である。$r=1$、
+標点 $0,1,\infty$ のとき $a+b=c$ に対する $y=a/c$ の計数は
+$\log\rad(abc)$ となる（正の互いに素な三数を想定）。二因子以上では
+一因子の不等式を足しても \eqref{eq:joint} は出ない。
+通常の有理数上での有限次数版は \ref{sec:finitetest} で示す。
+
+\step{同じスペクトル上で書く}
+$y_i$ と標点の座標を含む可算体に対し、\eqref{eq:joint-height} の素点の空間
+$(X_\omega,\mu)$ をとる。$\gamma(\xi)$ は完備剰余体の正の対数付値の下限である。$\lambda_i$ を $\cM_i$ の各点を切る
+一次形式について命題\ref{prop:intrinsic} の局所関数を計算したものの最大とする。
+式 \eqref{eq:joint} は
+\[
+ \int_{X_\omega}\sum_i(d_i-2)\log^+|y_i|_\xi\,\dd\mu
+ \ \le\ \int_{X_\omega}\min\!\left\{\max_i\lambda_i(\xi),\gamma(\xi)\right\}\,\dd\mu
+\]
+と書ける。実際、各有限素点で一次形式のうち一つでも消えれば一回数えるからである。
+右辺を和に変えると同時接触の情報を失う。この不等式は積分した後の主張である。
+
+\step{独立性の判定}
+$z=(z_1,\ldots,z_m)\in L^m$ に対し、次数 $D$ 以下の非零整数多項式で
+$P(z_\nu)=0$ となるものの係数の最大絶対値の対数の最小値を $b_{\nu,D}$ と書く
+（空なら $+\infty$）。このとき
+\begin{equation}\label{eq:indep}
+ z\text{ が } k\text{ 上代数的独立}
+ \quad\Longleftrightarrow\quad
+ \text{各固定 }D\ge1\text{ に対し }\limw b_{\nu,D}/H_\nu>0 .
+\end{equation}
+一方向は分母を払えばよい。逆方向も、比の極限がゼロなら最小の多項式を
+各添字で選び、固定個数の係数列を $k$ の元とみなせば従う。
+少なくとも一つの係数は $\omega$ に沿って非零である。
+
+\Needspace{7\baselineskip}
+\begin{ex}[$\Q$ 上の独立性に弱めると偽になる]
+\Sect{sec:limit} の $(2^\nu,\nu 2^\nu)$ に戻り、今回は尺度を
+$H_\nu=\max(1,\nu\log2)$ とする。第一座標の標点を $0,1,\infty$、
+第二座標の標点を $0,\nu,\infty$ とする。$\log\nu=o(H)$ なので全ての標点は
+$k$ 上定義される。二座標は $\Q$ 上代数的独立である。ところが接触する素数は
+\[
+ \begin{array}{c|l}
+ \text{第一座標} & 2(2^\nu-1)\ \text{の素因数}\\
+ \text{第二座標} & 2\nu(2^\nu-1)\ \text{の素因数}
+ \end{array}
+\]
+である。従って和集合の重みは $\log(2\nu(2^\nu-1))\le H_\nu+o(H_\nu)$ 以下である。
+\eqref{eq:joint} の左辺は $2$、右辺は高々 $1$ になってしまう。
+二つの座標には $T_2-\nu T_1=0$ という小さい係数の関係がある。これを除くのが
+$k$ 上の独立性である。次の固定三標点の場合には、除外多項式の係数は $\Q$ に属する。
+\end{ex}
+
+\subsection{主証明で使う固定三標点の評価}\label{ss:fixed}
+数体 $F$ の有限素点 $w$ の重みを $c_w=\log\#\kappa(w)/[F:\Q]$ とする。
+$d(F)=\log|\Disc F|/[F:\Q]$、$h$ は絶対対数高さである。
+$z=(z_1,\ldots,z_m)$、$z_i\in F\setminus\{0,1\}$ に対し
+\[
+ R_F(z)=\sum_{\substack{w\ \mathrm{finite}\\
+       \exists i:\,|z_i|_w\ne1\ \mathrm{or}\ |1-z_i|_w\ne1}}c_w
+\]
+と置く。$z_i$ が単元でなければ $0$ か $\infty$ に還元される。
+単元なら $1-z_i$ のテストが $1$ への還元を検出する。
+同じ素数で全座標が同時に還元されても、$w$ の項は一つである。
+
+\begin{thm}[算術入力、固定三標点]\label{thm:fixed}
+任意の $m$ と $\eta>0$ に対し非零多項式
+$P\in\Q[Z_1,\ldots,Z_m]$ がある。
+任意の $u>0$ に対して $C$ が存在し、全ての数体 $F$ と $P(z)\ne0$ の上の組について
+\begin{equation}\label{eq:fixed}
+         (1-\eta)\sum_{i=1}^m h(1,z_i)
+          \ \le\ R_F(z)+C[F:\Q]^u(1+d(F)).
+\end{equation}
+\end{thm}
+この定理を算術入力として使う\cite{ABC,Lean}。主証明では $F=\Q$、$u=1$ とすれば
+最後の項は定数 $C$ になる。$m=1$ の評価を足すだけでは一つの素数を最大 $m$ 回数えてしまう。
+この重複を防ぐ算術の仕組みを補篇 \Sect{sec:finite}--\Sect{sec:errors} で見る。
+
+\notn[列に戻す]{$L$ は高さ $\Ow(H)$ の有理数列の体、$a\leH b$ は
+$\limw(a_\nu-b_\nu)/H_\nu\le0$ を表す。$R_\Q$ は接触した素数の $\log p$ の和である。}
+\begin{cor}\label{cor:fixed-seq}
+$z_1,\ldots,z_m\in L$ が $\Q$ 上代数的独立なら
+\[
+                      \sum_i h(1,z_{i,\nu})\leH R_\Q(z_\nu).
+\]
+\end{cor}
+\begin{proof}
+$\eta$ を先に固定する。$P$ は固定された有理係数多項式なので $P(z)\ne0$、
+従ってほとんど全ての添字で $P(z_\nu)\ne0$ である。
+\eqref{eq:fixed} を $H_\nu$ で割れば $C/H_\nu$ は消える。
+$\sum_i\htw(1,z_i)<\infty$ なので最後に $\eta$ を零に近づけられる。
+$\eta$ によって変わる全ての $P$ の条件を同時に課した箇所はない。
+\end{proof}
+
+\step{どちらを使うか}
+主証明では系\ref{cor:fixed-seq}から \Sect{sec:charts}--\Sect{sec:slopes} に進む。
+定理\ref{thm:marked}は \Sect{sec:slopes} の帰結として\ref{sec:marked-return}で証明する。%
+\footnote{\vv\ の定理 2.3 の有理数列版。有限次数での言い換えは\ref{sec:finitetest}を参照。}
+
+\subsection{補助変数を選ぶときに必要なこと}\label{ss:avoid}
+$k$ は高さが $\ow(H)$ の有理数列の体で、$k(u)$ は $u$ の各成分を $k$ に添加した体である。
+新しい座標を $k(u)$ 上超越的にするには、関係式の次数ごとに係数の高さを制限して根を避ける。
+
+\begin{lem}[大きい有限集合からの選択]\label{lem:avoid}
+$u\in L^m$, $\eta>0$ を固定する。各 $\nu$ で、個数が $\exp(\eta H_\nu)$ 以上、
+各元の高さが一様に $\Ow(H)$ の有限集合 $A_\nu\subset\Q$ が与えられたとする。
+$t_\nu\in A_\nu$ を選んで $t=[t_\nu]\in L$ を $k(u)$ 上超越的にできる。
+\end{lem}
+\begin{proof}
+$u,T$ の全次数 $D$ 以下の単項式の数を $N_D$ とし、
+$\lambda_D=\eta/(10N_D)$ とおく。各係数の高さが $\lambda_D H_\nu$ 以下の
+有理係数多項式をすべて考える。$u_\nu$ を代入して $T$ の多項式として非零なら
+その根を候補から除く。固定 $D$ における除外数は、十分大きい $\nu$ で
+\[
+ D(3\exp(2\lambda_D H_\nu))^{N_D}<\exp(\eta H_\nu/2).
+\]
+各 $\nu$ で、次数 $1,\ldots,d$ の除外数の上界の和が $\#A_\nu$ 未満となる
+最大の $d\le\nu$ を $d_\nu$ とする。空和も許す。任意の固定 $d$ について
+やがてこの条件が成立するから $d_\nu\to\infty$。残る元から一つ選ぶ。
+もし関係があれば係数の分母を $u$ の式として払って $P(u,T)\in k[u,T]$ を得る。
+$P(u,T)\ne0$ であり、固定次数で、係数の高さは $o(H)$。
+ほとんどすべての添字で回避済みの関係となり矛盾する。
+\end{proof}
+
+\step{さらに可算個の例外も避けられる}
+$L$ の可算部分集合を先に与え、その元を $b_1,b_2,\ldots$ と並べる。
+各 $\nu$ では候補から最初の $\floor{e^{\eta H_\nu/2}}$ 個の代表の値も取り除く。
+なお指数的に多くの候補が残るから、指数を小さくして補題を適用できる。
+各固定 $b_j$ はやがて除かれる。
+\Sect{sec:charts}では $t$ についての代入や補間に必要な非消滅条件もこの方法で満たせる。
+
+\step{通常の部分列との対応}
+固定した各次数で最小係数の大きさを追う部分だけなら、対角部分列でも議論できる。
+有限次数の有理数の式とこの部分列の関係は\ref{sec:finitetest}で扱う。
+
+\subsection{一つの素数を二度数えると何が失われるか}\label{ss:overlap}
+\begin{ex}[二座標での重なり]
+$R_\Q(z)$ では $0,1,\infty$ のどれかに当たる素数を一度ずつ数える。
+一つの添字で $z_1=2/3,\ z_2=5/3$ とする。
+前者の三標点への還元に現れる素数は $2,3$、後者では $2,3,5$ である。
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$p$ & $z_1$ の還元 & $z_2$ の還元 & 個別に足した値 & $R_\Q(z)$ の項\\ \midrule
+$2$ & $0$ & $1$ & $2\log2$ & $\log2$\\
+$3$ & $\infty$ & $\infty$ & $2\log3$ & $\log3$\\
+$5$ & $4$ & $0$ & $ \log5$ & $\log5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+この差 $\log6$ は、二つの整数
+$2\cdot3\cdot(3-2)$ と $5\cdot3\cdot(5-3)$ の最大公約数の相異なる素因数の
+対数和である。一つの点での計算なので、系\ref{cor:fixed-seq}の仮定を満たす列を
+与えているわけではない。列を動かすと、この差も高さと同じ程度に大きくなりうる。
+\end{ex}
+
+\step{重複をなぜ無視できないか}
+例えば二つの座標をどちらも $2^\nu$ とする。$H_\nu=\nu\log 2$ とすれば、
+二つの高さの和は $2H_\nu$、和集合で数えた量は
+$\log\rad(2(2^\nu-1))\le H_\nu+\log2$ にすぎない。
+しかも定理\ref{thm:fixed}を $m=1$ で使うと、一座標の計数だけで
+$H_\nu+o(H_\nu)$ である。重複による損失が実際に $H_\nu$ の規模になっている。
+この例では固定多項式 $Z_1-Z_2$ が消える。定理\ref{thm:fixed}に
+例外多項式が必要なのはこのためである。

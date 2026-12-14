@@ -1,0 +1,188 @@
+\subj{桁展開と一つの標的での非消滅}\label{sec:digits}
+\notn{$H=H_\nu$ は列の尺度、$k$ は高さ $\ow(H)$ の有理数列の体とする。
+$x=(x_1,\ldots,x_m)$ は \eqref{eq:P1} の $k$ 上代数的独立な整数列の組である。
+$g_\lambda$ は型 $\lambda$ の共通因子、$b_\lambda$ は \eqref{eq:gain} の整除指数。
+$s$ は Witt ベクトルの長さ、$P=p^{s-1}$ とする。}
+\subsection{可能な方程式をすべて検出する短い行}
+補題\ref{lem:sim-div} の $f$ に、重み付き次数の上界を $(m+1)AP$ として補題\ref{lem:eliminate} を使う。
+消去で得る $B_{\mathrm{el}}$ の通常次数の上界 $D_B=a_{J_*}$ は $p$ によらない。
+整数データを $p$ より先に選ぶため、係数は未知のまま
+$\cJ=\{\beta\in\Z_{\ge0}^m:|\beta|\le D_B\}$、$l=\#\cJ$、$a=(x^\beta)_{\beta\in\cJ}$ とおく。
+
+\begin{lem}\label{lem:shortrows}
+固定有理数 $0<c<1$ と固定整数 $M>0$ を選べて、$\log t=MH+o(H)$ の
+任意の正整数列 $t$ について、ほとんどすべての添字で独立な $l$ 本の整数行
+$v=(v_\beta)_\beta$ を次の形に選べる。
+\begin{equation}\label{eq:row}
+ v_\beta=u x^\beta+t w'_\beta,\quad u,w'_\beta\in\Z,\quad
+ 0\le u<t,\quad |v_\beta|\le t\exp(-cH).
+\end{equation}
+全成分の高さは $\Ow(H)$ である。
+\end{lem}
+\begin{proof}
+\eqref{eq:indep} を固定次数 $D_B$ に使い、$a$ の非零整数関係の Euclid 長を
+$\exp(2cH)$ 以上にできる。$\|a\|_2\le\exp(R_0H)$ とし $M>R_0+2c+1$ をとる。
+$\Lambda=\Z a+t\Z^l$ に対し、双対格子は
+\[
+ \Lambda^*=t^{-1}\{b\in\Z^l:b\cdot a\in t\Z\}.
+\]
+$\|b\|_2<\exp(2cH)$ なら $|b\cdot a|<t$。従って双対に属すれば $b=0$。
+$\lambda_l$ を Euclid 単位球に関する最後の逐次極小とする。\Sect{ss:transfer} の転移不等式から
+$\lambda_l(\Lambda)\le l^l t\exp(-2cH)\le t\exp(-cH)$。
+定数 $l^l$ は単位球に辺 $2/\sqrt l$ の立方体が入ることからとれる。
+独立な $l$ 本を選び、$a$ の係数を $t$ で還元する。
+$|w'_\beta|\le1+|x^\beta|$ から残りも従う。
+\end{proof}
+これらの行の行列式は非零整数である。従って整数データを固定した後、十分大きい $p$
+では、どんな $B_{\mathrm{el}}(Y)=\sum_\beta\lambda_\beta Y^\beta\ne0$ が来ても、
+ある行がその係数ベクトルと非自明に対をなす。
+
+\subsection{標的を構成する整数とその桁}
+$M$ は \eqref{eq:row} で法の対数の大きさを決めた整数である。
+桁数を調整する整数 $K$ を十分大きく固定し、底を $\theta=\ceil{\exp(H/K)}$、
+法を $t=\theta^{KM}$ とする。次の整数を記録する。
+\begin{enumerate}[label=(\roman*)]
+\item $\theta$、整数座標 $x_1,\ldots,x_m$。
+\item 各型の共通因子 $g_\lambda$ と、一次形式 $M_{\lambda i}$ の値を割った商、すなわち $M_{\lambda i}(x)=g_\lambda^{e_{\lambda i}}y'_{\lambda i}$
+となる整数 $y'_{\lambda i}$。
+\item 次の等式を満たす整数 $q_\lambda$。
+\begin{equation}\label{eq:bezout}
+ \sum_\lambda q_\lambda\prod_{\mu\ne\lambda}g_\mu^{b_\mu}=1 .
+\end{equation}
+補積の最大公約数は $1$ であり、固定回数の Bézout の等式から選べる。
+\item \eqref{eq:row} の各行の $v_\beta,u,w'_\beta$（$u$ も行ごとにとる）。
+\end{enumerate}
+全成分の対数サイズは $\Ow(H)$ で、上界の定数は $K$ と独立にできる。
+$\theta$ 以外の各整数 $a'$ に固有の符号付き桁を与える。零の高さも扱えるように
+$w_{a'}=\limw h(1,a')/H$ として
+\begin{equation}\label{eq:digits}
+ a'=\sum_{j=0}^{n_{a'}-1}d_{a',j}\theta^j,\qquad
+ |d_{a',j}|<\theta,\qquad 1\le n_{a'}\le K w_{a'}+2 .
+\end{equation}
+通常の桁数は $1+h(1,a')/\log\theta$ 以下だから、固定 $K$ ごとに
+ほとんどすべての添字でこの範囲に収まる。長さは有限個の可能性の一つに固定してよい。
+同じ値でも別の変数を使う。
+
+$\theta$ と全桁の組を $z_*$ とする。長さ $f_{\mathrm{lab}}$ は $K$ を固定すれば一定、
+$\|z_*\|_\infty\le\theta$。各整数を \eqref{eq:digits} による多項式とみなし同じ文字で書く。
+\textbf{ラベル}とは (ii) の等式、\eqref{eq:bezout} と \eqref{eq:row} の等式を
+$t=\theta^{KM}$ として満たす整数組 $z$ である。補助ラベルでは桁の絶対値や独立性を
+要求しない。上の桁と $\theta$ を選んだ後に一の位を変えると任意の整数を表せる。
+
+\begin{equation}\label{eq:m0}
+ \begin{gathered}
+ d_0=\prod_\lambda g_\lambda^{b_\lambda},\qquad m_0=t d_0,\qquad
+ D_d=\sum_\lambda b_\lambda w_{g_\lambda},\qquad D_0=M+D_d,\\
+ \deg m_0=KM+\sum_\lambda b_\lambda n_{g_\lambda}\le KD_0+O(1),\qquad
+ \limw H^{-1}\log|m_0(z_*)|=D_0 .
+ \end{gathered}
+\end{equation}
+桁多項式の最高次項の係数が $1$ なので次数の式は任意の剰余標数でも成り立つ。
+$d_0$ は行列の列数 $d$ と区別した記号である。
+
+\subsection{全ラベルのジェットで因子をまとめる}
+整数データを一つの添字で固定し、その後に素数 $p$ を大きくする。
+$\kappa=\ol{\F}_p$、$P=p^{s-1}$、$Z$ はラベルの各座標に対応する長さ $s$ の Witt 変数、
+$Z_0$ は基底スロットの組、$U=Z_0^P$（成分ごとの冪）とする。
+ラベル $z$ の整数座標は $W_s(\F_p)$ に写し、$\F_p$ への還元を $\bar z$ とする。
+$x(Z)$ は環多項式、$x(U)$ は通常の桁多項式であり $x(Z)_0^P=x(U)$。
+$\equiv$ は\textbf{全ラベルで重み $P/2$ まで}ジェットが一致することを表す。
+中心 $z$ で増分を $\xi$ とすれば $U=\bar z+\xi_0^P$ となるから、この範囲で $U$
+は定数であり $U$ におけるラベルの等式は保たれる。
+$Z$ における Witt 環の等式の方は中心でしか仮定できない。
+
+以下 $f$ は補題\ref{lem:sim-div}の補助多項式、$d_0=\prod_\lambda g_\lambda^{b_\lambda}$、
+$D_d=\limw(\log|d_0(z_*)|)/H$ である。
+\begin{lem}\label{lem:divjets}
+ある固定有理数 $\delta'>0$ をとれて、十分大きい $K$ と、その後の十分大きい素数 $p$
+で次が成り立つ。$|\alpha|_p\le2msP$ に対し
+$f_\alpha=(\partial^{[\alpha]}f)(x(Z))$ とおくと
+\begin{equation}\label{eq:divjets}
+ \deg f_\alpha\le K(D_d-\delta')P,\qquad f_\alpha\equiv d_0(U)L_\alpha
+\end{equation}
+となるスカラー多項式 $L_\alpha$ がある。
+$f_\alpha,L_\alpha$ は次数 $O(KP)$、エネルギー $O(P)$ であり、定数は $K,p,\alpha$
+と選んだ添字によらない。
+\end{lem}
+\begin{proof}
+補題\ref{lem:sim-div}での各変数の次数上界は $(1+\varepsilon_0)AP$ であり、不変微分で増えない。従って
+$\deg f_\alpha\le(1+\varepsilon_0)AP\sum_j(Kw_{x_j}+2)$。
+\eqref{eq:gain} より $KP$ の係数には余裕がある。
+代入前のエネルギーは次数の $s-1$ 倍以下であり、補題\ref{lem:energy} が使える。
+
+各型について補題\ref{lem:sim-div} の展開で $\Delta$ の重み $\le P$ まで残し、
+Witt 環で
+\[
+ G=g_\lambda(Z),\quad Y_i=y'_{\lambda i}(Z),\quad
+ \Delta_i=M_{\lambda i}(x(Z))-g_\lambda(Z)^{e_{\lambda i}}y'_{\lambda i}(Z)
+\]
+を代入し、相補座標は $x(Z)$ からとる。全ラベルでこの差は中心で消えるから
+補題\ref{lem:jet} の証明より第 $j$ スロットの指数は $p^j$ 以上。
+従って捨てた項は重み $P$ まで影響しない。
+先に $G_0^{b_\lambda P}$ を割ってから代入すると、商は代入前の次数とエネルギーが
+$O(P)$ で、代入後は次数 $O(KP)$、エネルギー $O(P)$。従って
+$f_\alpha\equiv g_\lambda(U)^{b_\lambda}L_{\alpha\lambda}$。
+両辺に $q_\lambda(U)\prod_{\mu\ne\lambda}g_\mu(U)^{b_\mu}$ を掛けて和をとり
+\eqref{eq:bezout} を使うと $L_\alpha=\sum_\lambda q_\lambda(U)L_{\alpha\lambda}$ が使える。
+$q_\lambda(U)$ のエネルギーは零である。
+\end{proof}
+
+\subsection{標的で全微分が消える場合の修正}
+\notn[二つの表示]{$z_*$ は底 $\theta=\ceil{e^{H/K}}$ と全ての桁を並べた標的で、
+$t=\theta^{KM}$、$m_0=t d_0$、$D_0=M+D_d$ とした。$U=Z_0^P$ は基底スロットの組の成分ごとの冪、
+$\equiv$ は全ラベルでの重み $P/2$ までの一致である。}
+\begin{prop}[同じジェットの二つの表示]\label{prop:reps}
+固定整数 $C>D_0+2$ と固定有理数 $\delta>0$ を選べて、
+十分大きい各 $K$、ほとんどすべての添字、その添字ごとに十分大きい各 $p$ に対し、
+次を満たす $\kappa$ 係数スカラー多項式 $F_a,F_b$ がある。
+\begin{equation}\label{eq:two}
+ F_a\equiv F_b,\quad F_a(z_*)=F_b(z_*)\ne0,\qquad
+ \deg F_a\le K(D_0-\delta)P,\quad m_0(U)\mid F_b .
+\end{equation}
+両者とも次数は $CKP$ 以下、エネルギーは $CP$ 以下である。
+\end{prop}
+\begin{proof}
+$p$ は $m_0(z_*)$ と \eqref{eq:row} の行列式を割らないほど大きくとる。
+$f_\alpha$ は $f$ の不変微分を $x(Z)$ に代入したものとする。
+ある $f_\alpha(z_*)$ が非零なら
+$F_a=t(U)f_\alpha$、$F_b=m_0(U)L_\alpha$ として
+\eqref{eq:divjets} を使えばよい。$\deg t(U)=KMP$、エネルギーは零である。
+
+すべて零とする。\eqref{eq:el} の $B_{\mathrm{el}}(Y)=\sum_\beta\lambda_\beta Y^\beta$
+に対し、\eqref{eq:row} の $v_\beta=u x^\beta+t w'_\beta$ の行から係数と非自明に対をなすものをとり、
+\[
+ V(U)=\sum_\beta\lambda_\beta v_\beta(U),\qquad
+ W(U)=\sum_\beta\lambda_\beta w'_\beta(U)
+\]
+$V(\bar z_*)\ne0$ であり、\eqref{eq:row} の節約 $c$ により $w_{v_\beta}\le M-c$ なので
+$\deg V(U)\le(K(M-c)+2)P$。
+行の等式と消去の恒等式を合わせると
+\begin{align}
+ V(U)&\equiv u(U)B_{\mathrm{el}}(x(U))+t(U)W(U),\notag\\
+ d_0(U)V(U)-m_0(U)W(U)&\equiv\sum_\alpha T_\alpha f_\alpha ,
+ \qquad T_\alpha=d_0(U)u(U)R_\alpha(x(Z)).\label{eq:difference}
+\end{align}
+差をすべて低次数側から引くと次数上界を失うおそれがある。
+$\theta$ の基底スロット $\theta_0$ の指数に従い単項式を分け
+\[
+ T_\alpha=A_\alpha+t(U)C_\alpha,\qquad
+ t(U)=\theta_0^{KMP},\quad\deg_{\theta_0}A_\alpha<KMP
+\]
+とする。各項の次数は $O(KP)$、エネルギーは $O(P)$。さらに
+$\deg A_\alpha\le KMP+O(P)$ である。実際 $\theta$ の正のスロットはエネルギーで
+抑えられる。$\theta$ を係数とみなすと $x_j(Z)$ は桁変数について Witt 線形であり、
+第 $i$ スロットの全桁における次数は高々 $p^i$。
+従って $R_\alpha(x(Z))$ の桁での次数は $O(P)$ で、$d_0(U)u(U)$ の寄与も
+$(1+\sum_\lambda b_\lambda)P$ 以下である。
+
+\eqref{eq:difference} の $A_\alpha f_\alpha$ だけを左辺の第一項から引き、
+残りを \eqref{eq:divjets} で移す。すなわち
+\begin{align*}
+ F_a&=d_0(U)V(U)-\sum_\alpha A_\alpha f_\alpha,\\
+ F_b&=m_0(U)\left(W(U)+\sum_\alpha C_\alpha L_\alpha\right).
+\end{align*}
+ジェットは一致し、標的で引いた項はすべて消えるから $d_0(\bar z_*)V(\bar z_*)\ne0$ が残る。
+$F_a$ の二種の項の次数はそれぞれ $K(D_0-c)P+O(P)$ と
+$K(D_0-\delta')P+O(P)$ 以下。よって $0<\delta<\min(c,\delta')$ が使える。
+他の上界も項数と無関係に一様な $C$ で成り立つ。
+\end{proof}

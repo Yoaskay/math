@@ -1,0 +1,271 @@
+\subsection{対数微分の格子で切断の一段を消す}\label{ss:polar-envelope}
+\notn[局所記号]{$\Omega=\Omega^1_{M/k_0}$、$T=\Omega^\vee$、$\cO_v=\{a\in M:|a|_v\le1\}$ とする。
+切断の一段 $\tau_v$ は $|a|_v>1$ のとき $\log|a|_v\ge\tau_v\ge0$ を満たす。
+$\tau_v>0$ なら $A_v=\cO_v^\times$、$\tau_v=0$ なら $A_v=M^\times$ とし、$\Omega$ に二つの加群を置く。}
+\begin{equation}\label{eq:two-lattices}
+ \cL_v=\sum_{a\in M^\times}\cO_v\,\dlog a,\qquad
+ \cL_v^\circ=\sum_{a\in A_v}\cO_v\,\dlog a .
+\end{equation}
+和は有限和の全体である。この節では便宜上「格子」と呼ぶが、値群は稠密でもよく、
+加群の有限生成性は主張しない。
+
+\begin{lem}[対数微分の制限と留数]\label{lem:dlog-restrict}
+$k_0\subset E\subset M$ とし、$U=M\otimes_E\Omega^1_{E/k_0}\subset\Omega$ とする。
+このとき
+\begin{align}
+ \cL_v\cap U&=\sum_{a\in E^\times}\cO_v\,\dlog a,\label{eq:dlog-inter}\\
+ a\in M^\times,\quad\dlog a\in\sum_{|u|_v=1}\cO_v\,\dlog u
+ &\quad\Longrightarrow\quad |a|_v=1 .\label{eq:dlog-unit}
+\end{align}
+\end{lem}
+証明は\ref{sec:isometry}で与える。\eqref{eq:dlog-unit} の和は $\tau_v>0$ のとき
+$\cL_v^\circ$ である。主張自体は $\tau_v$ に依存せず、\Sect{ss:capture}でも使える。
+二つ目の本質は、単元の対数微分の留数は零で、
+値が非自明な元の対数微分ならその値を検出する留数があることにある。
+例えば $t$ 進付値の $\Q(t)$ では $\cL_v=\cO_v\,\dd t/t$、
+$\cL_v^\circ=\cO_v\,\dd t$（$\tau_v>0$ の場合）であり、
+$t^m u$ の対数微分は $m\,\dd t/t+\dd u/u$ となる。
+前者から後者に移るとちょうど一つの極が消える。
+
+ここから定理\ref{thm:slope}の仮定、すなわち純超越部分体に対する積分不等式 \eqref{eq:logjac} を使う。
+\begin{prop}[交わりの行列式評価]\label{prop:envelope}
+$z_1,\ldots,z_s\in M$ が $k_0$ 上代数的独立、$E=k_0(z_1,\ldots,z_s)$、
+$U=\sum_i M\,\dd z_i$, $b=(\dd z_i)$ とする。
+ある $g_z\in L^1(\mu)$ があり、$\int g_z\,\dd\mu\le0$ で、ほとんど全ての $v$ において
+\begin{equation}\label{eq:detbound}
+ |\det_b(\omega_1,\ldots,\omega_s)|_v\le e^{g_z(v)}
+ \qquad(\omega_i\in U\cap\cL_v^\circ)
+\end{equation}
+が同時に成立する。
+\end{prop}
+\begin{proof}
+$s=0$ なら $g_z=0$ とする。$y\in(E^\times)^s$ に対し
+$J_y=\det_b(\dlog y_1,\ldots,\dlog y_s)$ とおく。$J_y\ne0$ の組について
+\[
+ g_z(v)=\sup_y\left(\log|J_y|_v
+       -\tau_v\one_{\{\exists i:\,|y_i|_v\ne1\}}\right)
+\]
+と取る。各項は可積分である。実際、引き去る項は
+$\sum_i|\log|y_i|_v|$ 以下である。$y=z$ の項から出発して可算個の候補を一つずつ
+加えた有限最大の積分は \eqref{eq:logjac} により常に $0$ 以下。
+最初の項を引いて単調収束定理を使えば、$g_z$ はほとんど至る所有限かつ可積分で、
+積分は $0$ 以下である。
+
+一つの $v$ を固定し $g=g_z(v)$, $L=\cL_v^\circ\cap U$,
+$L'=\sum_{a\in E^\times}\cO_v\,\dlog a$ と書く。
+\eqref{eq:dlog-inter} から $L\subset L'$。
+上限の取り方と行列式の多重線形性から
+\[
+ |\det_b(\omega)|_v\le e^{g+\tau_v}\qquad(\omega_i\in L')
+\]
+である。また、生成元 $\dlog y_i$ 自身が全て $L$ に入る組には $e^g$ が使える。
+$\tau_v=0$ なら明らかであり、$\tau_v>0$ なら \eqref{eq:dlog-unit} を使う。
+
+ここで $L$ から取った組 $a=(a_i)$ で $|\det_b a|_v>e^g$ となったと仮定する。
+これは $U$ の基底なので、任意の $w\in L'$ を $\sum_i c_i a_i$ と書ける。
+Cramer の公式は
+\[
+ |c_i|_v\le\frac{e^{g+\tau_v}}{|\det_b a|_v}<e^{\tau_v}
+\]
+を与える。従って全ての $c_i\in\cO_v$ である。
+すると $L'=L$ となり、全ての生成元の組に鋭い上界 $e^g$ が使える。
+再び多重線形性を使えば $a$ にもその上界が使え、矛盾する。
+\end{proof}
+
+\step{なぜ一回の切断が必要か}
+もし最初の上界に $e^{s\tau_v}$ しかなければ、Cramer の公式から得られるのは
+$|c_i|_v<e^{s\tau_v}$ である。$s\ge2$ では整性が出ない。
+ここは、直線の積で同じ素数を合わせて一回だけ数える算術入力が効く場所である。
+
+\subsection{導分空間にノルムを入れる}\label{ss:polar-der}
+$T=\Der_{k_0}(M,M)$ と $\Omega=\Omega^1_{M/k_0}$ の対を $\langle D,\omega\rangle$ と書く。
+$\cL_v^\circ$ は $a\in A_v$ の $\dlog a$ が張る $\cO_v$ 加群で、$\tau_v>0$ なら単元、
+$\tau_v=0$ なら全ての非零元を $a$ に使う。
+\begin{equation}\label{eq:polar-norm}
+ p_v(D)=\sup_{\omega\in\cL_v^\circ}|\langle D,\omega\rangle|_v
+       =\sup_{a\in A_v}|D(a)/a|_v .
+\end{equation}
+第二の等号は超距離不等式による。従って $p_v(D)\le1$ が定理\ref{thm:slope}の $D\in B_v$ である。
+
+\begin{lem}\label{lem:polar-ball}
+\eqref{eq:polar-norm} はほとんど全ての $v$ で有限なノルムを定め、
+\eqref{eq:good}、\eqref{eq:strict}、\eqref{eq:regular} を満たす。
+\end{lem}
+\begin{proof}
+まず $a\in\cO_v$ なら $\dd a\in\cL_v^\circ$ である。単元なら
+$\dd a=a\,\dlog a$、非単元なら $1+a$ が単元なので $\dd a=\dd(1+a)$ を使う。
+
+超越基底 $x_1,\ldots,x_n$ を選ぶ。$g_x$ は \eqref{eq:detbound} で $z=x$ としたときの
+行列式の対数の上界である。$b_i=\dd x_i$ に対し
+\[
+ \alpha_i=\begin{cases}1&(|x_i|_v\le1),\\-x_i^{-2}&(|x_i|_v>1)\end{cases}
+ \quad\Longrightarrow\quad
+ \alpha_i b_i\in\cL_v^\circ,\qquad
+ |\alpha_i|_v\ge e^{-u(v)},\quad
+ u(v)=2\sum_i|\log|x_i|_v| .
+\]
+二番目は $\dd(x_i^{-1})$ を使った。
+従って $p_v(D)\ge e^{-u(v)}\max_i|Dx_i|_v$。
+他方 $\omega=\sum_i a_i b_i\in\cL_v^\circ$ について、
+$(\alpha_j b_j)_j$ の第 $i$ 列を $\omega$ に替えて \eqref{eq:detbound} を適用すると
+\[
+ |a_i|_v\prod_{j\ne i}|\alpha_j|_v\le e^{g_x(v)} .
+\]
+よって $p_v(D)\le e^{|g_x(v)|+nu(v)}\max_i|Dx_i|_v$ となる。
+可測性は \eqref{eq:polar-norm} の可算上限から従う。
+$n=0$ のときは零空間として扱う。
+
+非零の $D$ では $p_v(D)>0$ が値群の元の上限である。対数値群は $\R$ の部分群なので、
+離散ならこの上限は達成され、稠密なら上からいくらでも近づけられる。
+自明絶対値の場合も含め \eqref{eq:strict} を得る。
+$p_v(D)\le1$ なら最初の段落より $D(\cO_v)\subset\cO_v$ である。
+さらに $p_v(E)\le1$ なら $a\in A_v$ に対し
+\[
+   [D,E](a)/a =D(E(a)/a)-E(D(a)/a)\in\cO_v
+\]
+となるので \eqref{eq:regular} の二条件を満たす。
+\end{proof}
+
+\subsection{微分で切った商の次数と証明の完結}\label{ss:quot-det}
+$k_0$ 上代数的独立な $z=(z_1,\ldots,z_s)$ に対し $U=\sum_i M\,\dd z_i\subset\Omega$、
+$b=(\dd z_i)$ と置く。$g_z$ は $U\cap\cL_v^\circ$ 内の $s$ 本の $b$ に関する行列式に
+\eqref{eq:detbound} を与え、$\int g_z\,\dd\mu\le0$ を満たす。制限写像
+\[
+     \pi:T=\Omega^\vee\longrightarrow U^\vee,\qquad
+     \pi(D)=(Dz_i)_i
+\]
+を考える。$U^\vee$ に $T$ のノルム $p_v(D)=\sup_{\omega\in\cL_v^\circ}|\langle D,\omega\rangle|_v$
+からの商ノルム $\bar p_v$ を入れる。交わりの行列式からこの商の次数を求める。
+
+\begin{prop}\label{prop:quot-det}
+$b^\vee$ を $b$ の双対基底、$\bar p_{\det,v}$ を商ノルムの行列式ノルム \eqref{eq:detmetric} とする。このとき
+\[
+    \bar p_{\det,v}(b^\vee)\le e^{g_z(v)}
+        \quad\text{ほとんど全ての $v$ で},\qquad
+    \adeg(U^\vee,\bar p)\ge0 .
+\]
+\end{prop}
+\begin{proof}
+$s=\dim U>0$ としてよい。一つの $v$ と $c>1$ を固定する。
+$\cL_v^\circ$ から取る $\Omega$ の基底の行列式の絶対値を、一つの固定基底で測る。
+その上限は先の座標評価で有限、$\alpha_i b_i$ による全空間での構成から正である。
+上限の $1/c$ 倍を超える基底 $a_1,\ldots,a_n$ を選べば、Cramer の公式から
+$\cL_v^\circ$ の全ての元の各 $a$ 座標は絶対値が $c$ 以下となる。
+
+$U$ の基底 $b$ を $a$ で表示した $n\times s$ 行列のうち、絶対値最大の $s$ 行小行列を
+$R$ とする。$b$ の右から $R^{-1}$ を掛けて基底 $u$ に替えると、選んだ行は単位行列、
+他の行の成分は小行列式の比なので絶対値 $1$ 以下である。従って
+\[
+ u_i\in U\cap\cL_v^\circ,\qquad
+ u_i^\vee=\pi(a_{j_i}^\vee),\qquad
+ \bar p_v(u_i^\vee)\le p_v(a_{j_i}^\vee)\le c .
+\]
+$j_i$ は選んだ行の番号である。双対化は基底変換を逆転させるので
+$\det_{u^\vee}(b^\vee)=\det_b u$。よって
+\[
+ \bar p_{\det,v}(b^\vee)
+ \le |\det_b u|_v\prod_i\bar p_v(u_i^\vee)
+ \le e^{g_z(v)}c^s
+\]
+となり、$c\downarrow1$ とすればよい。負の対数を積分して
+$\adeg(U^\vee,\bar p)\ge-\int g_z\ge0$。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:slope}の証明]
+$\ker\pi$ は $z_i$ を全て殺す導分の空間である。命題\ref{prop:quot-det} により
+$T/\ker\pi\simeq U^\vee$ の次数が非負なので \eqref{eq:degfirst} が成り立つ。
+補題\ref{lem:polar-ball} と系\ref{cor:transfer} より $\mumin(T)\ge0$、すなわち $T$ の全ての商の次数は非負である。
+$T$ の単位球 $B_v$ 上で絶対値が $e^{g(v)}$ 以下の非零多重線形形式 $t$ に戻る。
+\eqref{eq:strict} で単位球上の評価を \eqref{eq:multislope} の仮定に移す。定理\ref{thm:multislope} を
+全ての引数で $E_i=T,\ r_i=0$ として使えば $0\le\int g\,\dd\mu$ を得る。
+\end{proof}
+
+\step{論理の順序を確認する}
+Wronskian の評価に使った定理\ref{thm:multislope}は、各引数の商の傾きが
+\emph{既に分かっている}ときの線形代数の命題である。
+それをまず正傾き部分 $P$ に使い、第一積分を得た後で $T$ 全体に使った。
+次節では新たな変数を体に入れてから、定理\ref{thm:slope}を一つの余接方向に適用する。
+
+\subsection{射影直線で次数と切断を検算する}\label{ss:polar-example}
+\begin{ex}[いつ接空間の次数が負に転じるか]\label{ex:p1-degree}
+$M=\Q(t)$ とし、$\PP^1_\Q$ の閉点 $v$ に絶対値 $e^{-\ord_v(\cdot)}$ と
+質量 $[\kappa(v):\Q]$ を置く。
+有限個の有理点の集合 $D$ をとり、$v\in D$ で $\tau_v=0$、他で $\tau_v=1$ とする。
+
+\step{局所環での計算}
+$\cL_v^\circ$ は $D$ 上なら全ての非零元、他では単元の対数微分で生成される。
+局所パラメータを $u$ とする。単元の対数微分は正則で、$\dd u=(1+u)\,\dlog(1+u)$ もその整係数結合である。
+非単元も許せば $u$ の冪から $\dd u/u$ が加わる。従って
+\[
+   \cL_v^\circ=
+      \begin{cases}
+        \cO_v\,\dd u/u& v\in D,\\
+        \cO_v\,\dd u  & v\notin D .
+      \end{cases}
+\]
+これは $\Omega^1_{\PP^1}(\log D)$ の茎である。有限点では $u=P(t)$ を既約多項式とすれば $P'(t)$ は単元、
+無限遠では $u=1/t$ で $\dd u=-t^{-2}\dd t$。従って $\partial_t=\dd/\dd t$ のノルムと次数は
+\[
+ \log p_v(\partial_t)=\one_{v\in D}-2\one_{v=\infty},\qquad
+ \adeg T=-\sum_v[\kappa(v):\Q]\log p_v(\partial_t)=2-\#D .
+\]
+対数接束 $T_{\PP^1}(-D)$ の通常の次数がそのまま出た。
+
+\step{仮定の方も確かめる}
+$y\in M^\times$ が非定数なら、対数微分は非単元の場所でも高々単純極である。従って
+\[
+ \log|(\partial_t y)/y|_v-\tau_v\one_{|y|_v\ne1}
+       \ \le\ \one_{v\in D}-2\one_{v=\infty}.
+\]
+有限最大を取っても右辺は同じである。一変数の部分体の微分の基底は
+$M$ 上で $g\,\dd t$ と書けるから、基底変更分は積公式で消える。
+よって $\#D\le2$ なら \eqref{eq:logjac} が全ての純超越部分体で成立する。
+
+一方 $D=\{0,1,\infty\}$ で基底 $\dd t$ に対して $y=t,t-1$ を試す。
+係数は $1/t,1/(t-1)$ で、左辺の最大は $0,1$ で各 $1$、無限遠で $-1$、他で $0$。
+別々に積分すると各 $0$ だが、先に最大を取ると積分は $1$ となり \eqref{eq:logjac} が破れる。
+\end{ex}
+
+\subsection{曲面で第一積分の役割を確かめる}\label{ss:surface-example}
+二次のヤコビアンの不等式が成立しても、一次元の商が負の次数を持つ例を作ろう。
+\[
+ X=\PP^1_s\times\PP^1_t,\qquad
+ D=\PP^1_s\times\{0,1,\infty\},\qquad M=\Q(s,t)
+\]
+とする。素因子 $v$ に $|a|_v=e^{-\ord_v a}$ と質量 $\mu_v=\deg_{\cO(1,1)}v$ を置く。
+積公式は主因子との交点数が零であることによる。$D$ 上で $\tau_v=0$、他で $\tau_v=1$ とする。
+
+\step{どの方向が正になるか}
+$S_\infty=(s=\infty)$、$T_\infty=(t=\infty)$ とし、$a_v=-2\one_{v=S_\infty}$、
+$b_v=\one_{v\subset D}-2\one_{v=T_\infty}$ と置く。
+$\cL_v^\circ$ は $\Omega_X^1(\log D)$ の $v$ の生成点での茎である。単元の対数微分で正則微分を生成でき、
+$D$ 上だけ局所方程式の対数微分が加わる。有限の座標開集合では $\dd s,\dd t$ が基底であり、
+無限遠は例\ref{ex:p1-degree} と同じ計算から
+\[
+ p_v(f\partial_s+g\partial_t)=\max\{e^{a_v}|f|_v,e^{b_v}|g|_v\}.
+\]
+$S_\infty$ と $D$ の三成分の質量はいずれも $1$ だから
+\[
+  \adeg(M\partial_s)=2,\qquad
+  \adeg(M\partial_t)=-1,\qquad
+  \adeg T=1 .
+\]
+$M\partial_s$ と異なる任意の直線は、第二成分への射影で $M\partial_t$ に
+ノルムを増やさずに同型に写る。従ってその次数は $-1$ 以下。
+正傾き部分は $P=M\partial_s$ で、その葉は $t$ 一定のファイバーである。
+
+\step{二次の試験だけでは何が見えないか}
+$y,z\in M^\times$ の対数微分の外積を $J\,\dd s\wedge\dd t$ と書き、$J\ne0$ とする。
+一つの素因子の局所方程式を $\pi$ とすると、両方に極があっても
+$\dlog\pi\wedge\dlog\pi=0$ なので、外積の極は高々一位である。従って
+\[
+ \log|J|_v-\tau_v\one_{\{|y|_v\ne1\text{ または }|z|_v\ne1\}}\le a_v+b_v .
+\]
+右辺は正則な最高次微分を $\dd s\wedge\dd t$ で表示したときの上界に、
+$D$ 上でだけ単純極を許した値である。二次元のどの純超越部分体で有限最大を取っても、
+基底変更分は積公式で消え、積分は $-1$ 以下になる。
+
+\step{第一積分の体ではどうなるか}
+$P=M\partial_s$ の第一積分の体は $\Q(t)$ である。そこで基底 $\dd t$ に対し $t,t-1$ を試すと、
+例\ref{ex:p1-degree} と同じく積分は $1$ となる。これが $\adeg(T/P)=-1$ に対応する。
+一般の $P$ でも商の次元だけ独立な第一積分があることを保証するのが定理\ref{thm:wr-first} である。

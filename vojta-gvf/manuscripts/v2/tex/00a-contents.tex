@@ -1,0 +1,59 @@
+\markboth{目次}{}
+\begingroup
+\newcommand{\tocentry}[1]{%
+  \noindent\makebox[1.55cm][l]{\gtfamily\bfseries\color{ink}\ref{sec:#1}}%
+  \nameref{sec:#1}\nobreak\ \textcolor{linecol}{\dotfill}\nobreak\hspace{2mm}%
+  \makebox[8mm][r]{\pageref{sec:#1}}\par}
+\newcommand{\tocband}[2]{\par\vspace{8pt}%
+  \noindent{\gtfamily\bfseries\color{ink}#1}\hfill{\small\gtfamily\color{slate}#2}\par
+  \nobreak\vspace{-5pt}\noindent{\color{linecol}\rule{\linewidth}{.55pt}}\par
+  \nobreak\vspace{-3pt}}
+\noindent{\Large\gtfamily\bfseries\color{ink}目次}\hfill
+{\small\color{slate}\hyperref[sec:notation]{記号表\enspace\pageref*{sec:notation}}\quad ／\quad
+\hyperlink{guide-text}{三標点の例}\quad ／\quad \hyperlink{guide2-text}{短い基底を探す理由}}\par
+\small
+\setlength{\parskip}{2pt}
+\tocband{本文\quad 主定理への道}{証明の中心は第 6 節から第 8 節}
+\tocentry{limit}
+\tocentry{measure}
+\tocentry{marked}
+\tocentry{charts}
+\tocentry{rat}
+\tocentry{slopes}
+\tocentry{vectors}
+\tocentry{lift}
+\tocentry{finish}
+\tocband{補篇\quad 同時計数を支える算術}{\hyperref[sec:supp-notation]{補篇の記号表\enspace\pageref*{sec:supp-notation}}}
+\tocentry{finite}
+\tocentry{witt}
+\tocentry{vanish}
+\tocentry{digits}
+\tocentry{probes}
+\tocentry{transport}
+\tocentry{tensors}
+\tocentry{errors}
+\tocband{付録\quad 補助定理と証明の範囲}{第 6 節の詳しい補足は G と H}
+\tocentry{polar}
+\tocentry{convex}
+\tocentry{finitetest}
+\tocentry{spectrum}
+\tocentry{square}
+\tocentry{prices}
+\tocentry{isometry}
+\tocentry{invariant}
+\tocentry{marked-return}
+\tocentry{audit}
+\smallskip
+\noindent\hyperref[sec:bib]{文献と使用箇所}\ \textcolor{linecol}{\dotfill}\hspace{2mm}%
+\makebox[8mm][r]{\pageref{sec:bib}}\par
+\tocband{第 6--8 節を読み返すときに}{各項目は本文へのリンク}
+\newcommand{\pick}[2]{\hyperref[ss:#1]{#2\kern.35em{\scriptsize p.\,\pageref*{ss:#1}}}}
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+\textcolor{ink}{\textbf{6}} &
+\pick{positive}{正傾き部分} & \pick{wronskian}{Wronskian} & \pick{polar-example}{直線} ／ \pick{surface-example}{曲面での計算}\\
+\textcolor{ink}{\textbf{7}} &
+\pick{cancel}{留数の相殺} & \pick{dual}{双対格子} & \pick{lattice-example}{二素数での計算}\\
+\textcolor{ink}{\textbf{8}} &
+\pick{tame}{分岐と対数微分} & \pick{relation}{合同の証明} & \pick{geom-euler}{短い接基底}
+\end{tabular*}
+\endgroup

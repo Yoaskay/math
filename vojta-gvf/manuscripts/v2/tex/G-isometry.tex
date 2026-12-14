@@ -1,0 +1,117 @@
+\subj{対数微分の整係数消去}\label{sec:isometry}
+\notn{$k_0\subset K$ を標数零の体の拡大、$R$ を $k_0$ を含む $K$ の付値環とする。
+$|\cdot|$ は乗法的な順序群に値を取ってよい。「整」とは $R$ に入ることである。
+$\dlog x=\dd x/x\in\Omega^1_{K/k_0}$ とし、ここでは $\dlog 0=0$ とおく。}
+\subsection{微分にもう一つの成分を付ける}
+全ての正整数が $R^\times$ に入ることが重要である。
+
+$R$ 加群 $B$ と写像 $\ell:K\to B$ が
+\begin{align}
+ \ell(0)&=0,\qquad \ell(xy)=\ell(x)+\ell(y)\quad(x,y\ne0),\notag\\
+ (x+y)\ell(x+y)&=x\ell(x)+y\ell(y)\qquad(x,y\in R)\label{eq:log-symbol}
+\end{align}
+を満たすとする。例えば $\ell(x)=\dlog x$ はそうである。
+また、剰余体 $\kappa$ への加法的な位数写像
+$\nu:K^\times/R^\times\to(\kappa,+)$ があれば
+$\ell(x)=(\dlog x,\nu(x))$ も使える。零での第二成分は零と約束する。
+実際、$x\in R$ なら単元の場合は $\nu(x)=0$、非単元の場合は $\bar x=0$ なので
+$x\nu(x)=0$ である。$B$ に捩れがあってもよい。
+
+\begin{lem}[消去]\label{lem:eliminate-symbol}
+$K$ は代数閉とし、$R$ 線形写像 $\phi:B\to\Omega^1_{K/k_0}$ が
+$\phi(\ell(x))=\dlog x$ を満たすとする。中間体 $E$ を固定し、
+$S_E=\sum_{a\in E}R\,\ell(a)$、$U_E=\sum_{a\in E}K\,\dlog a$ と書く。
+\[
+           m\in S_K,\quad \phi(m)\in U_E\quad\Longrightarrow\quad m\in S_E.
+\]
+\end{lem}
+
+\subsection{代数元の消去}
+$K$ は代数閉とし、$S_E$ は $\ell(E)$ が張る $R$ 加群とする。
+まず $x$ が $E$ 上代数的なら $\ell(x)\in S_E$ を次数の帰納法で示す。
+$x\ne0$ とし、$F$ を最小多項式とする。$0$ および $F'$ の全ての根の中で
+$|x-y|$ が最小になる $y$ を選ぶ。$F$ は分離的なので
+\[
+ r=x-y\ne0,\quad |r|\le|x|,\quad |y|\le|x|,\quad
+ P(T)=F(y+T)=\sum c_iT^i,\quad P'(r)\ne0 .
+\]
+$P'$ の任意の根 $z$ について $|r|\le|r-z|$ であり、従って
+$|z|\le|r-z|$。$P'$ を一次因子の積に書き、係数を展開すると
+\[
+ |i c_i r^{i-1}|\le |P'(r)|\quad(i\ge1).
+\]
+実際、各因子に対応して $r$ か $-z$ のいずれを取っても $|r-z|$ で抑えられる。
+そこで $t=rP'(r)$, $a_i=c_i r^i/t$ とすれば
+\[
+        a_i\in R,\qquad \sum_i a_i=0,\qquad \sum_i i a_i=1 .
+\]
+最初の主張で $i>0$ なら $|i|=1$ を、$i=0$ なら和が零であることを使った。
+
+固定した $t\ne0$ に対し $a\mapsto a\ell(at)=a\ell(a)+a\ell(t)$ は $R$ 上で加法的。
+従って零でない係数の添字について和を取れば
+\[
+   0=\sum_i a_i\ell(c_i r^i)
+    =\sum_i a_i\ell(c_i)+\ell(r).
+\]
+$y=0$ または $[E(y):E]<[E(x):E]$ であるから、$c_i\in E(y)$ と $y$ には
+次数の帰納法が使える。これで $\ell(r)\in S_E$。
+同じ加法性を $t=x$、$a=y/x,r/x$ に使って
+\[
+                    \ell(x)=\frac{y}{x}\ell(y)+\frac{r}{x}\ell(r)\in S_E
+\]
+となる。$B$ の元を $R$ の非単元で割る操作は行っていない。
+
+\subsection{超越元を一つずつ消す}
+$U_E$ は $\dlog E^\times$ の $K$ 線形包で、$\phi$ は $\ell$ を $\dlog$ に移す。
+$x$ が $E$ 上超越的とする。$E(x)$ の元の分子・分母を一次因子に分解すれば、
+$S_{E(x)}$ の一つの元は、$S_E$ の元と有限個の $\ell(x-y)$ の整係数結合の和になる。
+$y$ は $E$ 上代数的である。その中で $|x-y|$ が最小の $y$ を選ぶと、他の $z$ について
+\[
+  \ell(x-z)=\frac{x-y}{x-z}\ell(x-y)+\frac{y-z}{x-z}\ell(y-z).
+\]
+$z=y$ なら式は自明である。$z\ne y$ なら二つの係数の整性は
+$|x-y|\le|x-z|$ と強三角不等式から従い、$\ell(y-z)\in S_E$ は既に示した。
+従って $m=m_0+c\ell(x-y)$, $m_0\in S_E,\ c\in R$ と書ける。
+$\phi(m)\in U_E$ なら $c\,\dlog(x-y)\in U_E$。
+$E$ を殺し $x$ を $1$ に送る導分を $K$ へ延長して評価すると、$y$ は代数的だから
+$c/(x-y)=0$。従って $c=0$ である。
+$m$ の表示に現れる有限個の元を $E$ に添加し、添加した順を逆にたどって一つずつ元を消去すれば補題\ref{lem:eliminate-symbol}の証明となる。
+
+\subsection{基礎体へ戻る}\label{ss:iso-down}
+\begin{proof}[補題\ref{lem:dlog-restrict}の証明]
+$k_0\subset E\subset M$ とし、$\cO_v$ は $k_0$ を含む $M$ の付値環とする。
+付値を $M$ の代数閉包 $K$ に延長し、対応する付値環を $R$ とする。
+標数零なので $K\otimes_M\Omega^1_{M/k_0}\to\Omega^1_{K/k_0}$ は同型である。
+$\ell=\dlog$、$\phi=\id$ とした消去により、\eqref{eq:dlog-inter} の左辺の元は
+$K$ に移した後、有限個の $\dlog a_j$（$a_j\in E^\times$）の $R$ 線形結合となる。
+これを $M$ 上の整係数結合に戻せばよい。
+
+有限個の列ベクトル $\dlog a_j$ が張る空間で座標を取り、それらの中から絶対値最大の
+非零行列式を与える基底を選ぶ。Cramer の公式で全ての列はその基底の
+$\cO_v$ 線形結合である。目標の元のその基底に関する座標は $R$ に属し、
+一方で $M$ に属するから $R\cap M=\cO_v$ に属する。
+全ての列が零なら主張は自明である。これで \eqref{eq:dlog-inter} を得た。
+
+次に $a\in M^\times$ が $|a|_v\ne1$ を満たすとする。$K^\times/R^\times$ は順序群で、捩れを持たない。
+$\Q$ をテンソルし、$a$ の類を $1$ に送る $\Q$ 線形汎関数を取る。
+値を $\Q\subset\kappa(R)$ に入れたものを $\nu$ とする。
+$\ell(x)=(\dlog x,\nu(x))$ とし、第一射影を $\phi$ に使う。
+もし $\dlog a=\sum b_j\,\dlog u_j$（$b_j\in\cO_v,\ |u_j|_v=1$）なら、
+$\ell(a)-\sum b_j\ell(u_j)$ の第一成分は零、第二成分は $1$ である。
+消去を部分体 $k_0$ について使えばこの元は $S_{k_0}$ に属するはずだが、
+$k_0^\times\subset R^\times$ なので $S_{k_0}=0$ である。これが \eqref{eq:dlog-unit} である。
+\end{proof}
+
+\begin{cor}[整な関係式を他の加群に移す]\label{cor:log-symbol}
+$K$ が代数閉で、$\ell_0:K\to B_0$ が \eqref{eq:log-symbol} を満たし $k_0$ 上で零ならば、
+$b_i\in R$ に対し
+\[
+      \sum_i b_i\dlog x_i=0\quad\Longrightarrow\quad
+      \sum_i b_i\ell_0(x_i)=0 .
+\]
+\end{cor}
+\begin{proof}
+$\ell=(\dlog,\ell_0)$ として補題\ref{lem:eliminate-symbol}を $E=k_0$ に適用する。
+\end{proof}
+\Sect{sec:lift} では $B_0$ は一般に冪零元を含む環である。
+整係数のまま消去した理由はここにある。

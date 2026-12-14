@@ -1,0 +1,337 @@
+\subj{動く余接直線と有理数上の短い基底}\label{sec:vectors}
+\notn{尺度を $H=H_\nu\to\infty$ とし、$L$ は高さ $\Ow(H)$ の有理数列の体、
+$M\subset L$ は $\Q$ 上有限生成、$n=\dim_M\Omega^1_{M/\Q}$ とする。
+$w$ は $\Q$ の場所、$p$ は素数で、$\ord_p p=1$。列については超フィルター $\omega$ に沿って考える。}
+\subsection{短い基底に何を要求するか}\label{ss:rational-lattice}
+最後に行列式を取るとき、$n$ 本のベクトルがそれぞれ勝手に $p$ を分母に持つと
+$p^n$ が分母に出る。そこであらかじめ、一つの $p$ に対して許す向きを一つに限る。
+例えば $n=2$ で、$u_i,\theta$ が $p$ で整なベクトル、$c_i$ が整数であり、
+\[
+        v_1=u_1+c_1\theta/p,\qquad v_2=u_2+c_2\theta/p
+\]
+ならば $p^{-2}$ の係数は $c_1c_2\,\theta\wedge\theta=0$ である。
+この制約を全ての素数で同時に守りながら、無限素点での大きさを $\exp(o(H))$ にしたい。
+視点を双対に移すと、短い基底の存在は余接直線の高さに対する上界に帰着する。
+
+\step{固定された体と有限個の枠}
+$\Omega^1_{M/\Q}$ の基底 $B=(\beta_1,\ldots,\beta_n)$ と、有限個の対数微分の基底
+\[
+  B_j=(\dlog x_{j1},\ldots,\dlog x_{jn}),\qquad
+  x_{ji}\in M^\times,\quad j\in J\ne\varnothing
+\]
+を固定する。これらの $x_{ji}$ を有理数列 $X_{ji,\nu}$ で表す。
+$B_j=B C_j$ と書く。基底を横一列、係数を縦一列とし
+$P_j=C_j^{-1}$ とおく。各 $\nu$ で $C_j,P_j$ の成分の代表を取る。
+有限個の等式しか必要ないので、ほとんど全ての $\nu$ でそれらは互いに逆で、
+全ての $X_{ji,\nu}\ne0$ としてよい。ここからしばらく $\nu$ を省く。
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & 基底 $B$ の座標 & 枠 $B_j$ の座標\\ \midrule
+余接ベクトル & $r$ & $q_j=P_jr$\\
+接ベクトル & $v$ & $z_j=C_j^t v$\\
+ペアリング & $r^t v$ & $q_j^t z_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+ここでの行列は関数体で微分を計算した後に特殊化したものである。
+有理数 $X_{ji,\nu}$ を $\Q$ 上で微分すれば零になってしまう。
+
+$s:M_\Q\to J$ は各場所 $w$ で使う枠を選ぶ写像で、$j_*=s(\infty)$ とする。
+実空間で測る接ベクトルを $z=z_{j_*}$ とすると、
+\begin{equation}\label{eq:change-z}
+ z_j=A_j z,\quad A_j=(P_{j_*}C_j)^t,\qquad
+ q_j=A_j^{-t}q_{j_*},\qquad
+ \theta_p=(\ord_p X_{s(p)i})_{i=1}^n\in\Z^n .
+\end{equation}
+$A^{-t}$ は $(A^{-1})^t$ を表す。$\theta_p$ は符号込みの位数であり、極は負になる。
+次節で、このベクトルが分岐する場所でどのように変わるかを見る。
+
+\begin{thm}[有理数上の短い基底]\label{thm:short-rat}
+有限な素数集合 $S$ と $\eta>0$ を固定する。ほとんど全ての $\nu$ で、
+場所ごとの任意の選択 $s$ に対し、$\Q^n$ の基底 $z^{(1)},\ldots,z^{(n)}$ で
+\begin{align}
+ \|z^{(i)}\|_\infty&\le e^{\eta H_\nu},\notag\\
+ A_{s(p)}z^{(i)}&\in\Z_p^n &&(p\in S),\notag\\
+ A_{s(p)}z^{(i)}&\in \Z_p^n+\frac{c_{i,p}}{p}\theta_p
+                  \quad\text{となる $c_{i,p}\in\Z$ がある} &&(p\notin S)
+ \label{eq:short-rat}
+\end{align}
+ものが存在する。$\|\ \|_\infty$ は最大ノルムである。
+\end{thm}
+ここでは格子の $\Z$ 基底まで求めていない。$n=0$ のときは空の基底を取って終わりなので、
+以下 $n>0$ とする。
+
+\subsection{どの素数が余接直線に見えるか}\label{ss:detect}
+一つの $\nu$ と枠の選択 $s$ を固定し、余接ベクトル $0\ne r\in\Q^n$ を
+枠 $B_j$ で $q_j=P_jr$ と表す。有限素点 $p$ では $j=s(p)$、
+$\theta_p=(\ord_p X_{ji,\nu})_i$、$\|q_j\|_p=\max_i|q_{ji}|_p$ と書く。
+\begin{defn}[検出と高さ]\label{def:detect}
+$p$ を検出するとは
+\begin{equation}\label{eq:detect}
+              |q_j^t\theta_p|_p=\|q_j\|_p
+\end{equation}
+が成立することとする。$q_j$ を $\Z_p$ 上原始的にしてから $\theta_p$ と対にした値が
+$\F_p$ で非零という意味である。選択 $s$ の下で
+\[
+ \delta_s(r)=-\sum_w\log\|q_{s(w)}\|_w,\qquad
+ N_s(r)=\sum_{p\text{ を検出}}\log p
+\]
+と置く。有限個の枠しかないため、どちらの和も有限台である。
+積公式から両者は $r$ を有理数倍しても変わらない。
+\end{defn}
+
+\begin{ex}[留数の相殺]\label{ex:residue}
+ある枠で $X_1=p u$, $X_2=p v$、$u,v\in\Z_p^\times$ なら $\theta_p=(1,1)^t$。
+$\dlog x_1-\dlog x_2$ は $p$ を検出しない。
+一方 $\dlog x_1$ は検出する。前者を
+$\dlog x_1+(p-1)\dlog x_2$ に替えても対は $p$ となり、やはり検出しない。
+必要なのは係数の和が有理数として零になることより弱い合同条件である。
+\end{ex}
+
+\begin{prop}[動く余接直線の一様評価]\label{prop:line}
+任意の $\eta>0$ に対し
+\begin{equation}\label{eq:moving-line}
+  \text{ほとんど全ての $\nu$ で}\quad
+  \forall s\ \ \forall r\in\Q^n\setminus\{0\},\qquad
+             \delta_s(r)\le N_s(r)+\eta H_\nu .
+\end{equation}
+\end{prop}
+$\nu$ を選んだ後で、場所ごとの枠と余接方向の両方を選んでよい。
+成分の高さの条件を $r$ に課していないことが、未知の双対格子の短いベクトルを
+後から代入するために必要である。
+
+\subsection{動く係数を体に入れる}\label{ss:normalize-line}
+\begin{proof}[命題\ref{prop:line}の証明、前半]
+$\delta_s(r)$ は選んだ枠での負の対数ノルムの和、$N_s(r)$ は検出した素数の対数和である。
+ある $\eta>0$ で結論が破れると仮定し、ほとんど全ての $\nu$ で反例 $s,r$ を一組ずつ選ぶ。
+$r=C_jq_j$ だから有限素点で $\|r\|_w\le\|C_j\|_w\|q_j\|_w$、
+無限素点では右辺に $n$ を掛けた評価がある。行列のノルムは成分の最大値である。
+従って各 $w$ で $j=s(w)$ と取り
+\begin{equation}\label{eq:line-height}
+ h([r])+\delta_s(r)\le
+         h\bigl([1:(C_{j,ab})_{j,a,b}]\bigr)+\log n=\Ow(H).
+\end{equation}
+反例では $\delta_s(r)>0$。従って $h([r])=\Ow(H)$ である。
+有限個の成分の中から、ほとんど全ての $\nu$ で非零となる同じ番号を選び、
+その成分を $1$ にする。すると $r$ の全成分、従って全ての $q_j$ の成分が
+高さ $\Ow(H)$ の列の体 $L$ に入る。これは各場所での原始化とは別の大域的な正規化である。
+
+\step{一段を実現する整数列}
+$X_{ji,\nu}$ は枠 $B_j$ の $\dlog x_{ji}$ に現れる $x_{ji}$ の代表である。各 $\nu$ で
+\begin{equation}\label{eq:marker}
+ t_\nu=\prod_{\exists j,i:\,|X_{ji,\nu}|_p\ne1}p,\qquad
+ \log t_\nu\le 2\sum_{j,i}h(1,X_{ji,\nu})=\Ow(H).
+\end{equation}
+と置く。分子と分母の素因子を一度ずつ掛けたので $\ord_p t_\nu$ は $0$ か $1$ である。
+$t=[t_\nu]$ と $r,q_j$ の成分を $M$ に添加し、
+$M'\subset L$ を得る。$M'/\Q$ はなお有限生成である。
+$\Omega^1_{M'/\Q}$ において
+\begin{equation}\label{eq:one-form}
+           \alpha=\sum_i r_i\beta_i=\sum_i q_{ji}\,\dlog x_{ji}
+                   \qquad(\text{全ての }j)
+\end{equation}
+は一つの非零の微分形式である。
+実際、標数零なので $M'\otimes_M\Omega^1_{M/\Q}\to\Omega^1_{M'/\Q}$ は単射である。
+拡大が超越的でもこの単射が使える。
+\end{proof}
+
+\subsection{一つの極と留数の打ち消し}\label{ss:cancel}
+\begin{proof}[命題\ref{prop:line}の証明、後半]
+$r$ は動く余接ベクトル、$q_j=P_jr$ は枠 $B_j$ での座標、$t$ は \eqref{eq:marker} の素数の積である。
+$M'=M(t,r,q_j:j\in J)$、$\alpha=\sum_iq_{ji}\,\dlog x_{ji}$ とした。
+$M'$ に対し \Sect{sec:measure} の測度を作る。各項の場所 $w$ で選ばれた枠 $j=s(w)$ について
+\[
+  a_{\nu,w}=\log\|q_{j,\nu}\|_w,\qquad
+  c_{\nu,w}=
+   \begin{cases}
+   \log p & (w=p,\ \text{\eqref{eq:detect} が成立}),\\
+   0 & (\text{それ以外})
+   \end{cases}
+\]
+を \eqref{eq:density} のリストに入れる。検出とは $\theta_p=(\ord_p X_{ji,\nu})_i$ に対し
+$|q_j^t\theta_p|_p=\|q_j\|_p$ となることである。
+第一の関数は有限個の非零成分についての
+$\big|\log|q_{ji,\nu}|_w\big|$ の和で絶対値を抑えられる。第二の関数は有限素点で
+$-\log|t_\nu|_p$ 以下である。
+$s_{\nu,w}$ は \eqref{eq:envelope} の規格化の分母で、枠の選択 $s(w)$ とは別である。
+二つの関数を
+それぞれ $s_{\nu,w}$ で割った極限を $a(\xi),c(\xi)$ とする。すると
+\begin{equation}\label{eq:line-integral}
+ \limw\frac{N_s(r)-\delta_s(r)}{H_\nu}
+                  =\int_{X_\omega}(a+c)\,\dd\mu .
+\end{equation}
+
+一つの $\xi$ で考える。有限集合 $J$ の中に $\xi$ が選ぶただ一つの $j$ があり、
+$|\ |_\xi$ を $|\ |$ と書くと $a(\xi)=\log\|q_j\|$ となる。
+$\tau=\tau_\xi$ は \Sect{ss:logjac} の切断幅（$\gamma(\xi)$ が無限大なら零）である。
+$B_\xi$ は $M'$ の $\Q$ 導分 $D$ のうち、全ての単元 $u$ について
+$|Du/u|\le1$ を満たすものの集合で、$\tau=0$ なら全ての $u\ne0$ を試す。
+従って $\tau=0$ または全ての $|x_{ji}|=1$ の場合、$D\in B_\xi$ なら
+$|\alpha(D)|\le\|q_j\|$ である。
+
+\step{正の一段では整数が安定する}
+残りの場合は $\tau>0$ かつある $|x_{ji}|\ne1$ である。
+従って $\xi$ に沿って有限素点 $p$ が選ばれ、$\log p/s_{\nu,p}\to\tau$。
+\[
+  \ord_p X_{ji,\nu}
+   =-\frac{\log|X_{ji,\nu}|_p/s_{\nu,p}}{\log p/s_{\nu,p}}
+\]
+は有限な極限を持つ整数なので、$\xi$ に沿って一つの整数 $n_i$ に一致する。
+いずれかが非零なので、分子・分母の素因子を一度ずつ掛けた $t_\nu$ は $p$ で位数 $1$ を持ち、
+$|t|=e^{-\tau}$ となる。そこで $u_i=x_{ji}/t^{n_i}$ とおけば $|u_i|=1$。
+これが全ての分母を同じ方向にまとめる工夫である。
+\begin{equation}\label{eq:cancel-one}
+     \alpha(D)=
+      \sum_i q_{ji}\frac{Du_i}{u_i}
+        +\underbrace{\left(\sum_i n_i q_{ji}\right)}_{R}
+           \frac{Dt}{t}.
+\end{equation}
+$D\in B_\xi$ なら、第一項の絶対値は $\|q_j\|$ 以下である。
+補題\ref{lem:polar-ball}の整性から $|Dt|\le1$、また $|R|\le\|q_j\|$。
+ここで二つの場合に分ける。
+\begin{description}[leftmargin=1em,style=nextline,font=\gtfamily\color{ink}]
+ \item[$|R|<\|q_j\|$ の場合]
+ $R=0$ なら第二項は消える。そうでなければ絶対値最大の $q_{ji}$ で割り、
+ 値群の一段を使えば $|R|\le e^{-\tau}\|q_j\|$。
+ $1/t$ の絶対値はちょうど $e^\tau$ なので、第二項も $\|q_j\|$ 以下である。
+ \item[$|R|=\|q_j\|$ の場合]
+ $\log|\sum_i n_i q_{ji,\nu}|_p-\log\|q_{j,\nu}\|_p$ は
+ $\log p$ の整数倍である。$s_{\nu,p}$ で割った極限が $0$ で、一段の極限は正。
+ 従って整数倍の係数は $\xi$ に沿って零である。すなわち \eqref{eq:detect} が
+ 実際に成立し $c(\xi)=\tau$。第二項は $e^{c(\xi)}\|q_j\|$ 以下である。
+\end{description}
+両方を合わせ $|\alpha(D)|\le\exp(a(\xi)+c(\xi))$ である。
+$M'$ 上で \eqref{eq:logjac} が使える。定理\ref{thm:slope}を一次形式 $\alpha$ に適用すれば、
+\eqref{eq:line-integral} の右辺は非負となる。反例では左辺が $-\eta$ 以下になり矛盾する。
+\end{proof}
+
+$M$ から $M'$ に拡げた後でヤコビアン評価を使った。これが \eqref{eq:logjac} で
+純超越部分体を $M$ 内に限定しなかった理由である。
+
+\subsection{有理数の格子とその双対}\label{ss:dual}
+\notn[座標の確認]{添字 $\nu$、枠の選択 $s$ を固定する。$z$ は無限素点の枠 $j_*=s(\infty)$
+での接座標で、枠 $j$ では $A_jz$ となる。$\theta_p=(\ord_p X_{s(p)i,\nu})_i$ とする。}
+例外素数の処理を後に回し、
+\begin{equation}\label{eq:rational-lattice}
+ \Lambda=\{z\in\Q^n:\ A_{s(p)}z\in\Lambda_p^0\ (\forall p)\},\qquad
+ \Lambda_p^0=\Z_p^n+\Z_p\frac{\theta_p}{p}.
+\end{equation}
+と置く。$\theta_p\in\Z^n$ なので最後の $\Z_p$ 係数は $p$ を法とする整数で代表できる。
+有限個の行列とその逆行列はほとんど全ての $p$ で整で、$\theta_p=0$ も
+ほとんど全ての $p$ で成り立つ。この「ほとんど全て」は固定した $\nu$ での余有限性である。
+従ってある正整数 $a$ に対して
+$a\Z^n\subset\Lambda\subset a^{-1}\Z^n$。$a$ の大きさの一様性は要らない。
+
+$\Lambda^\vee=\{y\in\R^n:y^tz\in\Z\ (\forall z\in\Lambda)\}$ とする。
+$a\Z^n\subset\Lambda$ から $y$ は有理ベクトルである。
+$y=q_{j_*}$、すなわち $r=C_{j_*}y$、他の枠では $q_j=A_j^{-t}y$ とおくと
+\begin{equation}\label{eq:dual-test}
+ q_{s(p)}\in\Z_p^n,\qquad
+              q_{s(p)}^t\theta_p\in p\Z_p
+\end{equation}
+である。実際、その場所だけで $A_{s(p)}z$ に標準基底と $\theta_p/p$ をそれぞれ代入したい。
+これらは有理ベクトルである。ほかの場所で必要な有限個の分母は $p$ と互いに素な
+一つの整数を掛けて払える。この倍数を $\Lambda^\vee$ の定義に入れれば、その整数は
+$p$ で単元なので所望の二条件が出る。逆に各 $p$ で二条件が成り立てば全ての場所で
+ペアリングが整となり、$y\in\Lambda^\vee$ である。
+
+$y\ne0$ とする。$\delta_s(r)=-\sum_w\log\|q_{s(w)}\|_w$、
+$N_s(r)=\sum_{p\text{ を検出}}\log p$ に戻る。検出された $p$ では \eqref{eq:detect} と \eqref{eq:dual-test} から
+$\|q_{s(p)}\|_p\le p^{-1}$、他では $\le1$ となる。従って
+\begin{align}
+  N_s(r)-\delta_s(r)
+  &=\log\|y\|_\infty+
+      \sum_p\bigl(\log\|q_{s(p)}\|_p+\one_{\{\mathrm{検出}\}}\log p\bigr)
+          \le\log\|y\|_\infty .\label{eq:dual-min}
+\end{align}
+命題\ref{prop:line}を使えば、任意の $\varepsilon'>0$ を固定したとき、
+ほとんど全ての $\nu$ で全ての $s$ に対し、双対格子の非零元は
+$\|y\|_\infty\ge e^{-\varepsilon'H_\nu}$ を満たす。
+ここでは $y$ が原始ベクトルである必要もない。
+
+\subsection{実数上の移行定理で独立なベクトルを選ぶ}\label{ss:transfer}
+次の数の幾何の移行定理を使う。$\Lambda\subset\R^n$ は全階数格子で、
+双対格子 $\Lambda^\vee=\{y:y^t\Lambda\subset\Z\}$ に最大ノルム $T_0>0$ 以下の非零ベクトルがなければ、
+任意の $x\in\R^n$ に対し
+\begin{equation}\label{eq:transfer-law}
+      \|z-x\|_\infty\le n^2/T_0\quad\text{となる }z\in\Lambda
+              \text{ がある。}
+\end{equation}
+定数 $n^2$ は次元だけで決まる定数でも足りる。
+
+\step{通常の逐次極小を使う検算}
+原点対称な Euclid 単位球について $\Lambda,\Lambda^\vee$ の逐次極小を
+$\lambda_i,\lambda_i^\vee$ と書く。$\lambda_i$ はその半径の球内で
+$i$ 本の独立な格子ベクトルが取れる最小の半径である。
+$i+(n+1-i)>n$ より、二組のベクトルの間に非零の整数内積があり
+$\lambda_i\lambda^\vee_{n+1-i}\ge1$。
+一方、Minkowski の第二定理 \cite[Ch.~VIII]{Cassels} と
+$\vol(\R^n/\Lambda)\vol(\R^n/\Lambda^\vee)=1$ より、これら全ての積は次元定数以下。
+従って $\lambda_n\lambda_1^\vee\le C_n$。$\lambda_n$ を実現する $n$ 本を
+実基底に取り、各係数を最近の整数に丸めれば距離 $\le nC_n/(2T_0)$ の近似ができる。
+この検算だけでも以下の漸近的な結論は同じになる。
+
+\begin{proof}[定理\ref{thm:short-rat}の証明]
+$\Lambda$ を \eqref{eq:rational-lattice} の格子に戻す。枠 $j=s(p)$ での座標を $z_j$ として、
+各 $p$ で $pz_j$ が整で、$p$ を法として $\theta_p$ の倍数となる格子である。目標の長さは $e^{\eta H_\nu}$ とする。
+$\varepsilon'=\eta/4$ とし、双対格子の下界の半分を $T_0=e^{-\varepsilon'H_\nu}/2$、
+$B_0=n^2/T_0$ とする。\eqref{eq:transfer-law} で
+$x=(n+1)B_0 e_i$ を近似する格子ベクトル $z^{(i)}$ を各 $i$ で取る。
+列に並べた行列の対角成分は絶対値が $nB_0$ 以上、他の成分は $B_0$ 以下だから、
+各行で対角成分の絶対値が他の絶対値の和を超える。
+一次関係の係数のうち絶対値最大のものの行を見ると、この行列が正則と分かる。
+$\|z^{(i)}\|_\infty\le(n+2)B_0$ である。
+
+最後に、整性を要求する固定の有限集合 $S$ について全てのベクトルを $\prod_{p\in S}p$ 倍する。
+$S$ では分母が消え、残りでは許した合同条件を保つ。
+定数倍は $H_\nu\to\infty$ により $\exp(\eta H_\nu)$ に吸収できる。
+\end{proof}
+
+\subsection{誤差を一つの列にする}\label{ss:slow}
+定理\ref{thm:short-rat}で長さの上界を $e^{\eta H_\nu}$ とした。
+$\eta=1/q$ ごとに定理が使える集合 $I_q\in\omega$ を取る。
+$\nu$ で $\nu\in I_1\cap\cdots\cap I_q$ となる最大の $q\le\nu$ を選ぶ。
+選べない添字は無視してよい。この $q=q(\nu)$ は $\omega$ に沿って無限大へ行く。
+従って無限素点での上界を $e^{Z_\nu}$, $Z_\nu=\ow(H)$ とする基底を
+一組の列として選べる。有限素点の除外集合はこの操作に先立って固定しておく。
+
+\subsection{二つの素数で格子を手計算する}\label{ss:lattice-example}
+\begin{ex}[同じ方向とはどこまで同じか]\label{ex:two-primes}
+一つの $\nu$ を固定した格子の計算をしよう。相異なる奇素数 $p,q$ を取り、
+枠は一つ、$A=I_2$、$X_1=pq,\ X_2=p/q$、除外集合は空とする。
+各素数で $X_1,X_2$ の位数を並べた分母の方向は
+\[
+        \theta_p=(1,1)^t,\qquad \theta_q=(1,-1)^t
+\]
+で、他の素数では零である。$\dlog x_1-\dlog x_2$ は $p$ では消し合うが、
+$q$ では対が $2$ となり $q$ を検出する。
+
+\step{元の格子と双対格子}
+$v_p=(1,1)^t/p,\ v_q=(1,-1)^t/q$ と書くと
+\[
+ \begin{aligned}
+    \Lambda&=\Z^2+\Z v_p+\Z v_q,\\
+    \Lambda^\vee&=\{(a,b)^t\in\Z^2:
+                 a+b\equiv0\bmod p,\ a-b\equiv0\bmod q\}.
+ \end{aligned}
+\]
+実際、局所条件を満たすベクトルから、まず $v_p$ の整数倍を引いて
+$p$ で整にし、次に $v_q$ の整数倍を引いて $q$ で整にすれば $\Z^2$ に入る。
+第二式は $v_p,v_q$ との内積が整数という条件である。例えば $y=(q,-q)^t$
+は双対格子の元である。$q$ を検出したために、係数全体に $q$ が掛かった。
+式 \eqref{eq:dual-min} の有限素点での項は $q$ で $-\log q+\log q=0$ になる。
+
+\step{外積を調べる}
+$v_p,v_q$ は短く、行列式は $-2/(pq)$ である。共通にすべき方向は各素数で
+それぞれ一本であり、$p$ の方向と $q$ の方向を揃える必要はない。
+また $\Lambda/\Z^2$ の位数は $pq$ なので、$\Lambda$ の基本領域の体積は $1/(pq)$。
+従って二つのベクトルが生成する部分格子の指数は $2$ である。
+この二本は必要な $\Q$ 基底になっており、格子全体を生成する必要がないことも分かる。
+\end{ex}
+
+\aim{次節とのつながり}{
+有理数上では $\ord_p X_i$ が共通の向きを与えた。数体で $p$ が分岐すると、
+位数だけからは、単元のうち分岐の厚みに見える分を読み取れない。
+次節ではこのベクトルを、$\cO_w/p\cO_w$ に値を取る対数微分から作り直す。}

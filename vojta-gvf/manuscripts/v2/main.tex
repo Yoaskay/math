@@ -1,0 +1,153 @@
+% !TeX program = lualatex
+% LuaLaTeX (TeX Live 2023 以降) で相互参照が収束するまで組版。
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{booktabs,array,enumitem,graphicx,xcolor,tikz,fancyhdr,needspace}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{193956}
+\definecolor{sea}{HTML}{006962}
+\definecolor{pale}{HTML}{E8F4F2}
+\definecolor{linecol}{HTML}{B1C8C8}
+\definecolor{slate}{HTML}{455969}
+\usepackage[unicode,bookmarksnumbered,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={高さの退化と Vojta の切断高さ不等式　第二版},pdfsubject={GVF・素点の測度・有界次数の代数的点},pdfauthor={研究用再構成ノート}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{Vojta の切断高さ不等式　第二版}}
+\fancyhead[R]{\small\color{slate}\leftmark}
+\fancyfoot[L]{\footnotesize\hyperref[sec:notation]{記号表}\quad\hyperref[sec:supp-notation]{補篇の記号}}
+\fancyfoot[R]{\footnotesize\hyperlink{contents-page}{目次}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headfont}{\sffamily\bfseries\gtfamily\color{ink}}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{文献と使用箇所}
+\renewcommand{\proofname}{証明}
+\newtheoremstyle{jp}{6pt}{5pt}{\normalfont}{}{\gtfamily\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{jp}
+\newtheorem{thm}{定理}[section]
+\newtheorem{prop}[thm]{命題}
+\newtheorem{lem}[thm]{補題}
+\newtheorem{cor}[thm]{系}
+\newtheorem{defn}[thm]{定義}
+\newtheorem{ex}[thm]{例}
+\newtheorem{obs}[thm]{注意}
+\newtheorem*{goal}{主定理}
+\newcommand{\step}[1]{\par\smallskip\Needspace{3\baselineskip}\noindent{\gtfamily\bfseries\color{sea}#1}\quad\ignorespaces}
+\newcommand{\tagline}[1]{\noindent{\small\gtfamily\color{sea}#1}\par\nobreak\smallskip}
+\newcommand{\Sect}[1]{\S\ref{#1}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}\newcommand{\AAf}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\cA}{\mathcal A}\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}\newcommand{\cM}{\mathcal M}
+\newcommand{\cO}{\mathcal O}\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}\newcommand{\cX}{\mathcal X}\newcommand{\cY}{\mathcal Y}
+\newcommand{\eps}{\varepsilon}\newcommand{\ol}{\overline}
+\newcommand{\wt}{\mathrm{wt}}\newcommand{\red}{\mathrm{red}}
+\newcommand{\id}{\mathrm{id}}\newcommand{\dlog}{\mathrm d\!\log}
+\newcommand{\dd}{\mathrm d}\newcommand{\one}{\mathbf 1}
+\newcommand{\htw}{\overline h}\newcommand{\nw}{\overline N}
+\newcommand{\limw}{\lim_{\omega}}\newcommand{\ow}{o_{\omega}}
+\newcommand{\Ow}{O_{\omega}}\newcommand{\leH}{\preccurlyeq_H}
+\newcommand{\eqH}{\sim_H}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}\newcommand{\ceil}[1]{\lceil #1\rceil}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\rank}{rk}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\trdeg}{tr.deg}\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Supp}{Supp}\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\Gr}{Gr}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\length}{length}\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\vv}{\cite{V}}\newcommand{\abc}{\cite{ABC}}
+\newcommand{\subj}[1]{\clearpage\section{#1}}
+\setlength{\emergencystretch}{2.5em}
+\setlist{nosep,topsep=4pt,leftmargin=2.2em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks[2]
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\adeg}{\widehat{\deg}}
+\newcommand{\mumin}{\mu_{\min}}
+\newcommand{\mumax}{\mu_{\max}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\LK}[1]{{\ifhmode\allowbreak\fi\small\ttfamily\detokenize{#1}}}
+\newcommand{\groupname}[2]{\par\medskip\noindent{\gtfamily\bfseries\color{ink}#1}\hfill
+  {\small\color{slate}#2}\par\nobreak\vspace{-3pt}\noindent{\color{linecol}\rule{\linewidth}{.5pt}}\par\nobreak\vspace{-4pt}}
+\newcommand{\notationrow}[2]{\par\vspace{3pt}\noindent
+  \parbox[c]{.262\linewidth}{\raggedright\strut\color{ink}#1\strut}\hfill
+  \parbox[c]{.72\linewidth}{\strut #2\strut}\par}
+\newcommand{\notn}[2][記号]{\par\smallskip\noindent{\small\gtfamily\bfseries\color{sea}#1}\enspace#2\par\smallskip}
+\newcommand{\aim}[2]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}%
+  \colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{{\gtfamily\bfseries\color{sea}#1}\quad#2}}%
+  \endgroup\par\medskip}
+\newcommand{\edpart}[2]{\par\noindent{\gtfamily\large\bfseries\color{sea}#1}\hfill{\gtfamily\color{slate}#2}\par\smallskip}
+\newcommand{\guide}[2]{\noindent\textcolor{sea}{\textsf{\bfseries #1}}\quad #2\par\smallskip}
+\bookmarksetup{depth=2}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayshortskip}{\belowdisplayskip}
+\input{tex/00-intro}
+\bookmark[level=0,dest=section.1]{本文　切断高さ不等式の証明}
+\input{tex/01-limit}
+\input{tex/02-count}
+\input{tex/03-avoid}
+\input{tex/04-charts}
+\input{tex/05-rational}
+\input{tex/06-slopes}
+\input{tex/07-vectors}
+\input{tex/08-lift}
+\input{tex/09-end}
+\input{tex/09a-supp-notation}
+\input{tex/10-obstruction}
+\input{tex/11-witt}
+\input{tex/12-vanish}
+\input{tex/13-digits}
+\input{tex/14-probes}
+\input{tex/15-transport}
+\input{tex/16-tensors}
+\input{tex/17-errors}
+\appendix
+\renewcommand{\thethm}{\Alph{section}.\arabic{thm}}
+\renewcommand{\theequation}{\Alph{section}.\arabic{equation}}
+\bookmark[level=0,dest=appendix.A]{付録　補助定理と証明の範囲}
+\input{tex/A-polar}
+
+\input{tex/B-convex}
+
+\input{tex/C-finite-criterion}
+\input{tex/D-spectrum}
+\input{tex/E-square}
+\input{tex/F-prices}
+\input{tex/G-isometry}
+\input{tex/H-invariant}
+\input{tex/I-marked-return}
+\input{tex/J-audit}
+\input{tex/references}
+\end{document}

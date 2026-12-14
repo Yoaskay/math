@@ -1,0 +1,109 @@
+\subsection{関数体の微分関係を数体の合同に移す}\label{ss:relation}
+\notn{再び $[F_\nu:\Q]\le b_0$ とする。$\prod_\omega F_\nu$ は列を
+$\{\nu:a_\nu=b_\nu\}\in\omega$ で同一視した体で、ここでは高さを制限しない。
+$w\mid p$ では $R_w$ は付値環、バーは $pR_w$ を法とする還元、$\ell_w$ は
+$\ell_w(p)=1$ と規格化した \eqref{eq:raw} の対数微分である。}
+関数体で分母を払った後に特殊化すると、両辺に掛けた因子が $p$ で割れるかもしれない。
+その場合にも次の合同が成り立つ。
+
+\begin{prop}[一様な合同]\label{prop:uniform-relation}
+$E\subset \prod_\omega F_\nu$ を標数零の部分体とし
+\[
+ y,x_i\in E^\times,\quad a_i\in E,\qquad
+                 \dlog y=\sum_{i=1}^h a_i\,\dlog x_i
+                        \quad\text{in }\Omega^1_{E/\Q}
+\]
+とする。代表列を $Y_\nu,X_{i,\nu},A_{i,\nu}$ とする。
+ある $S$ が存在して、ほとんど全ての $\nu$ について、$p>S$ かつ $w\mid p$ なら
+\begin{equation}\label{eq:uniform-relation}
+   \left(\forall i,\ A_{i,\nu}\in R_w\right)
+        \quad\Longrightarrow\quad
+   \ell_w(Y_\nu)=\sum_i\overline{A_{i,\nu}}\,\ell_w(X_{i,\nu})
+                     \quad\text{in }R_w/pR_w .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+\step{第一段階。悪い場所を一列にまとめる}
+結論が偽なら、$S$ をどれだけ大きくしても、$\omega$ に属する添字の集合上で
+そのつど悪い $w\mid p,\ p>S$ がある。
+従って $(\nu,w)$ の集合上に、$\omega$ に射影し、
+$p\to\infty$ で、係数は全て整、しかも \eqref{eq:uniform-relation} が破れるような
+超フィルター $\xi$ を取れる。有限個の下限ならその最大を使えばよいので
+有限交叉性がある。$i=(\nu,w)$ と略記して $F_i=F_\nu$, $p_i=p$, $w_i=w$ とし、
+\[
+                         U=\prod_\xi F_i
+\]
+とおく。$\prod_\omega F_\nu\to U$ は代表を $(\nu,w)$ に引き戻す埋め込みである。
+以下では $\xi$ に関して無視できる添字での任意の定義を許す。
+
+\step{第二段階。整性と一段の合同を記録する}
+まず $U$ が代数閉ならどうなるかを考える。
+\[
+ R=\{[x_i]\in U:x_i\in R_{w_i}\text{ が $\xi$ に沿って成立}\},\qquad
+ B=\prod_\xi \bigl(R_{w_i}/p_iR_{w_i}\bigr)
+\]
+と置く。右の積も厳密な一致による商であり、$B$ は体である必要がない。
+$R$ は各元かその逆元を含むので付値環である。
+$p_i\to\infty$ より全ての固定有理数は $R$ に入り、非零なら単元になる。
+ここで使うのは $|x_i|_{w_i}\le1$ という条件であり、
+命題\ref{prop:expansions}の有界性の条件より精密である。
+
+整な代表による成分ごとの還元 $R\to B$ を用い、
+$\ell_0([x_i])=[\ell_{w_i}(x_i)]$ と定める。$p_i>b_0$ なら $e_{w_i}<p_i$ であり、
+命題\ref{prop:logw}により \eqref{eq:log-symbol} を満たす。
+また固定 $q\in\Q^\times$ では $\ord_{p_i} q=0$ がやがて成り立つので $\ell_0(q)=0$。
+$U$ が代数閉なら、仮定の関係を $\Omega^1_{U/\Q}$ に移し、
+系\ref{cor:log-symbol}を $k_0=\Q$ で使える。
+$B$ での等式はまさに \eqref{eq:uniform-relation} が $\xi$ に沿って成立することを意味する。
+
+\step{第三段階。代数閉包と馴分岐を両立させる}
+$i=(\nu,w)$、$F_i=F_\nu$ とした。一般の $U=\prod_\xi F_i$ の代数閉包を $\bar U$ とする。
+各 $F_i$ を代数閉包に取り替えた $\prod_\xi\ol F_i$ は代数閉である。
+非定数多項式の係数を持ち上げ、最高次係数が非零になる添字で一つずつ根を取ればよい。
+従って $\bar U$ をこの体に $U$ 上埋め込める。
+ただし $\ol F_i$ 全体を使うと $e<p_i$ は保てない。そこで次の順で極限を取る。
+
+各 $x\in\bar U$ の代表 $(x_i)$ を選ぶ。有限集合 $J\subset\bar U$ に対し
+\[
+      F_{J,i}=F_i(x_i:x\in J)\subset\ol F_i
+\]
+とし、$w_i$ の延長 $w_{J,i}$ を一つ取る。
+$J$ を固定すると、ほとんど全ての $i$ で
+\begin{equation}\label{eq:hull}
+ [F_{J,i}:F_i]\le\prod_{x\in J}[U(x):U]=:C_J .
+\end{equation}
+実際、各 $x$ のモニック最小多項式を代表列に戻すと、ほとんど全ての添字で $x_i$
+を根に持つ同次数の多項式になる。有限個なので同時に使える。
+従って $e_{w_{J,i}}\le b_0 C_J<p_i$ となる。
+
+有限集合の包含順の末尾を全て含む超フィルター $\zeta$ を一つ選び、
+対 $(J,i)$ に関する「ほとんど全て」を
+\[
+        \text{$\zeta$ に沿うほとんど全ての $J$ について、
+        $\xi$ に沿うほとんど全ての $i$ で}
+\]
+と定める。この積超フィルターを $\zeta*\xi$ と書く。
+$\bar U$ は $\prod_{\zeta*\xi}F_{J,i}$ に入る。$x$ の代表を $x\in J$ のとき $x_i$、
+それ以外で仮に零とすれば、各体演算に現れる有限個の元を含む $J$ で等式が成立する。
+この埋め込みは $U$ 上、もとの数体からの自然な写像と一致する。
+ここでは $C_J$ を $J$ について一様には抑えていない。
+
+\step{第四段階。上で消去してから降ろす}
+$(J,i)$ ごとに整数環と $p_i$ を法とする商を取り、積の添字を $\zeta*\xi$ として
+第二段階の $R,B$ を作り直す。付値環を埋め込まれた $\bar U$ に制限する。
+\eqref{eq:hull} と極限の順から、$\ell_0$ が $\bar U$ 上で定まる。
+これで代数閉体 $\bar U$ に系\ref{cor:log-symbol}を使える。
+従って上の数体では目的の等式が $p_i$ を法として成立する。
+
+命題\ref{prop:logw}によって上の記号は下の記号の像である。
+さらに $R_{w_i}/p_iR_{w_i}\to R_{w_{J,i}}/p_iR_{w_{J,i}}$ は単射である。
+下の元 $z$ が上で $p_i$ の倍数なら、$|z|_{w_i}=|z|_{w_{J,i}}\le p_i^{-1}$ だからである。
+従って下でも等式が成立する。悪い場所が $\xi$ に沿って選ばれていたことに反する。
+\end{proof}
+
+\step{三種類の極限の区別}
+高さは $H_\nu$ で割って積分する。有限個の表示の選択には場所で有界な元を使う。
+合同には各項で実際に整な元を使い、$p$ を法とした等号を残す。
+例えば $p$ が固定であれば、$1/p$ は第二の意味では有界だが整ではない。
+これらの環を置き換えると、無限素点を含む一様性か、分岐の厚みのいずれかを失う。

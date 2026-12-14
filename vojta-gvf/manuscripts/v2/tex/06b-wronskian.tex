@@ -1,0 +1,215 @@
+\subsection{第一積分が足りないとはどういうことか}\label{ss:first}
+\begin{defn}
+$T=\Der_{k_0}(M,M)$、$n=\dim_M T=\trdeg_{k_0}M$ とする。$r$ 次元部分空間
+$P\subset T$ の定数体、すなわち有理第一積分の全体を
+\[
+        C_P=\{a\in M:\ D(a)=0\text{ for all }D\in P\}
+\]
+とする。$P$ が\emph{代数的に可積分}であるとは、
+$k_0$ 上代数的独立な $z_1,\ldots,z_s\in C_P$ で
+\begin{equation}\label{eq:hasfirst}
+ P=\{D\in T:Dz_1=\cdots=Dz_s=0\}
+\end{equation}
+を満たすものがあることをいう。
+\end{defn}
+$P$ が全ての導分なら空の組、$P=0$ なら超越基底を取ればよい。
+一般に $s=n-r$ が必要である。$M$ が多様体の関数体なら
+$(z_1,\ldots,z_s)$ が定める支配的有理写像 $X\dashrightarrow\AAf^s$ に対して
+\eqref{eq:hasfirst} は生成点での相対接空間の等式である。
+標数零なので一般の点の近傍で写像を滑らかにできる。
+ファイバーが幾何学的に連結という主張は必要ない。
+
+\begin{ex}[括弧に閉じていても第一積分は足りないことがある]\label{ex:irrational}
+$M=k_0(x,y)$ とし $\alpha\in k_0\setminus\Q$ を取る。
+$D=x\partial_x+\alpha y\partial_y$, $P=MD$ は階数一なので括弧に閉じる。
+$D(f/g)=0$ で $f,g$ が互いに素な非零多項式なら $f\mid Df$, $g\mid Dg$。
+全次数を増やさないので $Df=cf$, $Dg=cg$ となる。
+$x^iy^j$ の固有値 $i+\alpha j$ は全て異なる。従って $f,g$ は同じ単項式の定数倍で、
+$C_P=k_0$ である。これに対し $\alpha=2$ なら $y/x^2$ が第一積分となる。
+以下の正傾きと整性が前者を排除する。
+\end{ex}
+
+\Needspace{5\baselineskip}
+\begin{lem}\label{lem:constants}
+\eqref{eq:hasfirst} が成立しなければ $C_P$ 上代数的独立な
+$x_1,\ldots,x_h\in M$ を $h>r$ 本取れる。
+\end{lem}
+\begin{proof}
+$P\subset Q=\Der_{C_P}(M,M)$ である。$C_P/k_0$ の超越基底 $z$ を選べば、
+$C_P/k_0(z)$ は分離代数拡大なので $Q$ は $z$ を全て殺す導分の空間である。
+$P=Q$ ならこれが希望の表示。真の包含なら
+$\trdeg_{C_P}M=\dim_M Q>r$ である。
+ここで用いた事実は、超越基底に指定した微分値が分離代数拡大に一意に延長することに尽きる。
+例えば最小多項式 $F$ の根 $a$ に対し、係数を微分した多項式を $D_*F$ とすると
+$Da=-(D_*F)(a)/F'(a)$ となる。
+\end{proof}
+
+\subsection{非可換な導分で Wronskian を作る}\label{ss:wronskian}
+一変数なら $1,x,x^2$ を列、$1,D,D^2$ を行にした行列式は
+\[
+ \det\begin{pmatrix}1&x&x^2\\0&Dx&2xDx\\
+ 0&D^2x&2(Dx)^2+2xD^2x\end{pmatrix}=2(Dx)^3 .
+\]
+$D^2x$ は消えた。$D$ を $aD$ に変えると
+$(aD)^2x=a^2D^2x+a(Da)Dx$ なので、途中には $Da$ が現れる。
+行列式ではその余分な項が一階微分の行に比例して消える。
+この現象を、導分が幾つもあって互いに可換とも限らない場合に使いたい。
+
+以下、$P$ は括弧に閉じた $r$ 次元の導分空間とする。
+$C_P=\bigcap_{D\in P}\ker D$ 上一次独立な $f_1,\ldots,f_N\in M$ を並べて $f$ と書く。
+$P$ の元を並べた語 $w=(D_1,\ldots,D_m)$ に対し、右から作用させて
+\[
+ R_w(f)=(D_1\cdots D_m f_j)_{1\le j\le N}\in M^N,\qquad R_\varnothing(f)=f.
+\]
+$N$ 個の語を選んだときの行列式
+$W(f;w_1,\ldots,w_N)=\det(R_{w_i}(f))_{i=1}^N$ が多方向の Wronskian である。
+
+\begin{lem}[非消滅]\label{lem:wr-nonzero}
+語を適切に選べば Wronskian は零でない。
+\end{lem}
+\begin{proof}
+全ての行の張る $M$ 部分空間が真なら、それらを全て殺す列 $b=(b_j)\ne0$ がある。
+非零成分が最少のものを取り、一成分を $1$ に正規化する。
+各 $w$ に対し $\sum_j b_jR_w(f)_j=0$ を $D\in P$ で微分する。
+$\sum_j b_jR_{(D,w)}(f)_j=0$ を引けば
+$\sum_j (Db_j)R_w(f)_j=0$ が全ての $w$ で成立する。
+列 $(Db_j)$ は $1$ のあった成分が零なので最小性から零。
+従って $b_j\in C_P$ であり、空語での等式が $f_j$ の一次独立に反する。
+\end{proof}
+
+\step{非零の行列式のうち総微分回数が最小のものを選ぶ}
+その各行の語長を $n_i$、総和を $\ell=\sum_i n_i$ とする。この $n_i$ だけを固定して、
+各語の各位置に\emph{別々の変数} $D_{ij}\in P$ を置く。
+\begin{equation}\label{eq:wronskian}
+  t((D_{ij}))=\det\left(D_{i1}\cdots D_{i n_i}f_j\right)_{i,j=1}^N .
+\end{equation}
+これが $\ell$ 重線形形式であることは高階微分の定義からは明らかでない。
+
+\begin{lem}[最小総次数の効用]\label{lem:wr-symbol}
+\eqref{eq:wronskian} は非零の $M$ 多重線形形式である。
+同じ行の導分の順序を入れ替えても値は変わらない。
+さらに任意の $a\in M$ について、全ての $f_j$ を同時に $af_j$ に変えると
+\begin{equation}\label{eq:wr-scale}
+ W(af;w_1,\ldots,w_N)=a^N W(f;w_1,\ldots,w_N)\qquad (|w_i|=n_i).
+\end{equation}
+\end{lem}
+\begin{proof}
+$U_{<m}$ を長さ $m$ 未満の全ての行の $M$ 線形包とする。
+$D(U_{<m})\subset U_{<m+1}$ は Leibniz 則から従う。
+第 $i$ 行を $U_{<n_i+1}$ から取るとき、一行でも $U_{<n_i}$ から取れば
+行列式は零である。各行を生成元で展開すると総回数 $\ell$ 未満の行列式だけになるからである。
+従って、各行は $U_{<n_i}$ を法として計算できる。
+\begin{enumerate}
+ \item 語の途中の $D$ を $aD$ に変えると、左側の導分の一つでも $a$ に当たった項は
+ $f$ に作用する導分が一個以上減る。残るのは元の行の $a$ 倍だけである。
+ 加法性はそのまま従う。最初の語を入れると非零なので $t\ne0$。
+ \item 隣接する $D,E$ の交換の差では $DE-ED=[D,E]\in P$ により長さが一つ減る。
+ ここで初めて括弧に閉じることを使った。
+ \item $R_w(af)-aR_w(f)\in U_{<|w|}$ も同じ積の微分則で分かる。
+ 行ごとに $a$ をくくり出すと $a^N$ となる。
+\end{enumerate}
+$U_{<m}$ は常に元の $f$ を使って定めた。従って最後の議論で $a$ が
+$C_P$ に属する必要はない。
+\end{proof}
+
+\begin{lem}[低階の行は何本あるか]\label{lem:wr-low}
+$n_i$ を非零行列式の総語長が最小になるように選んだ各行の長さとする。
+$r=\dim_M P$ とすると全ての正整数 $m$ に対し
+\begin{equation}\label{eq:wr-count}
+       \#\{i:n_i<m\}\le m^r,\qquad \ell\ge(N-m^r)m .
+\end{equation}
+\end{lem}
+\begin{proof}
+$t$ は非零で多重線形なので、全ての変数に $P$ の一つの固定基底
+$D_1,\ldots,D_r$ の元を入れて非零にできる。各行に出現する $D_j$ の個数を
+$(a_1,\ldots,a_r)$ と記録する。同じ記録が二行にあれば、その二行の語を並べ替えて
+全く同じ行にできるので補題\ref{lem:wr-symbol}に反する。
+語長が $m$ 未満なら各 $a_j\in\{0,\ldots,m-1\}$ である。従ってその行数は
+$m^r$ 以下で、他の行の長さは少なくとも $m$ である。
+\end{proof}
+例えば $r=2$ で長さ $3$ 未満なら、許される記録は
+$(0,0),(1,0),(0,1),(2,0),(1,1),(0,2)$ の六つである。
+$D_1D_2$ と $D_2D_1$ が別々の行を増やすことはない。
+以下ではこの正確な六という値を粗く $3^2$ で抑えても足りる。
+順序付きの語をそのまま数えると長さに関して指数的に増えるので、ここが決定的である。
+
+\subsection{微分回数と高さを比較する}\label{ss:wr-cost}
+\notn[記号の確認]{$T=\Der_{k_0}(M,M)$ の部分空間 $P$ の次元を $r$、定数体を $C_P=\bigcap_{D\in P}\ker D$ とする。
+$\cO_v$ は $M$ の付値環。$\mumin(P)\ge\rho$ は $P$ の非零商の傾きが全て $\rho$ 以上の意である。}
+\begin{thm}[正の最小傾きから有理第一積分へ]\label{thm:wr-first}
+$P$ は括弧に閉じ、計量 $p_v$ は \eqref{eq:good}、\eqref{eq:strict} を満たし、
+$p_v(D)\le1$ なら $D(\cO_v)\subset\cO_v$ とする。
+$\mumin(P)\ge\rho>0$ ならば $P$ は \eqref{eq:hasfirst} の意味で代数的に可積分である。
+\end{thm}
+\begin{proof}
+そうでないと仮定する。補題\ref{lem:constants}より $C_P$ 上代数的独立な $x_i$ を $h>r$ 個とれる。
+整数 $d\ge1$ に対して
+\[
+      f_{\boldsymbol a}=\prod_{i=1}^h x_i^{a_i},\qquad
+      0\le a_i<d,\qquad N=d^h
+\]
+は $C_P$ 上一次独立である。これらを列にした非零の Wronskian で、
+各行の微分回数 $n_j$ の和 $\ell=\sum_{j=1}^N n_j$ が最小のものを取る。
+
+\step{一つの場所で同時に分母を払う}
+$c(v)=\sum_i|\log|x_i|_v|$ とし、$C=\int c\,\dd\mu<\infty$ とおく。
+場所 $v$ を固定し $q_v=\prod_{i:\,|x_i|_v>1}x_i^d\in M^\times$ とすれば
+\[
+ |q_v|_v\le e^{dc(v)},\qquad q_v^{-1}f_{\boldsymbol a}\in\cO_v
+ \quad\text{（全ての $\boldsymbol a$）}.
+\]
+ここで全ての $D_{ij}$ を $P$ の単位球から取る。$\cO_v$ を保つので
+$q_v^{-1}f_{\boldsymbol a}$ を何回微分しても整である。
+全ての成分が整なら行列式も整。従って \eqref{eq:wr-scale} により
+\begin{equation}\label{eq:wr-upper}
+     |q_v^{-N}t((D_{ij}))|_v\le1,\qquad
+     |t((D_{ij}))|_v\le\exp(Nd\,c(v)).
+\end{equation}
+$q_v$ は場所ごとに変えてよい。ここで積分するのは $c(v)$ である。
+$q_v$ 自身も導分で動き得ることを補題\ref{lem:wr-symbol}が処理した。
+この上界に $\ell$ は現れない。
+
+\step{微分を一回使うごとに傾きが加わる}
+$\rho$ を $\ell$ 個の引数に使い、定理\ref{thm:multislope}と \eqref{eq:strict} から
+\begin{equation}\label{eq:wr-comparison}
+                   \rho \ell\le Nd C .
+\end{equation}
+一方 \eqref{eq:wr-count} で $m=bd$ としよう。
+まず $b$ を $b\rho>2C$ となる正整数に固定し、次に $d>2b^r$ と取る。
+$h\ge r+1$ なので $N=d^h>2(bd)^r$、従って
+\[
+     \ell\ \ge\ \bigl(N-(bd)^r\bigr)bd\ >\ \tfrac12 Nbd .
+\]
+これを \eqref{eq:wr-comparison} に代入して $Nd$ で割れば
+$b\rho/2<C$。$b$ の選択と矛盾する。
+\end{proof}
+
+\aim{二つの次元の競合}{
+独立な関数が $h$ 本あると、各変数の次数を $d$ 未満にした単項式は $d^h$ 個できる。
+階数 $r$ の葉に沿う微分では、$bd$ 回未満で区別できる行は高々 $(bd)^r$ 個。
+$h>r$ なら半分以上の行が $bd$ 回以上の微分を必要とする。
+その費用が $\rho \ell$、局所的な分母から出る予算が $NdC$ である。
+$b$ を固定した後に $d$ を大きくする順序が効いている。}
+
+\begin{ex}[階数一の計算]
+$r=1,\ h=2$ という仮定なら、$N=d^2$ 本の行の長さは全て異なるので
+$\ell\ge N(N-1)/2$ である。上の評価は
+$\rho(d^2-1)/2\le dC$ となり、二次と一次の矛盾がすぐに見える。
+例\ref{ex:irrational}で $\alpha\notin\Q$ とした葉層が、この定理の全ての条件を同時に満たすことはない。
+\end{ex}
+
+\begin{cor}[関数で切れる商だけ調べればよい]\label{cor:transfer}
+$T=\Der_{k_0}(M,M)$ の計量が \eqref{eq:good}、\eqref{eq:strict}、\eqref{eq:regular} を満たすとする。
+$k_0$ 上代数的独立な任意の有限組 $z=(z_i)$ に対して
+\begin{equation}\label{eq:degfirst}
+ \adeg\bigl(T/\{D:Dz_i=0\ (\forall i)\}\bigr)\ \ge\ 0
+\end{equation}
+ならば $\mumin(T)\ge0$ である。
+\end{cor}
+\begin{proof}
+次数最大の正傾き部分 $P\subset T$（命題\ref{prop:positive}）に命題\ref{prop:lie}と定理\ref{thm:wr-first}を適用する。
+$P$ は \eqref{eq:degfirst} に現れる核の一つである。
+従って任意の $S\subset T$ で
+$\adeg S\le\adeg P\le\adeg T$。これが \eqref{eq:minge} の $r=0$ の場合である。
+\end{proof}
+この系を使うと、他のどの部分空間が代数的に可積分であるかを判定する必要もない。

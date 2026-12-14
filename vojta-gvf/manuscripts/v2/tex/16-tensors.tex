@@ -1,0 +1,365 @@
+\subj{テンソルの配置と標的を一度挿入する費用}\label{sec:tensors}
+\notn{テンソル $Y$ は各添字を平面上に置いた多次元配列である。
+$\cH(Y)$ を大域値、$P_v(Y)$ を素点 $v$ における局所値と書く。
+$|ab|$ は点 $a,b$ の距離、$w$ は配置の凸包の周長の半分である。
+この節の $q$ は行列の大きさや共有される番号の個数を表す。}
+\subsection{行列乗算との関係}
+二つのベクトル空間を結ぶ行列は、基底を選べば二添字の配列である。
+$e_{ij}$ を $(i,j)$ 成分だけが $1$ の行列単位とする。行列乗算を双線形写像とみて
+双対基底も同じ番号で表すと、その係数配列は
+\begin{equation}\label{eq:mm}
+ \mathsf{MM}_q=\sum_{i,j,k=1}^q e_{ij}\otimes e_{jk}\otimes e_{ki}.
+\end{equation}
+三点に順に二つずつ添字を置く。$i$ は第一点と第三点で共通、$j$ は第一点と第二点で共通、
+$k$ は第二点と第三点で共通である。従ってこれは三辺の\textbf{独立な}恒等行列の積である。
+一方、$\sum_i e_i\otimes e_i\otimes e_i$ ではただ一つの番号が三点に共有される。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,pt/.style={circle,inner sep=2pt,fill=ink},font=\small]
+\foreach \x in {0,6.4}{
+ \node[pt] (a\x) at (\x,0) {};\node[pt] (b\x) at (\x+3.6,0) {};
+ \node[pt] (c\x) at (\x+1.8,1.85) {};
+}
+\draw[very thick,sea] (a0)--node[above left] {$i$} (c0)--node[above right] {$k$} (b0)
+ --node[below] {$j$} (a0);
+\node[below left] at (a0) {$(i,j)$};\node[below right] at (b0) {$(j,k)$};
+\node[above] at (c0) {$(k,i)$};
+\draw[linecol,thick] (6.4,0)--(10,0)--(8.2,1.85)--cycle;
+\draw[thick,sea] (6.4,0)--(8.2,.62)--(10,0) (8.2,.62)--(8.2,1.85);
+\node[fill=pale,circle,text=sea,inner sep=2.2pt] at (8.2,.62) {$i$};
+\node[below left] at (6.4,0) {$i$};\node[below right] at (10,0) {$i$};
+\node[above] at (8.2,1.85) {$i$};
+\node[text=ink] at (1.8,-.9) {行列乗算の三つの添字};
+\node[text=ink] at (8.2,-.9) {一つの共有添字};
+\end{tikzpicture}
+\end{center}
+テンソルの各因子で線形写像を施して別のテンソルを作るには、元のテンソルがどれだけ
+必要か。大きなテンソル冪でこの比較を行うのが、行列乗算に動機を持つ Strassen の
+漸近スペクトルの考え方である \cite{Strassen,EG}。
+ここで用いる量は各添字に平面の点を割り当て、同じ点の添字はまとめて線形操作を許す。
+この幾何により、二点だけで番号を共有する費用と、四点全部で番号を共有する費用の
+差が定量化される。以下で「費用」は $\cH$ の増加の上界を指す。
+
+\subsection{配置、直和、大域と局所の比較}
+添字を置く有限集合を $S\subset\R^2$ とし、$w=W(S)$ を凸包の周長の半分とする。
+線分は往復で周長を測り、一点での幅は零とする。
+同じ点の添字をまとめた各点のベクトル空間を $V_x$ と書けば、配置したテンソルは
+$Y\in\bigotimes_{x\in S}V_x$ である。自明な一次元因子は省略・追加できる。
+\begin{itemize}
+\item \textbf{局所線形操作}は $\bigotimes_x L_x$ の作用である。同じ点の添字同士は
+混ぜられる。特に一つの添字を読み、それに従って同じ点の別の添字への操作を選べる。
+\item 積は点ごとに因子をまとめるテンソル積である。\textbf{直和}では全ての点に
+直和番号を与え、全番号が等しい所にだけ対応するテンソルを置く。
+\item 一点 $M$ にだけ番号 $i$ を付けた $\sum_i e_i^{(M)}\otimes Y_i$ を
+\textbf{スタック}と呼ぶ。$M$ での操作だけで各項の選択も線形結合もできる。
+\end{itemize}
+以下、$K_{\mathrm{t}}=\Q(\sqrt{-1})$、$v_0$ は $v$ の下の $\Q$ の場所とし、
+$n_v=[(K_{\mathrm{t}})_v:\Q_{v_0}]/2$ を使う。
+$F_v(Y)$ は有限素点では成分の最大絶対値、無限素点では全成分の Euclid ノルム。
+$\|\cdot\|_v$ は無限素点も最大絶対値である。
+$\operatorname{soft}_w(a_i)=w\log\sum_i\exp(a_i/w)$ とし、
+$w=0$ では $\max_i a_i$ と定める。
+
+\Needspace{14\baselineskip}
+\begin{thm}[テンソルのアデール比較、使用する部分]\label{thm:ach}
+\cite[Thm.~A.1]{ACH} により、$K_{\mathrm{t}}$ 上の配置テンソルに値 $\cH$ を与えられ、
+各 $\theta>0$ と各 $v$ に対し完備化上の局所汎関数 $P_v$ の確率分布がある。
+$\mathbb E$ はこの分布に関する期待値を表す。
+両者とも非零で有限、零で $-\infty$、積で加法的である。さらに
+\begin{enumerate}[label=(\roman*)]
+\item $\cH$ は非零スカラー倍に不変、配置の正の拡大で一次斉次、局所線形操作で増加しない。
+$S$ 上の直和の値は各値に $\operatorname{soft}_w$ を施したものである。
+\item $P_v$ はスカラー $c$ に $\theta\log|c|_v$ を与え、作用素ノルム $1$ 以下の
+各点の操作で増加しない。直和の規則は有限素点で $\operatorname{soft}_w$、
+無限素点で $\operatorname{soft}_{w+\theta/2}$ である。
+\item 固定した非零の大域テンソル $Y$ に対し、分布の台上で
+\begin{equation}\label{eq:ach}
+ P_v(Y)\le\cH(Y)+\theta\log F_v(Y),\qquad
+ \sum_v n_v\big(\mathbb E P_v(Y)-\cH(Y)\big)\ge0 .
+\end{equation}
+和は収束し、すべての $\theta$ に同じ $\cH$ を使う。
+\end{enumerate}
+\end{thm}
+この存在定理がテンソル幾何に関する大きな入力である。
+\ref{sec:spectrum}--\ref{sec:prices} で、そこで指定する基礎定理から証明を与える。
+一般のテンソルの値を計算するアルゴリズムや一意性は使わない。
+\cite{ACH} での幅は標準 Gaussian ベクトル $g$ に対する
+$\sqrt{2\pi}\mathbb E\max_{x\in S}\langle x,g\rangle$ である。
+凸包の辺 $e$ に沿う射影の全変動は射影の値域の長さの二倍だから、対称性と
+$\mathbb E|\langle e,g\rangle|=\sqrt{2/\pi}\,|e|$ より上記の半周長になる。
+
+\step{この定理の読み方}
+$\cH$ と有限素点の $P_v$ のどちらも $\cP$ と書く。直和のブロック番号を各点で
+忘れる写像は整数係数なので、通常の和では
+\begin{equation}\label{eq:soft}
+ \cP\Big(\sum_i Y_i\Big)\le\operatorname{soft}_w(\cP(Y_i))
+ \le\max_i\cP(Y_i)+w\log\#\{i\}.
+\end{equation}
+$q$ 個の $1$ の直和 $D_S(q)=\sum_{j=1}^q\bigotimes_{x\in S}e_j$ は $w\log q$ の値を持つ。
+二点 $a,b$ の場合をワイヤと呼び、その値は $|ab|\log q$。
+$\cH$ では任意の階数 $q$ の行列も双方向に基底変換できるので同じ値を持つ。
+従って \eqref{eq:mm} の値は三角形の周長と $\log q$ の積、一つの共有添字ならその半分である。
+次元 $q$ の添字はワイヤを掛け、一方の端で元の添字と縮約すれば他端に移せる。
+従って移動による増加は距離と $\log q$ の積以下である。
+
+局所値は係数の大きさにも反応する。\eqref{eq:ach} をスカラーに使えば加重和は通常の積公式で
+零になる。テンソルでは、右端の不等式により局所で $\cH$ より小さくなる分を全体で
+補わねばならない。
+
+\begin{ex}[階数と合同の精度]
+\cite[\S A.1]{ACH} の二点の例を計算する。距離 $1$ の二点に行と列を置き、
+$Y=\operatorname{diag}(1,p^m)$, $m\ge1$ とする。大域体では階数 $2$ なので
+$\cH(Y)=\log 2$ である。$v\mid p$ では二スカラーの直和として
+\[
+ P_v(Y)=\log(1+p^{-m\theta}),\qquad
+ \cH(Y)+\theta\log F_v(Y)-P_v(Y)=\log\frac{2}{1+p^{-m\theta}} .
+\]
+還元した行列の階数はどの $m$ でも $1$ だが、比較の差は $m$ とともに増える。
+一般にこの差は非負で、\eqref{eq:ach} によりその期待値の加重和は
+$\theta\sum_v n_v\log F_v(Y)$ 以下である。従って一つのテンソルで多くの素点に
+大きな差を生じさせるには、係数の高さがそれだけ必要である。
+\end{ex}
+
+\subsection{局所近似から幾何的な増分を抑える}
+$Y$ は $K_{\mathrm t}=\Q(\sqrt{-1})$ 上のテンソル、$w$ は配置の幅である。
+成分のノルム $F_v$ は有限素点で最大ノルム、無限素点で Euclid ノルムとする。
+\begin{lem}\label{lem:entropy}
+$Y\ne0$、$w>0$ とし、一点 $M$ の操作で $U$ を得る。
+$Y$ が整な有限素点の有限非空集合 $\Sigma$ の各 $v$ で、$U$ に再び $M$ で大域体上の
+操作を施した $V_v$ が $Y$ と同じ形で $F_v(Y-V_v)\le e^{-a}$ ($a>0$) を満たすとする。
+\[
+ R=\sum_{v\in\Sigma}n_v,\qquad
+ \Lambda=\sum_v n_v\log^+F_v(Y),\qquad u=\Lambda/(Ra)
+\]
+とおく。$u<1$ なら $U\ne0$、かつ $0\log0=0$ として
+\begin{equation}\label{eq:entropy}
+ 0\le\cH(Y)-\cH(U)\le
+ w\frac{-u\log u-(1-u)\log(1-u)}{1-u}.
+\end{equation}
+\end{lem}
+\begin{proof}
+$\Delta=\cH(Y)-\cH(U)$ とし一旦 $+\infty$ も許す。
+$\cH(V_v)\le\cH(U)$ であり、二つの操作が同じ点で行われるので
+恒等写像から合成を引く操作もその点ででき、$\cH(Y-V_v)\le\cH(Y)$。
+$V_v$ 自身は $v$ で整である。操作の行列の高さに条件はない。
+\eqref{eq:ach} と \eqref{eq:soft} から $v\in\Sigma$ で
+\[
+ P_v(Y)-\cH(Y)\le w\log(e^{-\Delta/w}+e^{-\theta a/w}).
+\]
+外側の寄与は上から $\theta\Lambda$。従って
+$0\le Rw\log(e^{-\Delta/w}+e^{-\theta a/w})+\theta\Lambda$。
+$z=\theta a/w$ とおくと全ての $z>0$ で
+$e^{-\Delta/w}\ge e^{-uz}-e^{-z}>0$。$U\ne0$ である。
+$u>0$ なら $z=\log(1/u)/(1-u)$、$u=0$ なら $z\to\infty$ とすればよい。
+\end{proof}
+
+\subsection{各素点で異なる小さい項を選べる理由}
+$n_v$ は $K_{\mathrm t}$ の局所次数を $2$ で割った重み、$\cH$ は \eqref{eq:ach} の大域値である。
+以下の $h$ は正の実数で、係数のサイズを測る尺度として使う。
+\begin{lem}[素点別の選択]\label{lem:choice}
+$Y\ne0$、$w>0$ とし、有限リストから各 $v$ で分解 $Y=E_v+Y_v$、$E_v\ne0$
+を選ぶ。全て大域体上のテンソルとし、$\sigma>0$, $h>2\log2/\sigma$ に対し
+\[
+ \sum_v n_v\log F_v(E_v)\le-\sigma h,\qquad
+ \max\left(\sum_v n_v\log^+ F_v(E_v),\sum_v n_v\log^+ F_v(Y_v)\right)\le10h .
+\]
+このとき $\alpha=\sigma/(2(\sigma+20))$ として
+\begin{equation}\label{eq:choose}
+ \cH(Y)\le\max_v\cH(Y_v)+w\log\frac3{2^\alpha-1}.
+\end{equation}
+\end{lem}
+\begin{proof}
+$\theta$ を局所値 $P_v$ のスカラーの規格化、$w$ を配置の幅とする\cite[Lemma 9.2, Proposition 9.3]{ABC}。
+まず無限素点と $Y$ が非整の場所を含む有限集合 $\Sigma$ と
+$\sum_{\Sigma}n_v a_v<0$、$\delta>0$ を固定する。
+いくらでも大きな整数 $m$ に対して各 $v\in\Sigma$ で同時に
+\[
+ Y^{\otimes m}=E'_v+Z_v,\quad
+ \log F_v(E'_v)\le ma_v,\quad\cH(Z_v)\le m(\cH(Y)-\delta)
+\]
+となることはない。実際、$B_v=\max(\log F_v(Y),a_v)$ とすれば
+$\cH(E'_v)\le m\cH(Y)+w\log2$、$\log F_v(Z_v)\le mB_v+\log2$。
+$\theta(B_v-a_v)<\delta/2$ が全ての $v\in\Sigma$ で成り立つように $\theta>0$ をとる。
+\eqref{eq:ach} は両者の $P_v$ を $m(\cH(Y)+\theta a_v)+O(1)$ 以下に抑える。
+和をとるときも $O(1)$ しか増えない。無限素点でも二項直和の費用は有界であり、
+各点のブロックを畳む写像の作用素ノルムは $\sqrt2$ 以下だからである。
+$P_v$ の積の加法性により $P_v(Y)-\cH(Y)\le\theta a_v+O(1/m)$ となる。
+$\Sigma$ の外は非正なので、期待値を足すと \eqref{eq:ach} に反する。
+
+次に $\Sigma$ を拡げ、外でリストの全非零テンソルのノルムを $1$ とする。
+$(E_v+Y_v)^{\otimes m}$ の $Y_v$ 因子が $\alpha m$ 個以下の項を集め $E'_v$ とする。
+ノルムの乗法性より $\log F_v(E'_v)\le ma_v$、
+\[
+ a_v=(1-\alpha)\log F_v(E_v)
+  +\alpha\max\{\log F_v(E_v),\log^+F_v(Y_v)\}
+  +\one_{v\mid\infty}\log2 .
+\]
+その加重和は $-(1-\alpha)\sigma h+20\alpha h+\log2=-\sigma h/2+\log2<0$ 以下である。
+残りの和を $Z_v$ とし $u=\exp((\max_v\cH(Y_v)-\cH(Y))/w)$ とおく。
+$E_v=Y-Y_v$ への \eqref{eq:soft} から $e^{(\cH(E_v)-\cH(Y))/w}\le1+u$。
+再び \eqref{eq:soft} を使い、$j>\alpha m$ で $2^{j-\alpha m}\ge1$ を掛けると
+\[
+ e^{(\cH(Z_v)-m\cH(Y))/w}
+ \le\sum_{j>\alpha m}\binom mj(1+u)^{m-j}u^j
+ \le\left(\frac{1+3u}{2^\alpha}\right)^m .
+\]
+$1+3u<2^\alpha$ なら先に否定した分解が得られる。逆向きの不等式が \eqref{eq:choose} である。
+\end{proof}
+
+\subsection{四点に添字を置く}
+ここから定理\ref{thm:obs}のデータと命題\ref{prop:transport}の輸送行列を使う。
+$\beta$ は自由にできる因子の割合、$\lambda$ は誤差の減衰率、
+$C_{\mathrm{mask}}=L_+/L_-$ は箱の尺度の比、$J=1000$ である（\eqref{eq:trconst}、\eqref{eq:boxes}）。
+$A,L,M,T_0$ は次の四点を表す。
+\begin{equation}\label{eq:four}
+ \begin{gathered}
+ \lambda_h=1/100,\quad G_0=2C_{\mathrm{mask}},\quad c_0=\lambda_h\beta\lambda/100,\quad
+ t=\frac{c_0}{100(J+C_{\mathrm{mask}}+5)},\\
+ A=(-1,0),\qquad L=(0,t),\qquad M=(\lambda_h,t),\qquad
+ T_0=(\lambda_h+G_0,0),\\
+ s_A=|AT_0|=1+\lambda_h+G_0,\quad
+ w=\tfrac12(|AL|+\lambda_h+|MT_0|+s_A),\qquad e_{\mathrm{gap}}=w-s_A .
+ \end{gathered}
+\end{equation}
+\begin{center}
+\begin{tikzpicture}[font=\small,pt/.style={circle,inner sep=2pt,fill=ink}]
+\coordinate (a) at (0,0);\coordinate (l) at (3,1.7);
+\coordinate (m) at (6.55,1.7);\coordinate (t) at (11,0);
+\draw[very thick,ink] (a)--node[above left] {$m_-^n$} (l)
+ --node[above] {$D^n$} (m)--node[above right] {$m_+^n$} (t);
+\draw[dashed,slate] (a)--(m);
+\draw[very thick,sea] (a)--node[below] {$s_A$} (t);
+\node[pt,label=left:{$A$}] at (a) {};\node[pt,label=above:{$L$}] at (l) {};
+\node[pt,label=above:{$M$}] at (m) {};\node[pt,label=right:{$T_0$}] at (t) {};
+\node[below right=2pt] at (a) {$\alpha$};\node[below=3.5pt] at (l) {$x$};
+\node[below=3.5pt] at (m) {$y$};\node[below left=2pt] at (t) {$\delta$};
+\end{tikzpicture}\\[2pt]
+{\small\color{slate}上の三辺の記入はワイヤの次元。下の辺には距離を記した。縦横比は模式的である。}
+\end{center}
+標的を挿入した位置を $M$、試す位置を $A,T_0$ で持つ。
+一致したときに $M$ の番号も $A,T_0$ に共有される。$L$ への複製には $AM$ から
+$ALM$ への迂回が要る。その費用は $w-s_A$ に比べて十分小さくする。
+実際、次が成り立つ。
+\begin{equation}\label{eq:detours}
+ \begin{aligned}
+ (|AL|-1)+C_{\mathrm{mask}}(|MT_0|-G_0)&\le5e_{\mathrm{gap}},&
+ |AL|+\lambda_h-|AM|&\le e_{\mathrm{gap}}/10,\\
+ t^2/6\le e_{\mathrm{gap}}&\le t^2/2,&100e_{\mathrm{gap}}&\le c_0 .
+ \end{aligned}
+\end{equation}
+$v\ge1$ で $\sqrt{v^2+t^2}-v$ は $t^2/(3v)$ と $t^2/(2v)$ の間である。
+$1$ から $1+\lambda_h$ までの減少量は微分から $\lambda_h t^2/2$ 以下。
+これと $2e_{\mathrm{gap}}=|AL|-1+|MT_0|-G_0$ から従う。
+
+\step{行列を四点のテンソルにする}
+$H_*$ は行列の尺度、$H_*\le T\le 2H_*$、$\zeta$ は \eqref{eq:saving} の節約の係数である。
+$h=TH_*$、$m_*=\ceil{e^{100X}}$、全ラベル数の上界 $N=\ceil{e^{JX}}$ とする。
+$X=nB\ge100$、$e^X\ge\max(w,\zeta^{-1})$、$H_*\ge e^{150X}$ としてよい。
+ラベル $i$ の第 $j$ チャネルの輸送行列を $R_{ij}\in\GL_D(\Q)$ とした。
+$m^-,m^+$ は列と行にマスクを与える写像で、値の個数は $m_-,m_+$ である。
+入力と出力 $x,y\in\{1,\ldots,D\}^n$ にこれらを成分ごとに作用させ、
+\[
+ (W_i)_{\alpha,x,y,\delta}
+  =\one_{\alpha=m^-(x)}\one_{\delta=m^+(y)}
+       \prod_{j=1}^n (R_{ij})_{y_j,x_j}.
+\]
+と置く。添字 $\alpha,x,y,\delta$ を順に $A,L,M,T_0$ に置く。
+$W_i\otimes S$ では $r\times d$ 行列 $S$ の列を $M$ に、行を $T_0$ に置く。
+$D_*=S_1-S_2$ は標的の差、$D_i$ は補助行列とする。
+$U$ は全補助ラベルの $W_i\otimes D_i$ の $M$ でのスタック、$U'$ はさらに
+$W_*\otimes D_*$ を追加したものとする。空のリストには零ブロックを使う。
+標的の非零行は互いに素で輸送は可逆だから $U'\ne0$。
+
+$n_v$ は局所次数の半分、$\|\cdot\|_v$ は全成分の最大ノルムとし、
+$\cL(Y)=\sum_v n_v\log^+\|Y\|_v$ とおく。
+\eqref{eq:Rheight} は各場所で補助ラベル全体の最大をとってから和をとるので
+\begin{equation}\label{eq:Uheight}
+ \cL(W_*)\le\zeta h/4,\qquad
+ \cL(U)\le(e^{-200X}+e^{-150X})h,\qquad \cL(U')\le4h .
+\end{equation}
+$\|D_*\|_v=\max_a\|S_a\|_v$ と各行列の整性も使った。
+$U'$ の成分数は $N m_-^n m_+^n D^{2n}rd\le ND^{4n}r^2\le e^{10XH_*}$ なので、
+無限素点のノルムを替えても補題\ref{lem:entropy} の $\Lambda$ は $4h+5XH_*\le5h$ 以下である。
+
+各模倣用素数 $\ell$ に対し $I_\ell$ は \eqref{eq:sim} で $D_*$ を近似するラベル集合である。
+$v\mid\ell$ ごとに $I_\ell$ のブロックの和を $U$ に追加する。
+これは $M$ の操作だけででき、\eqref{eq:sim}, \eqref{eq:Rcong} により新しいテンソルは
+$U'$ と $\ell^{b_{\mathrm{sim}}}$ を法として一致する。$b_{\mathrm{sim}}=\floor{e^{-10X}T}$ で、各 $\ell$ の上の $n_v$ の和は $1$。
+従って補題\ref{lem:entropy}でこの場所の重みの総和を $R\ge e^{900X}$、対数精度を
+$a=\min_\ell b_{\mathrm{sim}}\log\ell\ge\tfrac12e^{-410X}h$ とできる。
+弱めて $R\ge e^{512X}$ としても $u=\Lambda/(Ra)\le10e^{-102X}$。二項エントロピーは
+$u(1-\log u)$ 以下、$1/(1-u)\le2$、$w\le e^X$ より
+\begin{equation}\label{eq:cheap}
+ U\ne0,\qquad m_*\big(\cH(U')-\cH(U)\big)
+ \le40(1+102X)e^{-X}<1 .
+\end{equation}
+つまり標的の\textbf{差}を一つ追加する費用は極めて小さい。
+
+\subsection{挿入する位置を一点だけに記録する}
+\notn[位置と寸法]{$U$ は補助ブロック $W_i\otimes D_i$ の番号を点 $M$ にだけ付けたテンソル。
+$H_0=\cH(U)$、$X=nB$ とする。$n$ はチャネル数、$D$ は輸送行列の大きさ、
+$m_\pm$ はマスク数、$d$ は $S_1,S_2$ の列数。$\lambda_h=|LM|$、$w$ は四点の半周長である。}
+配置に関する $\cH$ の凸性と共有番号の複製費用は\ref{sec:convex}で示す。基準値を
+\[
+ P_{\mathrm{ref}}=|AL|n\log m_-+\lambda_h n\log D+|MT_0|n\log m_+
+                         +|MT_0|\log d
+\]
+とおく。次の上下界がある。
+\begin{equation}\label{eq:reference}
+ H_0\le P_{\mathrm{ref}}+|MT_0|n,\qquad
+ \cH(W_*)+|MT_0|\log d\ge P_{\mathrm{ref}}-5e_{\mathrm{gap}}X .
+\end{equation}
+第一式は $L,M$ の $D^n$ ワイヤから作る。$L$ に $x$ を残しそのマスクを $A$ に送る。
+$M$ では入力 $x$ から一つの写像で、補助ラベル $i$、出力 $y$、列 $k$、行 $v$ に
+$(D_i)_{v,k}\prod_j(R_{ij})_{y_j,x_j}$ を対応させる。$y$ のマスクと行を $T_0$ に送る。
+余分は $|MT_0|\log(r/d)\le|MT_0|n$ である。
+
+第二式では四点 \eqref{eq:four} の $L,M$ の共通の高さを $t$ から $v\in\R$ に動かし、
+$W_*$ の値を $f(v)$ と書く。ここだけ $v$ は縦座標である。
+上の構成で行列を除けば $P_{\mathrm{ref}}$ の初めの三項（高さ $v$ で）が上界となる。
+$v=0$ では等号である。実際 $x,y$ のマスクの各ファイバー内の番号を
+$A,T_0$ にそれぞれ $(D/m_-)^n,(D/m_+)^n$ のワイヤで送り、$L,M$ の添字を消すと、
+マスクと合わせて $A,T_0$ の間の $D^n$ 次可逆行列が復元される。従って
+\[
+ f(0)\ge s_A n\log D-n\log(D/m_-)-G_0n\log(D/m_+)
+\]
+はその上界に等しい。上界の $0$ での微分は零なので、左側の割線の傾きと凸性から
+$f(t)\ge f(0)$。上界の増分は \eqref{eq:detours} で高々 $5e_{\mathrm{gap}}X$ である。
+
+\step{標的を一度だけ入れる}
+$W_*$ は標的の輸送行列から作ったテンソルである。
+$C=W_*\otimes S_1$ とし、$M$ の一つの固定ブロックを使い $U$ と同じ形に零で埋める。
+$1\le m\le m_*=\ceil{e^{100X}}$ に対し
+\begin{equation}\label{eq:word}
+ X_m=\sum_{k=1}^m e_k^{(M)}\otimes U^{\otimes(k-1)}\otimes C\otimes U^{\otimes(m-k)}
+\end{equation}
+を作る。位置 $k$ は $M$ だけに付く。
+\[
+ \sigma_0=\zeta/2,\qquad \alpha_0=\frac{\sigma_0}{2(\sigma_0+20)},\qquad
+ L_c=1+w\log\frac3{2^{\alpha_0}-1}.
+\]
+\begin{lem}\label{lem:insertion}
+$\cH(X_m)\le mH_0+L_c$。増分の上界は $m$ に依存しない。
+\end{lem}
+\begin{proof}
+$v$ を再び素点とする。$U'$ は $U$ に差 $W_*\otimes(S_1-S_2)$ のブロックを加えたもの。
+各 $v$ で $\|S_a\|_v$ が小さい方の $a$ を一つ選び、全挿入位置で
+$S_1=S_a+(S_1-S_a)$ と分けて $X_m=E_v+Y_v$ とする。
+位置が区別され $E_v\ne0$。$a=1$ なら $Y_v=0$。
+$a=2$ なら $(U')^{\otimes m}$ の新ブロックを一度だけ使う項を選び、位置を記録して
+ブロック番号を固定番号に付け替えると $Y_v$ を得る。この全操作は $M$ ででき、
+\eqref{eq:cheap} より $\cH(Y_v)\le mH_0+1$。
+一方
+\[
+ \log\|E_v\|_v=(m-1)\log\|U\|_v+\log\|W_*\|_v+\min_a\log\|S_a\|_v .
+\]
+$h=TH_*$、$\cL(Y)=\sum_v n_v\log^+\|Y\|_v$ に戻る。
+$h=TH_*$、$\zeta$ は \eqref{eq:saving} の節約の係数である。\eqref{eq:Uheight} より $m_*\cL(U)\le\zeta h/8$。
+無限素点での Euclid ノルムへの補正は各項で成分数の対数の半分、
+すなわち $(\log m+10mXH_*)/2\le\zeta h/8$ 以下である。
+ここで $m\le2e^{100X}$、$H_*\ge e^{150X}$、$h\ge H_*^2$ を用いた。
+$\Q$ からの重みは変わらず、\eqref{eq:saving} により
+$\sum_v n_v\log F_v(E_v)\le(1/8+1/4-1+1/8)\zeta h=-\sigma_0h$。
+正の部分の和は $E_v,Y_v$ とも $3h$ を $-\zeta h$ の代わりに使って
+$(3+\zeta/2)h<10h$。$h>2\log2/\sigma_0$ なので補題\ref{lem:choice} を適用する。
+\end{proof}

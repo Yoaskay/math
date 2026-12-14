@@ -1,0 +1,524 @@
+\subj{ジェットの線形化と合同を保つ輸送}\label{sec:transport}
+\notn[整数データ]{定理\ref{thm:obs}の標的 $z_*$ と補助ラベル $z_i$ は長さ $f$ の整数ベクトルで、
+$S_1,S_2,D_i$ は $r\times d$ 行列。$i\in I_\ell$ なら $z_i\equiv z_*\bmod\ell^s$。
+$X=nB$、$H_*\le T\le2H_*$、$b_{\mathrm{sim}}=\floor{e^{-10X}T}$ とする。
+どの $I_\ell$ にも属さない補助ラベルは捨てる。}
+\notn[検査]{$p$ は検査用の素数、$P=p^{s-1}$ は最大の Witt 重み。
+$G$ は \eqref{eq:cert} の多項式行列で、次数上限は $C_*TP$、検査する重みは $\rho TP$ までである。}
+\subsection{必要な線形代数の形}
+ここからの $q$ は次数を割り振る整数である。次の定数を用いる。
+\begin{equation}\label{eq:trconst}
+ \begin{gathered}
+ c=10^{-4},\quad \gamma=\min(1,c/(4C_*)),\qquad
+ q=\floor{T/(\gamma n)},\quad a=\tfrac14\min(1,\rho\gamma),\\
+ L_0=4s^2,\qquad W_0=\binom{s+2}3,\quad \beta=a/L_0,\quad
+ C_{\mathrm{dim}}=(2L_0/a)^{W_0},\quad J=1000,\quad \kappa=10J/\beta .
+ \end{gathered}
+\end{equation}
+ここで $\kappa$ は実定数である。$\gamma nq\le T\le2\gamma nq$、
+$H_* /(2\gamma n)\le q\le2H_*/(\gamma n)$ としてよい。
+$z_i$ を $n$ 個の符号付き和で符号化し、各和に対応する因子をチャネルと呼ぶ。
+全 $n$ 因子のうち $\beta n$ 個までを自由にしても復号できるようにする。
+
+整数係数の $(s+1)$ 次上単三角行列をマスクと呼ぶ。
+位置 $(i,j)$ の段数を $w=j-i>0$ とし、各成分の絶対値が $e^{wL}$ 以下の箱を
+$\cX_L$ と書く。次を固定する。
+\begin{equation}\label{eq:boxes}
+ \begin{gathered}
+ r_0=1+1/(8s),\qquad \lambda=1/(128s W_0),\qquad L_-=B/(2W_0),\\
+ C_{\mathrm{mask}}=\min\{r_0^j:j\in\Z_{\ge0},\ \lambda r_0^j\ge\kappa+1\},
+ \qquad L_+=C_{\mathrm{mask}}L_- .
+ \end{gathered}
+\end{equation}
+$\log\#\cX_L\le W_0L+s^2\log3$ なので $m_\pm=\#\cX_{L_\pm}$ に対して
+$\log m_-\le B,\ \log m_+\le C_{\mathrm{mask}}B$ が成り立つ。
+$\|R\|_v$ を成分の最大絶対値とし、有理行列の有限族に対し
+$h(\mathfrak R)=\sum_{v\in M_\Q}\log^+\max_{R\in\mathfrak R}\|R\|_v$
+と定義する。空族では零、一元族では $h(R)$ と書く。
+
+\begin{prop}[合同を保つ輸送]\label{prop:transport}
+ラベル $i\in\{*\}\cup I$ とチャネル $1\le j\le n$ ごとに輸送行列 $R_{ij}\in\GL_D(\Q)$ が存在する。
+$\log D\le H_*$ で、列と行にそれぞれ $\cX_{L_-},\cX_{L_+}$ のマスクを等回数ずつ
+割り当てる共通の写像 $m^-,m^+$ がある。各 $R_{ij}$ は全模倣用素数 $\ell$ で整であり、
+\begin{align}
+ R_{ij}&\equiv R_{*j}\pmod{\ell^{b_{\mathrm{sim}}}}\qquad (i\in I_\ell),\label{eq:Rcong}\\
+ \sum_j h(R_{*j})&\le\zeta TH_*/4,\qquad
+ \sum_j h(\{R_{ij}:i\ne *\})\le e^{-200X}TH_* .\label{eq:Rheight}
+\end{align}
+ここで $\zeta$ は \eqref{eq:saving} の節約の係数である。
+検査用素数 $p$ が十分大きいとき、$\F_p$ 上に $p$ の多項式で次元を抑えられる空間 $V$、
+$d_V=\dim V$、射影 $\pi:V\to\F_p^b$ とその線形切断
+$F^-_\alpha,F^+_{ij,\delta}$ ($\alpha\in\cX_{L_-},\delta\in\cX_{L_+}$) があり
+$1\le d_V/b\le C_{\mathrm{dim}}$ となる。
+列と行に従いそれぞれの切断を対角に並べた写像を $\mathbf F^-,\mathbf F^+_{ij}$ と書くと、
+$p$ で還元した行列で
+\begin{equation}\label{eq:leak}
+ \begin{gathered}
+ \Delta_{ij}=(R_{ij}\otimes I_V)\mathbf F^-
+     -\mathbf F^+_{ij}(R_{ij}\otimes I_b)=E_{ij}+E'_{ij},\\
+ \codim\bigcap_i\ker E_{ij}\le e^{-\lambda B}Db,\qquad
+ \rank E'_{ij}\le e^{-\kappa B}Db .
+ \end{gathered}
+\end{equation}
+$I_V,I_b$ はそれぞれ $V,\F_p^b$ の恒等写像である。
+出力マスクの組 $\delta=(\delta_j)\in\cX_{L_+}^n$ に対し、少なくとも $n-\beta n$ 個の因子で
+$v_j\in\im F^+_{ij,\delta_j}$ となる純テンソル $\bigotimes_j v_j$ が張る空間を
+$\cG_{i,\delta}$ とする。線形写像
+$\cD_\delta:V^{\otimes n}\otimes\F_p^r\to(\F_p^b)^{\otimes n}\otimes\F_p^d$
+が存在して、任意の $x\in\F_p^d$ に対し
+\begin{equation}\label{eq:decode}
+ \begin{aligned}
+ \cD_\delta(v\otimes S_1x)&=\pi^{\otimes n}(v)\otimes x &&(v\in\cG_{*,\delta}),\\
+ \cD_\delta(v\otimes D_ix)&=0 &&(v\in\cG_{i,\delta},\ i\ne *) .
+ \end{aligned}
+\end{equation}
+\end{prop}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node (a) at (0,0) {$(\F_p^b)^D$};\node (b) at (6.3,0) {$(\F_p^b)^D$};
+\node (c) at (0,-1.6) {$V^D$};\node (d) at (6.3,-1.6) {$V^D$};
+\draw[->,ink] (a)--node[above] {$R_{ij}\otimes I_b$} (b);
+\draw[->,ink] (c)--node[below] {$R_{ij}\otimes I_V$} (d);
+\draw[->,sea] (a)--node[left] {$\mathbf F^-$} (c);
+\draw[->,sea] (b)--node[right] {$\mathbf F^+_{ij}$} (d);
+\node[font=\small,text=slate] at (3.15,-.8) {二経路の差が $\Delta_{ij}$};
+\end{tikzpicture}
+\end{center}
+$E$ は全ラベルで共通の小さい商を通り、$E'$ は各ラベルで個別に非常に小さい。
+この二通りの区別は $e^{999X}$ 個もあり得る補助ラベルについて誤差を足すときに必要になる。
+
+\subsection{符号による偏極}
+$f$ はラベルの長さ、$Q\ge f$ は $2$ 冪、チャネル数 $n$ は $Q^2$ の倍数である。
+$\cA$ を $n\times f$ 符号行列、行を $a_j$ とする。任意の $v\in\R^f$ について
+\begin{equation}\label{eq:moments}
+ \sum_j(a_jv)^2=n\|v\|_2^2,\qquad \sum_j(a_jv)^4\le3n\|v\|_2^4
+\end{equation}
+となるようにできる。実際、$\F_Q$ の異なる $f$ 元 $x$ を列に、
+$(u,w)\in\F_Q^2$ を行にとり $(-1)^{\tr_{\F_Q/\F_2}(ux+wx^3)}$ を成分とする。
+異なる二列または四列の積の平均は零。四元の和が零のときは三乗和が
+$(x_1+x_2)(x_1+x_3)(x_2+x_3)\ne0$ なので指標の直交性が使える。
+従って四次平均は $3\|v\|_2^4-2\sum v_i^4$。行を等回数繰り返せばよい。
+
+以下 $c=10^{-4}$、$P=p^{s-1}$ とし、次数は第 $h$ スロットの重みを $p^h$ として測る。
+\begin{lem}[平行移動と可換な偏極]\label{lem:polar}
+\eqref{eq:moments} の下、固定した $n,f,s,q\ge1$（$q\ge2$）と十分大きい $p$ に対し、
+$W_s^f$ 上の次数 $\le cnqP$ のスカラー多項式から $W_s^n$ 上の多項式への次数付き
+$\F_p$ 線形写像 $\cT$ があり、$1$ を保ち、各チャネルの次数は $\le sqP$、
+\[
+ (\cT g)(\cA z+\Xi)=\big(\cT(g(z+\,\cdot\,))\big)(\Xi)
+\]
+が任意の形式 Witt 変数 $z,\Xi$ で成り立つ。
+\end{lem}
+これは \abc\ Lemma 5.1 である。証明を \ref{sec:polar} に記す。
+$q=\floor{T/(\gamma n)}$ と選んだので $C_*TP\le cnqP$ であり、検査行列 $G$ に成分ごとに適用できる。
+定数行列の右乗算と可換であり、次数付きであるから \eqref{eq:cert} は
+$\cA z_i$ で像に横断的な増分についても重み $\rho TP$ まで保たれる。
+整数 $y_{ij}=(\cA z_i)_j$ と中心元
+$\tau_{ij}=\iota(y_{ij})$, $\iota(y)=I+yE_{1,s+1}$ を使う。$E_{uv}$ は行列単位である。
+\[
+ |y_{*j}|\le e^{3H_*/K},\qquad
+ |y_{ij}|\le\exp(e^{-389X}H_*)\ (i\ne *),\qquad
+ \tau_{ij}\equiv\tau_{*j}\pmod{\ell^s}\ (i\in I_\ell).
+\]
+最初の二式は $f$ を固定した上で $H_*$ を大きくすればよい。
+
+\subsection{正規形とジェットの係数汎関数}
+$W_s$ は長さ $s$ の $p$ 典型 Witt ベクトル、$\iota(y)=I+yE_{1,s+1}$ は中心方向への移動である。
+$s\ge2$ では整数 $t$ と $t+p$ の Witt 像が違う。そこで中心の位置では全スロットを残し、
+第一上対角線の方向には基底だけを使う。例えば $s=2$ なら
+$[I+xE_{12},I+yE_{23}]=\iota(xy)$ で中心の変位を作れる。
+
+$\mathrm{UT}_{s+1}$ は対角成分が全て $1$ の上三角行列群で、位置 $(i,j)$ の段数は $w=j-i$。
+標数 $p$ の環 $A$ に対し $\mathrm{UT}_{s+1}(W_s(A))$ で計算する。
+$I_w$ を先頭 $w$ スロットが零のイデアルとし、段数 $w$ の成分が $I_w$ に入る
+行列の群を $H_{\mathrm{nf}}$ とする。$I_u I_v\subset I_{u+v}$ は \eqref{eq:pure} によるので、
+積と有限幾何級数による逆行列で閉じる。逆に段数 $w$ の成分のスロット $0,\ldots,w-1$
+だけを許すアフィン空間を $\cL$ とする。全ての $g$ は唯一に
+$g=N(g)h$, $N(g)\in\cL$, $h\in H_{\mathrm{nf}}$ と書ける。実際、$L=N(g)$ を求める式
+\[
+ L_{ij}+h_{ij}=g_{ij}-\sum_{i<k<j}L_{ik}h_{kj}
+\]
+を低い段から解き、右辺のスロットを切り分ける。台が素なスロット同士には繰り上がりがない。
+従って $N(gN(g'))=N(gg')$ で、$L\mapsto N(gL)$ は左作用を定める。
+整数成分は Witt 環に写す。$e(t)=I+tE_{i,i+1}$ について $N(ge(t))$ は固定 $g$ なら
+$t\bmod p$ のみに依存し、$\iota(y)$ は中心に全 Witt ベクトルを加える。
+
+段数 $w$ の第 $h$ スロットの \textbf{Carnot 次数}を $wp^h$、
+\textbf{増分の重み}を $p^h$ とする。積の双斉次性により、行列積で段数を足す計算と
+正規形への分解は Carnot 次数で斉次である。単位行列からの増分に適用したとき、
+出力の第 $h$ スロットの各項は増分の重みが $p^h$ 以上となる。
+固定元による共役でも同じである。$g(1+U)g^{-1}=1+gUg^{-1}$ の各成分は
+$U$ の成分の Witt 線形結合だからである。
+
+$L_0=4s^2$、$P=p^{s-1}$、$a=\tfrac14\min(1,\rho\gamma)$ とした。
+$\cL$ 上の Carnot 次数 $\le L_0qP$ の多項式の $\F_p$ 双対を $V$ とし、$d_V=\dim V$ とする。
+$0<\alpha<1$ について、次の係数汎関数の張る空間をパケットと呼ぶ。
+\[
+ \cB_g(\alpha)=
+ \operatorname{span}\{f\mapsto[\Delta^I]f(N(g\Delta)):\ |I|_{\mathrm{inc}}\le\alpha qP\}
+ \subset V,\qquad \cB_g=\cB_g(a).
+\]
+$\Delta$ は正規形の増分であり、$|I|_{\mathrm{inc}}$ はその増分の重みである。
+重み $\le\alpha qP$ の単項式の数を $b(\alpha)$、$b=b(a)$ とし、
+$\pi:V\to\F_p^b$ は重み $\le aqP$ の単項式 $M$ に対する値を並べる射影とする。
+
+\begin{lem}\label{lem:packet}
+パケットは $N(g)$ のみに依存し、左移動の双対作用で $\cB_g(\alpha)$ は
+$\cB_{g'g}(\alpha)$ に移る。次元は $b(\alpha)$ で、$\pi$ は $\cB_g$ を
+$\F_p^b$ に同型に写す。その逆を $F_g$ とする。$0\le t\le1/4$ に対し
+\begin{equation}\label{eq:bcount}
+ \frac{d_V}{b}\le C_{\mathrm{dim}},\qquad
+ \frac{b(a+t)}b\le \left(1+\frac{t+W_0/q}{a}\right)^{W_0}
+\end{equation}
+が $q$ が十分大きいとき成立する。
+\end{lem}
+\begin{proof}
+全上単三角群の増分を許しても、先に $N(\Delta)$ に替えると上記の重みの下界から
+所定の係数だけを使う。逆は制限である。$h\in H_{\mathrm{nf}}$ に対して
+$N(gh\Delta)=N(g(h\Delta h^{-1}))$ なので両方向の共役の下界よりパケットが一致する。
+左移動は作用の合成から従う。$f\mapsto f(N(gL))$ は Carnot 次数で単項式を並べると
+単三角である。$g$ の変数を使わない項は元の単項式、他は $L$ に関して次数が下がる。
+増分の重みが指定範囲の単項式に絞った主小行列も単三角であり、同型と次元の主張を得る。
+
+スロット数は $\sum_{w=1}^s w(s+1-w)=W_0$。正の重み $c_j$ に関して次数 $R$ 以下の
+単項式の数は指数に単位立方体を貼ると
+$R^{W_0}/(W_0!\prod c_j)$ 以上、$(R+\sum c_j)^{W_0}/(W_0!\prod c_j)$ 以下。
+増分の重みの和が $W_0P$ 以下なので \eqref{eq:bcount} が従う。
+$d_V$ も $q,s$ が固定なら $p$ の多項式で抑えられる。
+\end{proof}
+
+\step{復号写像}
+$F_g$ は $\pi$ を $\cB_g$ に制限した写像の逆、$\cT$ は符号行列 $\cA$ に伴う偏極である。
+標的または補助ラベル $z_i$ の第 $j$ 符号和 $y_{ij}=(\cA z_i)_j$ に対し
+$\tau_{ij}=\iota(y_{ij})$ とした。入出力のマスク $\alpha,\delta$ に
+$F^-_\alpha=F_\alpha$, $F^+_{ij,\delta}=F_{\tau_{ij}\delta}$ を割り当てる。
+独立な正規形変数を $L_j$ として、$\cT G$ の第 $j$ チャネルに
+$N(\delta_j^{-1}L_j)$ の中心成分を代入して $G_\delta$ と書く。
+$L_j=N(\tau_{ij}\delta_j\Delta_j)$ でこれは中心性から $y_{ij}$ と中心増分の Witt 和を読む。
+よって $G_\delta$ は \eqref{eq:cert} の増分の恒等式を持つ。
+$\pi^{\otimes n}$ の座標を与える単項式の積 $M$ に対して
+\[
+ \big(\cD_\delta(v\otimes u)\big)_M=\langle v,MG_\delta\rangle u
+ \qquad(u\in\F_p^r)
+\]
+とする。代入の第 $h$ スロットは Carnot 次数 $\le sp^h$ なので、各チャネルで
+$MG_\delta$ の次数は $(s^2+sa)qP\le L_0qP$。
+自由なチャネルでは増分の重み $L_0qP$ までの係数で $V$ を張る。
+左作用は可逆で Carnot 次数が増分の重み以上だからである。
+残りでは $aqP$ まででよい。全重みは $(a+\beta L_0)nqP<\rho TP$ なので、
+補助点では零、標的では $M I_d$ に係数汎関数を適用したものが得られる。
+これが \eqref{eq:decode} である。
+
+\subsection{一つの基本方向での補間}
+\notn[補間]{$g$ は整数上単三角行列。$\cB_g\subset V$ は $g$ で重み $aqP$ までの
+係数を読む汎関数の空間で、$q=\floor{T/(\gamma n)}$、$P=p^{s-1}$ である。
+$F_g:\F_p^b\to\cB_g$ は共通の射影 $\pi$ の制限の逆。$R_{ij}$ は $p$ を選ぶ前に有理数上で作る。}
+長さ $D'$ の二つの列 $x=(g_u)$, $y=(g'_v)$ の間の可逆有理行列 $R$ について、誤差を
+\[
+ \Delta_{y,x}(R)=[R_{vu}(F_{g_u}-F_{g'_v})]_{v,u},\qquad
+ \operatorname{err}_{y,x}(R)=\frac{\rank\Delta_{y,x}(R)}{D'b}
+\]
+で測る。$p$ は可逆に還元できるほど大きいとする。ブロック行列全体の階数である。
+\begin{equation}\label{eq:compose}
+ \Delta_{z,x}(SR)=(S\otimes I_V)\Delta_{y,x}(R)+\Delta_{z,y}(S)(R\otimes I_b)
+\end{equation}
+だから誤差は合成で劣加法的である。$U_x=\bigoplus_u\cB_{g_u}$ と書くと核は
+$(R\otimes I_V)U_x\cap U_y$ と同型。共通の $\pi$ が出力座標を一意にするからである。
+従って逆行列、両列の共通左移動で誤差は変わらない。直和では長さによる加重平均となる。
+置換ならマスクが合わない添字の割合が上界で、リストを反復し長さをそろえれば
+経験分布の全変動距離以下で対応を選べる。
+$h_{\mathrm{row}}$ は行列族の高さ $h=\sum_v\log^+\max_R\|R\|_v$ で
+無限素点だけを最大絶対行和ノルムに替えたものとする。
+各層で族全体の最大をとっても積で劣加法的、対角反復と置換で不変である。
+
+\begin{lem}[補間次数から $P$ を除く]\label{lem:lower-degree}
+$e(t)=I+tE_{i,i+1}$ とする。$t\in\F_p$ と $v_0\in\cB_{ge(t)}$ に対し、
+次数 $\le L_0q$ の $V$ 値多項式 $w$ があり $w(t)=v_0$、かつ
+\[
+ [u^h]w(x+u)\in\cB_{ge(x)}\big(a+(h+1)/q\big)
+ \quad(x\in\F_p,\ (h+1)/q\le1/4).
+\]
+ここで $e(x)$ の成分は任意の持ち上げでよい。
+\end{lem}
+\begin{proof}
+$[x]=(x,0,\ldots,0)$ は Witt 代表で、$P=p^{s-1}$ とする\cite[Lemma 7.2]{ABC}。
+$f\mapsto[\Delta^I]f(N(ge([T'])\Delta))$、$|I|_{\mathrm{inc}}\le aqP$ の線形結合で
+$v(t)=v_0$ となる $v(T')$ を作る。次数は $\le L_0qP$。
+$e([x+u])=e([x])e([u])h_u$ と書けば $h_u=e([x+u]-[x]-[u])\in H_{\mathrm{nf}}$。
+右の $H_{\mathrm{nf}}$ 不変性から $ge([x])$ の後の全群増分を
+$e([u])h_u\Delta h_u^{-1}$ とできる。共役においては $u$ を係数とみなせるから、
+$u$ に重み $1$ を与えれば第 $j$ スロットの増分重みは $p^j$ 以上。
+従って $[u^d]v(x+u)$ は幅 $a+d/(qP)$ のパケットに入る（$d\le qP/4$）。
+
+$A(T')=(T'-t)^{P-1}v(T')$ とし
+$w(X')=\sum_{h\ge0}([(T')^{hP+P-1}]A(T'))(X')^h$ とおく。
+$A(T')=\sum_{i<P}(T')^i A_i((T')^P)$ と分け、$(x+u)^P=x+u^P$ を使うと
+$[u^h]w(x+u)=[u^{hP+P-1}]A(x+u)$。$x=t,h=0$ なら $v_0$ が出る。
+一般には $v(x+u)$ の次数 $hP$ から $(h+1)P-1$ の係数しか使わない。
+\end{proof}
+
+\step{Hermite 補間}
+ここでの $\nu$ は各節点で使う Taylor 係数の個数、$m$ は節点数である。
+$L_0=4s^2$、$W_0=\binom{s+2}3$ とし、幅の増分 $\sigma$ を使って
+\begin{equation}\label{eq:interpars}
+ W_0/q\le\sigma\le1/4,\quad 2W_0\sigma/a\le1,\quad
+ \nu=\floor{\sigma q},\qquad m=\ceil{L_0q/(\sigma\nu)}.
+\end{equation}
+と選ぶ。$\nu\ge\sigma q/2$, $m\le3L_0/\sigma^2$, $m\nu\le3L_0q/\sigma$。
+次数 $<m\nu$ の多項式を $j=0,\ldots,m-1$ での通常の Taylor 係数
+$0,\ldots,\nu-1$ に移す同型を $\Phi$ とする。
+\[
+ R_t=\Phi(f(X')\mapsto f(X'+t))\Phi^{-1}
+\]
+は $ge(j)$ から $ge(t+j)$ への輸送で各節点を $\nu$ 回反復する。逆は $R_{-t}$。
+$C_a=2+8W_0/a$ とおくと誤差は $C_a\sigma$ 以下であり、
+共通の $m,\nu$ と $|t|\le S$ でのブロック対角行列族の $h_{\mathrm{row}}$ は
+$10m\nu\log(2+m+S)$ 以下である。
+
+実際、両側のパケットを幅 $a+\sigma$ に広げ、$m'=m-\ceil{L_0q/\nu}$ とする。
+最初の $m'$ 節点ごとにもとのパケットの基底をとり、各ベクトルに補題\ref{lem:lower-degree}
+を適用する。その多項式に、当該節点 $j$ で $(X'-j)^h$、他の $m'-1$ 節点で零という
+$\nu$ 次未満のジェットを与える次数 $<m'\nu$ の Hermite 多項式を掛ける
+（$0\le h<\nu$）。積の次数は $<m\nu$、両側の全標本は広げたパケットに入る。
+入力側では各節点で $h$ 次に指定基底、より低次に零となる三角性により $m'\nu b$ 本が独立。
+従って上の交わりの次元は少なくともこれだけある。元の幅に戻すと両側でそれぞれ
+$m\nu(b(a+\sigma)-b)$ しか失わない。\eqref{eq:bcount} から
+\[
+ \operatorname{err}\le\frac{\ceil{L_0q/\nu}}m+
+ 2\left((1+2\sigma/a)^{W_0}-1\right)\le C_a\sigma .
+\]
+
+$\Phi^{-1}$ の基本多項式は
+\[
+ Q_j(X')\left.\left(\frac{U^h}{Q_j(j+U)}\bmod U^\nu\right)\right|_{U=X'-j},
+ \qquad Q_j(X')=\prod_{i\ne j,\ 0\le i<m}\left(\frac{X'-i}{j-i}\right)^\nu .
+\]
+$Q_j$ と切断逆数はそれぞれ $(m!)^\nu$ で分母が払える。後者では
+$\prod_{i\ne j}(1+U/(j-i))^{-\nu}$ の次数 $d$ の分母は $(m!)^d$ を割る。
+従って $R_t$ は $t$ の多項式として素数 $>m$ で整であり、
+全有限素点の寄与は高々 $2\nu\log(m!)$。
+基本多項式の係数絶対値の和は $(m+1)^{(m+1)\nu}4^{m\nu}$ 以下である。
+各逆数因子の切断係数和が二項公式で $4^\nu$ 以下だからである。
+節点を移して展開するコストは $(1+m+S)^{m\nu}$ 倍以内、行和でさらに $m\nu$ 倍。
+対数を足せば上の高さ上界が出る。
+
+\begin{lem}[Taylor 展開による合同の補正]\label{lem:correct}
+$R_t$ は $m$ 節点、各 $\nu$ 係数の平行移動行列とする。
+$\sigma\ge e^{-X}$、全模倣用素数が $m$ より大きいとし、
+割り当てた $\ell$ で $t\equiv t_0\bmod\ell$ とする。
+$b_s=b_{\mathrm{sim}}=\floor{e^{-10X}T}$ とおき
+\[
+ 0\le c_u<\ell^{b_s},\quad c_u\equiv(t_0-t)^u\bmod\ell^{b_s},\qquad
+ \widetilde R_t=\sum_{0\le u<b_s}c_u[Z^u]R_{t+Z}
+\]
+とする。この行列は可逆で全模倣用素数で整、
+$\widetilde R_t\equiv R_{t_0}\bmod\ell^{b_s}$ となる。
+リストは $R_t$ と同じままで誤差は $C_a\sigma+e^{-8X}$ 以下である。
+$|t|\le S$、共通の $m,\nu$ なら $t_0,\ell$ が様々でも族全体の $h_{\mathrm{row}}$ は
+\begin{equation}\label{eq:correctcost}
+ 30m\nu\log(2+m+S)+b_s e^{-399X}H_*
+\end{equation}
+以下である。
+\end{lem}
+\begin{proof}
+$Z=t_0-t$ の高次項は所定の法で消え、単項式座標での演算は $c_0=1$ より単三角である。
+節点 $j$ の次数 $h$ の行で $[Z^u]R_{t+Z}$ は、$h+u<\nu$ なら $R_t$ の次数 $h+u$
+の行の $\binom{h+u}{u}$ 倍である。これは $[U^hZ^u]f(j+t+U+Z)$ をとれば分かる。
+一節点内の出力マスクは同じだから、誤差行列にも同じ関係がある。
+各節点末尾の $b_s$ 行を除いて行空間は広がらない。例外の寄与は高々
+\[
+ \frac{m b_s d_V}{m\nu b}\le C_{\mathrm{dim}} b_s/\nu
+ \le8C_{\mathrm{dim}}n e^{-9X}\le e^{-8X}.
+\]
+高さには先の共通分母が $Z$ を特殊化する前から使える。
+基本多項式に $j+t+U+Z$ を代入する係数和の増加は $(2+m+S)^{m\nu}$ 倍以下、
+$c_u$ を掛けて足すコストは係数和の上で $\ell^{b_s}$ 倍以下。これで \eqref{eq:correctcost} が出る。
+\end{proof}
+
+\subsection{上単三角行列の箱を広げる}
+\notn[箱の尺度]{$\cX_L$ は第 $w$ 段の成分の絶対値が $e^{wL}$ 以下のマスクの集合。
+$\mu_L$ はその一様分布で、各マスクを同数ずつ並べた列で表す。$r_0=1+1/(8s)$、
+$W_0=\binom{s+2}3$、$L_-=B/(2W_0)$、$L_+=C_{\mathrm{mask}}L_-$ とする（\eqref{eq:boxes}）。}
+$L_*\in\{L_-,L_+\}$ の格子 $L_*r_0^j$ 上で任意の点からより大きい
+$L_{\mathrm{end}}\le20H_*$ まで進む。$L$ から $r_0L$ への一歩で
+\begin{equation}\label{eq:stepsigma}
+ \sigma_L=e^{-L/32}+e^{-L_*/32}\sqrt{L/L_{\mathrm{end}}}+\eta
+\end{equation}
+とする。通常は $\eta=0$、歩数が $500X/\log r_0$ 以下なら補正用に $\eta=e^{-X}$
+も許す。各歩で \eqref{eq:interpars} の $\sigma$ を $\sigma_L$ とし、節点数 $m$ と係数数 $\nu$ を決める。
+$B,n,H_*$ の順に十分大きくすればその条件を満たす。
+実際 $\sigma_L\gg_{L_*}H_*^{-1/2}$ で $q\ge H_*/(2\gamma n)$ である。
+$m=O_{s,L_*}(H_*)$ は全模倣用素数より小さい。
+
+\step{一歩の作り方}
+$g,u$ を独立に $\mu_L,\mu_{r_0L}$ に従わせる。
+$u$ は $U_s=3s^3 2^s$ 個以下の第一上対角線の移動の積で、各シフトは
+$\ceil{e^{r_0L}}$ 以下の絶対値にできる。実際、行の降順で各一成分を作れば交差項がなく、
+段数 $w$ の成分を底 $\ceil{e^{r_0L}}$ で展開すれば、高々 $w$ 個の
+$w$ 因子の積の和に書ける（端点の冪は一つの積にする）。各積を交換子
+\[
+ [I+xE_{ij},I+yE_{jk}]=I+xyE_{ik},\qquad [A,B]=ABA^{-1}B^{-1}
+\]
+の反復で作ると長さは $l_1=1,l_w=2l_{w-1}+2$ である。
+零移動で長さをそろえ、$g$ をこの語に沿って $gu$ に動かして最後に $\mu_{r_0L}$
+に合わせる。一移動ごとに節点のずれ $e(j)$ を置換で入れ、Hermite ブロックの後に
+置換で取り除く。
+
+左右いずれかの移動元の各段の大きさが $\xi e^{wL}$ 以下なら、箱の各成分は
+$s\xi e^{wL}$ 以内しか動かず、境界の帯の割合を足すと箱から出る割合は
+$2s^3\xi$ 以下。語の途中の積を $F$ とすると節点を入れるには
+$gF e(j)=(gF e(j)F^{-1})F$ を使う。
+$F,F^{-1}$ の段数 $w$ の成分は積の展開から $(2U_s)^w e^{wr_0L}$ 以下。
+行列単位の両側の段数の和は $w-1$ で、$m\le3L_0e^{L/16}$ なので
+$\xi_L=3L_0(2U_s)^s e^{-13L/16}$ が使える。
+最後の対応には $g$ を固定すると $\xi=e^{-L/(8s)}$ が使える。
+従って一歩の誤差は
+\[
+ U_s(C_a\sigma_L+4s^3\xi_L)+2s^3e^{-L/(8s)}
+\]
+以下となる。分布の比較は、固定した語や節点ごとに列を反復し、
+一致するマスクを最大数対応させて残りを任意に全単射で結ぶ操作で実現する。
+
+\step{全歩の和}
+一移動の誤差係数は $C_a=2+8W_0/a$、一歩の移動数は $U_s$ 以下である。
+歩数を $j_0$ とすると $\sum_L\sqrt{L/L_{\mathrm{end}}}\le(\sqrt{r_0}-1)^{-1}$ であり、指数減衰の
+和は最初の項の二倍以下にできる。従って誤差の和は
+\begin{align}
+ &U_s C_a\big((2+(\sqrt{r_0}-1)^{-1})e^{-L_*/32}+j_0\eta\big)
+  +8s^3U_s\xi_{L_*}+4s^3e^{-L_*/(8s)}
+ \le e^{-L_*/(64s)} .\label{eq:patherror}
+\end{align}
+$\eta$ 以外の項には $B$、$\eta$ の項には $n$ を大きく使った。
+一歩の高さは順逆とも $\log(2+m+\ceil{e^{r_0L}})\le3L$ より
+$90L_0U_s qL/\sigma_L$ 以下。従って全体では
+\begin{equation}\label{eq:pathheight}
+ h_{\mathrm{row}}\le C_s e^{L_*/32}qL_{\mathrm{end}},\qquad
+ C_s=90L_0U_s/(\sqrt{r_0}-1).
+\end{equation}
+一歩に必要な長さ $\#\cX_L\,\#\cX_{r_0L}\,m\nu$ の積にそろえて反復する。
+各歩は $O_s(1)$ 層で、長さの積の対数は $O_s(L_{\mathrm{end}}+\log^2 H_*)$。
+これは $\log(m\nu)\le3\log H_*$、$j_0\le2\log H_*/\log r_0$ と箱の個数から従う。
+移動がなければ初めの箱の恒等行列を使う。
+
+\subsection{標的での経路と補助ラベルでの置換の補正}
+$\cA$ は符号行列、$z_i$ はラベル（$i=*$ が標的）とする。チャネル $j$ を固定して
+$y_i=(\cA z_i)_j$、$\tau_i=I+y_iE_{1,s+1}$ と書く。
+$\tau_i\mu_L$ は箱 $\cX_L$ の一様分布を中心元 $\tau_i$ で左移動したもの。
+目標は $\mu_{L_-}$ を $\tau_i\mu_{L_+}$ に運ぶことである。
+まず全ラベル共通の行列 $P_0$ で $L_-$ から $L_+$ に広げる。
+$X=nB$ とし、$L_+ r_0^j$（$j\ge0$）のうち
+\[
+ L_{\mathrm{sk}},\quad L_b,\quad L_{\mathrm{end}}
+ \qquad\text{をそれぞれ}\qquad
+ e^{-388X}H_*,\quad e^{-300X}H_*,\quad 10H_*/K
+\]
+以上の最初の点とする。各点はその下界の $r_0$ 倍以下で
+$L_{\mathrm{sk}}\le L_b/2<L_{\mathrm{end}}$ とできる。
+
+\step{標的の移動}
+$\mu_{L_{\mathrm{sk}}}$ から $L_{\mathrm{end}}$ まで $L_*=L_+$, $\eta=e^{-X}$ として広げる。
+$L_{\mathrm{end}}/L_{\mathrm{sk}}\le e^{500X}$ だから許される。
+そこで $\tau_*\mu_{L_{\mathrm{end}}}$ に置換で合わせ、全マスクに左から $\tau_*$ を掛けて
+逆の道をたどる。中央成分しか動かないため置換の不一致率は
+\[
+ \frac{|y_*|}{2\floor{e^{sL_{\mathrm{end}}}}+1}\le e^{-(10s-3)H_*/K}.
+\]
+これを中央の経路と呼ぶ。補助ラベルでの置換の修正に備え、
+$h\in\cX_{L_b}$ ごとにこの経路を複製し、各マスクに左から $h$ を掛ける。
+
+$\mu_b=\mu_{L_b}$ とし、独立な $h\sim\mu_b$, $g\sim\mu_{L_{\mathrm{sk}}}$ に対する
+$hg$ の分布を $\mu_{bg}$ と書く。$P_0$ の後の経路は
+\begin{equation}\label{eq:route}
+ \mu_{L_+}\to\mu_b\to\mu_{bg}
+ \xrightarrow{\ \text{中央}\ }\tau_i\mu_{bg}
+ \to\tau_i\mu_b\to\tau_i\mu_{L_+}.
+\end{equation}
+外側は通常の拡大と左移動した逆行程である。中央の隣の二本は $L_{\mathrm{sk}}\le L_b/2$ より
+不一致率 $\le2s^3e^{-L_b/2}$ の置換。出力は $\tau_i$ を外した順序で並べれば、
+中心元が $h$ と可換なのでこれら四本は共通にとれる。
+
+\step{補間ブロックを取り替える}
+$i\in I_\ell$ を固定する。ラベルの合同から $\tau_i\equiv\tau_*\bmod\ell^s$ である。
+中央の経路は置換と補間を交互に、両端を置換として並べる。
+逆補間も $ge(t)$ から $-t$ だけ動く順補間として表せる。$h$ を掛ける前の各ブロックで、
+開始マスクの上三角成分とシフトだけを $[0,\ell^s)$ の代表に替える。
+両端のマスク列は元と $\ell^s$ を法として一致する。
+補題\ref{lem:correct} で元のシフトを $t_0$ として補正し、各 $h$ に同じ行列を使う。
+こうして補間行列は標的のものと $\ell^{b_{\mathrm{sim}}}$ を法として一致する。
+中央の経路全体の両端には元の入力列と $\tau_i$ による出力列を指定する。
+
+\step{合っていたマスクが合わなくなった所を直す}
+一つの置換で対応する両端の新しいマスクを $h$ を掛ける前で $u,v$ とする。
+それらの最大成分の対数は $e^{-380X}H_*$ 以下である。
+端の箱、補助点の $y_i$、還元した代表の対数上界はそれぞれ
+$sr_0e^{-388X}H_*, e^{-389X}H_*, se^{-399X}H_*$、節点は $3L_0e^{2X}$ 未満であり、
+積の対数にはさらに一回につき $\log(s+1)$ を足せばよい。
+
+元から不一致ならそのまま費用に含める。合っていた辺では $u\equiv v\bmod\ell^s$。
+列 $(hu)_h$ を $(hv)_h$ に移す行列を $\ell^{b_{\mathrm{sim}}}$ を法として恒等になるように作る。
+$u^{-1}v$ の段数 $w$ の各成分 $a'$ は $\ell^s$ で割れる。
+$a'$ を $w-1$ 個の $\ell$ と $a'/\ell^{w-1}$ の積とすれば、全因子が $\ell$ の倍数である。
+行の降順の積と先ほどの交換子で $U_s$ 個以下の第一上対角移動に分解する。
+全シフトと途中のマスクの対数サイズは $e^{-370X}H_*$ 以下。
+逆行列の有限幾何級数と積の評価が、それまでの上界に $1$ を足したものの
+$s$ だけに依存する定数倍で済むからである。
+
+各 $h\in\cX_{L_b}$ を $\sigma=e^{-X}$ での節点数と係数数の積 $m\nu$ 回反復する。
+一移動 $u_0\to u_0e(t)$ に
+$hu_0$ からの $t_0=0$ の補正ブロックを使う。
+節点 $j$ を入れる側の $h$ に対し、ずらさない側の $h'=hu_0 e(j)u_0^{-1}$ が箱に
+入る限りこれを対応させる。これが出力側でも正しいことは
+\[
+ h'u_0=hu_0e(j),\qquad h'u_0e(t)=hu_0e(t+j)
+\]
+から従う。部分単射を一度だけ置換 $\Pi$ に延長し、出口では $\Pi^{-1}$ を使う。
+平行移動元の対数サイズは $L_b/2$ 以下なので各置換の不一致率は $2s^3e^{-L_b/2}$ 以下。
+補正ブロックは $\ell^{b_{\mathrm{sim}}}$ を法として恒等であり、置換で共役しても
+任意に対応させた部分を含め同じ合同が成り立つ。一移動の誤差は
+\begin{equation}\label{eq:repcost}
+ \delta_{\mathrm{rep}}=C_a e^{-X}+e^{-8X}+4s^3e^{-L_b/2}
+\end{equation}
+以下である。元の各辺で独立に直し、同じ反復を再利用する。直和で平均をとるので
+一層の誤差の増加は $U_s\delta_{\mathrm{rep}}$ 以下、層全体は元の置換と合同である。
+
+\begin{proof}[命題\ref{prop:transport} の証明の完結]
+入力と出力のマスクの列の長さを $D$ にそろえる。
+中央では標的にも同じ $m\nu$ の反復を使い、この反復数、$h$ の箱の個数、中央の拡大の
+長さの積をとる。さらに $L_-\to L_+$ と $L_+\to L_b$ の長さを掛け共通の $D$ とする。
+逆行程は順行程と同じ番号付けなので中央の入出力は同じ添字 $(x,h,c')$ で
+$hg(x),\tau_i hg(x)$ となる。従って結合部の反復と並べ替えを全ラベル、全チャネルで
+共通にでき、$m^\pm$ の各ファイバーは等しい。整性と \eqref{eq:Rcong} が保たれ、
+$\log D=O_s(H_*/K+L_b+L_++\log^2 H_*)\le H_*$。
+
+添字 $j$ を戻し、輸送を共通の最初の拡大 $P_0$ と残り $Q_{ij}$ に分け、$R_{ij}=Q_{ij}P_0$ と書く。
+$W_0$ はスロット数、$\beta$ は自由にするチャネルの割合である。$\lambda=1/(128sW_0)$、
+$\kappa=10J/\beta$ に対し、\eqref{eq:patherror} より誤差は $P_0$ で $e^{-\lambda B}$ 以下、
+$Q_{ij}$ の四つの拡大・逆行程で各 $e^{-(\kappa+1)B}$ 以下。
+補正前の中央の補間と置換の層数を $N_1,N_2=O_s(X)$ と書くと、$Q_{ij}$ の誤差は
+\[
+ 4e^{-(\kappa+1)B}+4s^3e^{-L_b/2}+e^{-(10s-3)H_*/K}
+       +N_1e^{-8X}+N_2U_s\delta_{\mathrm{rep}}\le e^{-\kappa B}.
+\]
+\eqref{eq:compose} の第一項を $E_{ij}$、第二項を $E'_{ij}$ とすれば、第一項は
+$P_0$ の誤差行列の共通核上で消える。これで \eqref{eq:leak} が示された。
+
+$h$ を行列の成分の高さ、$\zeta$ を \eqref{eq:saving} の節約の係数とする。
+$q=\floor{T/(\gamma n)}$ と \eqref{eq:pathheight} から
+\[
+ \sum_j h(R_{*j})\le\frac{C_s e^{L_+/32}T}{\gamma}
+              (L_++2L_b+20r_0H_*/K)\le\zeta TH_*/4 .
+\]
+補助ラベルでは短い語を恒等写像で埋めて層をそろえる。中央は修正を含め $O_s(X)$ 層で、
+各層では $m,\nu$ が共通、シフトの対数は $e^{-370X}H_*$ 以下、$\sigma\ge e^{-X}$。
+よって \eqref{eq:correctcost} から一層の族全体の高さは $O_s(qe^{-369X}H_*)$。
+実際 $b_{\mathrm{sim}}\le2\gamma nq e^{-10X}$ で最後の項も吸収できる。従って
+\[
+ \sum_j h(\{R_{ij}:i\ne *\})
+ \le\frac T\gamma\big(C_s e^{L_+/32}(L_++2L_b)+O_s(Xe^{-369X}H_*)\big)
+ \le e^{-200X}TH_* .
+\]
+$B$ を固定後に $K$ を大きくし、次いで $n$ を大きくして $L_b/H_*\le r_0e^{-300X}$
+を使い、最後に $H_*$ を大きくした。全ての有理行列を決めた後に、十分大きい $p$ で
+冒頭の復号と階数比較を適用できる。
+\end{proof}

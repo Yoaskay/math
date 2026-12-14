@@ -1,0 +1,43 @@
+\subj{証明の入力と検証範囲}\label{sec:audit}
+\notn[二つの計数]{$R_F$ は $0,1,\infty$ への接触の和集合を数え、
+$N^{(1)}_{S,F}$ は多様体上の境界 $D$ への接触を数える。どちらの計数でも、
+一つの有限素点 $w$ の寄与は高々 $c_w=\log\#\kappa(w)/[F:\Q]$ である。}
+
+\step{主証明の入口}
+算術入力は定理\ref{thm:fixed}の $F=\Q$ の場合である。
+これを使って \eqref{eq:logjac} を得て、傾きと第一積分の議論を経て \eqref{eq:tensorbound} に進む。
+動く標点を許す定理\ref{thm:marked}は、この評価から\ref{sec:marked-return}で導く。
+
+\step{式をたどるための索引}
+左欄の式から右欄の式に進むときに必要な記号を中央に置いた。
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+出発点 & 使う量 & 帰結\\\midrule
+列の体 \eqref{eq:gvf} & 素点の空間 $(X_\omega,\mu)$、一段 $\gamma$ & \eqref{eq:joint-height}、\eqref{eq:cutoff}\\
+三標点 \eqref{eq:fixed} & 枠 $a$ のヤコビアン $J_a$ と費用 $b_{a,v}$ & \eqref{eq:rat-all}、\eqref{eq:logjac}\\
+商の傾き \eqref{eq:minge} & 正傾き部分 $P$、定数体 $C_P$、総微分回数 $\ell$ & \eqref{eq:wr-comparison}、\eqref{eq:hasfirst}\\
+交わり \eqref{eq:detbound} & 対数微分の加群 $\cL_v^\circ$ と導分の単位球 $B_v$ & \eqref{eq:polar-norm}、\eqref{eq:tensorbound}\\
+検出 \eqref{eq:detect} & 余接直線の次数 $\delta_s(r)$ と検出量 $N_s(r)$ & \eqref{eq:moving-line}、\eqref{eq:dual-min}\\
+有理基底 \eqref{eq:short-rat} & $R_w/pR_w$ に値を取る $\ell_w$ & \eqref{eq:uniform-relation}、\eqref{eq:desc-cong}\\
+接基底 \eqref{eq:theta-cong} & Euler 類 $\theta_w$ と分岐指数 $e_w$ & \eqref{eq:cost}、\eqref{eq:asymp}\\
+局所枠 \eqref{eq:logframe} & 中心 $c$ と局所 Weil 関数 $\lambda_D$ & \eqref{eq:final-fiber}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\step{外部から用いる結果}
+高さと切断の規約は \cite{Voj98,V}、標数零の解消は \cite{Kol}、不同は \cite{Serre}、
+格子の転移は \cite{Cassels,Lean} を参照。このほか Kodaira の補題、Northcott の有限性、
+Riesz の表現定理を使う。対数微分の消去と不変式は\ref{sec:isometry}、\ref{sec:invariant}で補った。
+
+\step{補篇}
+テンソルの比較定理\ref{thm:ach}は \cite[Theorem A.1]{ACH} の一部である。
+\ref{sec:spectrum}--\ref{sec:prices}では Strassen の双対定理 \cite{WZ} と
+スペクトル空間の幾何 \cite{EG,ATG}、特に \cite{ATG} の算術的平面の存在と二元線形符号の評価を使う。
+
+\step{Lean で検査する範囲}
+\cite{Lean} の各宣言が検査の単位である。主定理には接基底と積分による二つの証明がある。
+算術入力には用途に合わせた有限リスト版を使う。補篇の障害定理\ref{thm:obs}の
+全パラメータや比較定理の一般形までをこのプロジェクトで形式化したわけではない。

@@ -1,0 +1,138 @@
+\subsection{多重線形形式に傾きを足す}\label{ss:multilinear}
+\begin{thm}[多重線形の傾き不等式]\label{thm:multislope}
+標数零の体 $M$ 上、各 $E_i$ は有限次元で、$p_{i,v}$ を場所 $v\in V$ ごとのノルムとする。
+各計量に可測性と \eqref{eq:good} を課す。
+$\mumin(E_i)\ge r_i$、すなわち全ての非零商 $Q$ が $\adeg Q\ge r_i\dim Q$ を満たすと仮定する。
+$0\ne t:E_1\times\cdots\times E_l\to M$ は多重線形とする。
+ほとんど全ての $v$ で全ての $x_i\in E_i$ に対し
+\begin{equation}\label{eq:multislope}
+  |t(x_1,\ldots,x_l)|_v\le e^{g(v)}\prod_{i=1}^l p_{i,v}(x_i),\quad
+  g\in L^1(\mu)
+  \qquad\Longrightarrow\qquad
+  \sum_i r_i\le\int g\,\dd\mu .
+\end{equation}
+\end{thm}
+
+$l=1$ の場合をまず考えよう。$E_1/\ker t$ は直線なので $t$ による
+$M$ との同一視で $\bar p_v(1)\ge e^{-g(v)}$ となる。
+従って $r_1\le\adeg(E_1/\ker t)\le\int g$。
+引数が二つになると、一方を固定して使った商は、その固定したベクトルによって変わる。
+しかも部分空間の次数には下限を仮定していない。
+各引数に対して\emph{商の次数}が正の係数で現れるよう、次の旗を使う。
+
+\begin{lem}[不変式から得る旗]\label{lem:flag}
+$\dim E_i=n_i$ とする。$t\ne0$ に対し、各 $E_i$ の順序付き基底
+$e_{i1},\ldots,e_{in_i}$、正整数 $m$、非零の $q\in M$ と整数
+\[
+  0\le w_{i1}\le\cdots\le w_{in_i},\qquad \sum_{j=1}^{n_i} w_{ij}=m
+       \quad\text{（各 $i$）}
+\]
+を同時に選べる。これらは場所によらない。
+各 $v$ で $b_{ij}\in e_{ij}+\sum_{h<j}M e_{ih}$ を任意に選び、
+$C,d_{ij}>0$ に対し
+\[
+ |t(b_{1j_1},\ldots,b_{lj_l})|_v\le C\prod_i d_{ij_i}
+          \quad\text{（全ての組 $(j_i)$）}
+\]
+ならば
+\begin{equation}\label{eq:invariant-bound}
+                       |q|_v\le C^m\prod_{i,j}d_{ij}^{w_{ij}} .
+\end{equation}
+\end{lem}
+\ref{sec:invariant}で証明する。例えば同じ次元 $n$ の二空間の完全なペアリング
+なら、その行列式を $q$ とし、$m=n$、全ての $w_{ij}=1$ とすればよい。
+階数一のペアリングなら両側で最初の $n-1$ 本を核に置くと最後の成分だけが残り、
+$m=1$, $w=(0,\ldots,0,1)$ となる。一般の場合の $q$ は、同じ重みをもつ積を
+整数係数で組み合わせて作る。
+
+\begin{proof}[定理\ref{thm:multislope}の証明]
+$F_{ij}=\langle e_{i1},\ldots,e_{ij}\rangle$, $F_{i0}=0$ とする。
+$F_{ij}/F_{i,j-1}$ での $\bar e_{ij}$ の商ノルムの対数を $\lambda_{ij}(v)$ と書く。
+$\eta>0$ に対し、$v$ ごとに
+\[
+             p_{i,v}(b_{ij})\le \exp(\lambda_{ij}(v)+\eta)
+\]
+となる代表を選べる。これは補題の許す上三角の基底変換である。
+\eqref{eq:invariant-bound} に $C=e^{g(v)}$, $d_{ij}=\exp(\lambda_{ij}(v)+\eta)$ を
+入れ、その場所で $\eta\downarrow0$ とする。従って
+\[
+ \log|q|_v\le m g(v)+\sum_{i,j}w_{ij}\lambda_{ij}(v).
+\]
+代表の可測な選択は不要である。積分して積公式と \eqref{eq:degexact} を使うと
+\begin{equation}\label{eq:flag-sum}
+ m\int g\,\dd\mu\ \ge\
+ \sum_{i,j} w_{ij}\bigl(\adeg F_{ij}-\adeg F_{i,j-1}\bigr).
+\end{equation}
+一つの $i$ を固定し、$E=E_i,\ n=n_i,\ r=r_i,\ w_j=w_{ij},\ F_j=F_{ij}$ と略す。
+$w_0=0$ とすれば、和の順序を変えるだけで
+\begin{align*}
+ \sum_{j=1}^n w_j(\adeg F_j-\adeg F_{j-1})
+ &=\sum_{h=1}^n(w_h-w_{h-1})\adeg(E/F_{h-1})\\
+ &\ge r\sum_{h=1}^n(w_h-w_{h-1})(n-h+1)
+ =mr .
+\end{align*}
+ここで $w_h-w_{h-1}\ge0$ と \eqref{eq:minge} を使った。
+例えば次元二なら右辺の最初の式は
+$w_1\adeg E+(w_2-w_1)\adeg(E/F_1)$ である。
+\eqref{eq:flag-sum} に戻して $m$ で割る。
+\end{proof}
+
+\begin{cor}[値域を持つ場合]\label{cor:target}
+$\mumin(E_i)\ge r_i$ とし、$0\ne t:\prod_i E_i\to F$ に対し
+\eqref{eq:multislope} の $|t(x)|_v$ を $p_{F,v}(t(x))$ に置き換えた評価があるとする。
+$\mumax(F)\le s$（全ての部分空間の傾きが $s$ 以下）ならば
+\[
+                      \sum_i r_i\le s+\int g\,\dd\mu .
+\]
+\end{cor}
+\begin{proof}
+像が張る空間を $U$、その次元を $a>0$、基底を $u$ とする。
+$a$ 組の変数を使って $t$ の値を $a$ 本並べ、$\det_u$ を取る。
+像の中から基底を取れるので、これは非零の $al$ 重線形形式である。
+\eqref{eq:detmetric} よりその上界の対数には
+$a g(v)-\log p_{\det U,v}(u)$ を使える。定理から
+$a\sum_i r_i\le a\int g+\adeg U\le a\int g+as$ が出る。
+\end{proof}
+
+\step{単位球だけを調べてよい条件}
+後で現れるノルムは、$x\ne0$ と $c>1$ に対し
+\begin{equation}\label{eq:strict}
+          p_v(x)\le |b|_v<c\,p_v(x)\quad\text{となる } b\in M^\times
+          \text{ が存在する。}
+\end{equation}
+この性質は部分空間にも引き継がれる。
+このとき単位球上の上界 $e^{g(v)}$ があれば、$x_i/b_i$ に適用して $c\downarrow1$
+とすることで \eqref{eq:multislope} の仮定を得る。値域側にはこの条件は要らない。
+例えば自明絶対値の体上で全ての非零ベクトルのノルムを $2$ とすると単位球は零だけになる。
+正規化ができることは仮定抜きには言えない。
+
+\subsection{正傾きの方向が葉層を定める}\label{ss:bracket}
+$T=\Der_{k_0}(M,M)$、$\cO_v=\{a\in M:|a|_v\le1\}$ に戻る。
+ひとまず $T$ の計量 $p_v$ に \eqref{eq:good} と \eqref{eq:strict} を仮定し、
+単位球を $B_v$ と書く。$[D,E]=D\circ E-E\circ D$ とし、次を仮定する。
+\begin{equation}\label{eq:regular}
+  D\in B_v\Longrightarrow D(\cO_v)\subset\cO_v,\qquad
+  D,E\in B_v\Longrightarrow [D,E]\in B_v .
+\end{equation}
+対数微分から得る計量でこれらを確かめるのは \S\ref{ss:polar-der} である。
+
+\begin{prop}\label{prop:lie}
+命題\ref{prop:positive}の正傾き部分 $P\subset T$、すなわち
+$\mumin(P)\ge\rho>0,\ \mumax(T/P)\le0$ を満たす部分空間は Lie 括弧に閉じる。
+\end{prop}
+\begin{proof}
+$D,E\in P$ に対し $b(D,E)=[D,E]\bmod P\in T/P$ を考える。
+Lie 括弧自体は $M$ 双線形でないが、
+\[
+ [aD,bE]=ab[D,E]+aD(b)E-bE(a)D
+\]
+の後二項は $P$ の中にある。従ってこの写像は $M$ 双線形である。
+単位球上では商ノルムは $1$ 以下である。もし写像が非零なら、
+系\ref{cor:target}を $r_1=r_2=\rho>0$, $s=0$, $g=0$ で適用して
+$2\rho\le0$。ゆえに $[P,P]\subset P$ である。
+\end{proof}
+
+幾何学的には、関数体の導分を滑らかなモデルの有理ベクトル場と読む。
+$P$ の基底と括弧の構造係数が正則で、基底が点ごとに独立となる開集合まで縮めると、
+$P$ は接束の部分束で括弧に閉じる。これがここでの葉層である。
+問題はこれを有理写像のファイバーの接空間として実現することにある。

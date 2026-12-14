@@ -1,0 +1,266 @@
+\subj{交代性と判別式の係数一}\label{sec:finish}
+\notn[点列]{まず $X/K$ は滑らかな $n$ 次元整射影多様体、$D$ は被約単純正規交叉（SNC）因子とする。
+$x=x_\nu\notin D$ は $K$ 上の各真閉集合を $\omega$ に沿って避ける列で、
+$F=F_\nu=K(x_\nu)$、$[F_\nu:K]\le b$、射影高さ $h_0(x_\nu)=\Ow(H)$ とする。
+$a\leH b'$ は $\limw(a_\nu-b'_\nu)/H_\nu\le0$ を表す。}
+\notn[素点]{$w\mid v$ で $n_w=[F_w:\Q_v]/[F:\Q]$、$w\mid p$ で $R_w$ は付値環、
+$e_w=\ord_w p$、$c_w=n_w\log p/e_w$。$N^{(1)}_{S,F}$ は $S_0\supset S$ の外で
+接触する $w$ の $c_w$ の和、$d(F)=\log|\Disc F|/[F:\Q]$ である。}
+
+\subsection{第一の証明。対数接空間で外積をとる}\label{ss:end-tangent}
+\begin{prop}\label{prop:asymptotic}
+以上の点列に対し
+\begin{equation}\label{eq:asymp}
+ h_{K_X+D}(x)\leH N^{(1)}_{S,F}(D,x)+d(F).
+\end{equation}
+\end{prop}
+\begin{proof}
+$S_0$ の下の有理素数とモデルが揃わない素数を良い素数から除く。
+$B=\Omega^1_{X/K}(\log D)$ なので $\det B=\cO_X(K_X+D)$。
+定理\ref{thm:short}から各項で $B_x^\vee$ の基底 $v_1,\ldots,v_n$ をとり、
+$0\ne q\in\det B_x$、$a=q(v_1,\ldots,v_n)\in F^\times$ とする。
+\eqref{eq:hnorm} と積公式から
+\begin{equation}\label{eq:detprod}
+ h_{K_X+D}(x)=\sum_w n_w\log\frac{|a|_w}{\|q\|_w}+O(1).
+\end{equation}
+無限素点で $\|v_i\|_w\le e^{T_\nu}$ だから寄与は上から $nT_\nu+O(1)=\ow(H)$。
+除外した有限素点では $O(1)$ である。
+
+良い $w\mid p$ では、$T_w^0=\{u\in B_x^\vee:\|u\|_w\le1\}$ とし、
+Euler 類 $\theta_w\in T_w^0/pT_w^0$ の持ち上げ $t\in T_w^0$ を一つ選ぶ。
+$\varpi$ を $R_w$ の素元とする。合同 \eqref{eq:theta-cong} から
+$v_i=u_i+p^{-1}\widetilde c_i t$（$u_i\in T_w^0$, $\widetilde c_i\in R_w$）と書ける。外積を展開すると
+\[
+ \bigwedge_{i=1}^n v_i
+ =\bigwedge_{i=1}^n u_i+
+   p^{-1}\sum_{i=1}^n\widetilde c_i\,
+   u_1\wedge\cdots\wedge u_{i-1}\wedge t\wedge u_{i+1}\wedge\cdots\wedge u_n .
+\]
+同じ $t$ が二回入る項はすべて消えた。従って分母は高々 $\varpi^{e_w}$。
+非接触なら剰余体での式 \eqref{eq:euler} により $t\in\varpi T_w^0$ で、
+分母は高々 $\varpi^{e_w-1}$ となる。$I_w$ を一度でも接触する指示関数とすると
+\begin{equation}\label{eq:cost}
+ n_w\log\frac{|a|_w}{\|q\|_w}
+ \le n_w\frac{e_w-1+I_w}{e_w}\log p
+ =(e_w-1)c_w+I_wc_w .
+\end{equation}
+ここで $e_w=1$ の非接触素点の寄与は非正である。
+
+馴分岐では不同イデアル（different）の指数は $e_w-1$ である。
+不分岐部分を除いて素元の Eisenstein 多項式を $f$ とすれば、
+different は $f'(\varpi)$ で生成される \cite[Ch.~III]{Serre}。
+最高次項の微分の位数が $e_w-1$、残りは $e_w$ 以上である。
+different の絶対ノルムは $|\Disc F|$ であり、除外素点の指数も非負なので
+$\sum_{w\text{ 良い}}(e_w-1)c_w\le d(F)$。
+\eqref{eq:detprod} に \eqref{eq:cost} を代入すればよい。
+\end{proof}
+
+\step{検出と接触の向き}
+ここでいう検出は $\theta_w\bmod\mf_w\ne0$ である。使ったのは、検出すれば接触するという向きだけである。
+例えば $e_w=2$ の二次の馴分岐なら、二本のベクトルにそれぞれ $p^{-1}$ があっても、
+外積の分母は高々 $\varpi^2$ となる。非接触ならさらに $\varpi$ まで減る。
+最初から $\mf_w$ を法とした平行性だけを知っていた場合、二本を掛けた分母
+$\varpi^4$ から一段しか落とせない。これでは所要の評価に届かない。
+
+\subsection{第二の証明。関数体上で全ての枠を比較する}\label{ss:end-atlas}
+$\mathscr K\subset L(F_\bullet)$ を $\Q$ 上有限生成で超越次数 $n$ の体とし、
+$T$ を $\Omega^1_{\mathscr K/\Q}$ の基底とする。$L(F_\bullet)$ は高さ $\Ow(H)$ の列の体である。
+有限非空集合 $A'$ で添字づけられた対数枠
+$(\dlog y_{aj})_{1\le j\le n}$ を取り、
+\[
+      J_a=\det_T(\dlog y_{a1},\ldots,\dlog y_{an})\in\mathscr K^\times
+\]
+とする。場所 $w\mid p$ でこの枠が払う量を
+\[
+ b_{a,w}=\frac{\log p}{e_w}\one_{\exists j:\,|Y_{aj,\nu}|_w\ne1},
+ \qquad r_w=\frac{e_w-1}{e_w}\log p
+\]
+と置き、無限素点では両者を零とする。$Y_{aj,\nu},J_{a,\nu}$ は $y_{aj},J_a$ の代表である。
+この時点では、分母を持つ座標も分子を持つ座標も同じように一度だけ数える。
+
+\begin{lem}[同時ヤコビアン評価]\label{lem:bdjac}
+上の記号の下で
+\[
+          \sum_w n_w\max_{a\in A'}\{\log |J_{a,\nu}|_w-b_{a,w}\}
+                        \ \leH\ d(F_\nu).
+\]
+\end{lem}
+\begin{proof}
+全枠の関数を合わせたリストに定理\ref{thm:desc-basis}を適用する。
+その基底を並べた行列式を $\Delta_\nu\ne0$ とし、
+$a$ のテストをこの基底に評価した行列を $V_a$ とすると
+\[
+                          \det V_a=\Delta_\nu J_{a,\nu}.
+\]
+$V_a$ の行を $i$、列を $j$ とした。高々転置の違いなので行列式は変わらない。
+大きい素数では各行が
+\[
+  \text{整な行}+\frac{c_{i,p}}p
+     \big(\widetilde\ell_w(Y_{a1,\nu}),\ldots,\widetilde\ell_w(Y_{an,\nu})\big)
+\]
+と書ける。$\widetilde\ell_w$ は $R_w/pR_w$ に値を取る対数微分 \eqref{eq:raw} の整な持ち上げである。
+全て単元なら右の括弧が $\mf_w$ に入る。第一の証明の計算から
+$\log|\det V_a|_w\le r_w+b_{a,w}$。小さい素数では整性だけで足りる。
+無限素点では各成分の上界が $e^{Z_\nu}$ なので、行列式は絶対値 $n!e^{n Z_\nu}$ 以下となる。
+各場所で $b_{a,w}$ を引いてから最大を取り、重み付き和をとる。
+$\Delta_\nu$ は全ての枠に共通なので積公式で消える。
+$\sum_w n_w r_w\le d(F_\nu)$ は小さい素数でも不同の指数が $e_w-1$ 以上であることから従う。
+残る $\log(n!)+nZ_\nu$ は $\ow(H)$ である。
+\end{proof}
+
+\step{同じファイバーでの比較}
+$\eps>0$、$A$ を巨大直線束とし、\eqref{eq:target} に反する点列 \eqref{eq:counter} に戻る。
+$H_\nu=h_A(x_\nu)+\nu/\eps$、$F_\nu=K(x_\nu)$ とした。射影高さが $h_0(x_\nu)=O(H_\nu)$ だから
+$h_{K_X+D}(x_\nu)=O(H_\nu)$ となり、
+右辺の非負の二項 $d(F_\nu)$ と $N^{(1)}_{S,F_\nu}$ は共に $\Ow(H)$ である。
+$\mathscr K=K(X)$ を点列で評価し、命題\ref{prop:jointspace} で素点の空間
+$(X_\omega,\mu)$ を作る。$s_{\nu,w}$ は対数絶対値を割る尺度、
+$\gamma(\xi)$ は完備剰余体の正の対数付値の下限である。
+関数のリストには分岐の項 $r_w=(1-1/e_w)\log p$ も加える。
+有限素点で $e_w$、無限素点で $1$ となる関数は次数の上界から有限個の値しかとらない。
+その延長を $e(\xi)$ とする。$r_w/s_{\nu,w}$ の連続延長は
+補題\ref{lem:step-size}により $(e(\xi)-1)\gamma(\xi)$ である。
+$0\cdot\infty=0$ とし、$e(\xi)>1$ なら $r_w/s_{\nu,w}$ が有界なので
+$\gamma(\xi)<\infty$ である。
+
+実際、$\sum_w n_w r_w=d(F_\nu)+O(1)$。
+大きい素数では既に等号を示した。除いた有限個の素数では、
+不分岐部分上の Eisenstein 多項式の微分の各非零項を素元で評価した位数は
+$e_w$ を法として相異なる。従って微分の位数は最小の項の位数で、
+最高次項から来る $e_w-1+e_w\ord_p(e_w)$ 以下となる。次数が有界なので
+これらの場所での重み付き和は $O(1)$ である。この確認により
+\[
+            \int_{X_\omega}(e(\xi)-1)\gamma(\xi)\,\dd\mu
+                      =\limw\frac{d(F_\nu)}{H_\nu}.
+\]
+
+各枠について
+\[
+ b_a(\xi)=\min\left\{\gamma(\xi),\ \max_j\big|\log|y_{aj}|_\xi\big|\right\}
+\]
+と置く。空の座標列の最大はここでは零とする。
+有限素点 $w$ での非零の対数絶対値の大きさは $\log p/e_w$ 以上だから、
+これは $b_{a,w}/s_{\nu,w}$ の連続延長である。
+補題\ref{lem:bdjac}を $H_\nu$ で割って極限をとる。有限個の最大を取る操作は極限と可換なので
+\[
+ \int_{X_\omega}\max_{a\in A'}\{\log|J_a|_\xi-b_a(\xi)\}\,\dd\mu
+                        \le\limw d(F_\nu)/H_\nu .
+\]
+
+\step{どこでどの枠を使うか}
+$B=\Omega^1_{X/K}(\log D)$ の局所枠 \eqref{eq:logframe} を全て使う。
+$\xi$ は $K$ 上自明な絶対値を与えるとしてよい。固有性から
+$\cO_\xi=\{f\in K(X):|f|_\xi\le1\}$ の中心 $c\in X$ が存在する。
+この $c$ を含むチャート $a$ を選ぶ。$c$ での単元の絶対値は $1$ である。
+
+$\Omega^1_{K(X)/\Q}$ の固定基底 $T$ の外積を $q_0$ とすると、枠 $a$ の外積は $J_aq_0$ である。
+\eqref{eq:norms} の行列式ノルムを $\xi$ で計算すると、局所枠 $J_aq_0$ はノルム $1$ である。
+実際、生成切断の成分は局所環に入り、少なくとも一つの小行列式が単元である。
+同じことは \eqref{eq:norms} の補助直線束 $P$ の生成切断にも言える。従って
+$g(\xi)=-\log\|q_0\|_\xi=\log|J_a|_\xi$ となる。積分すれば \eqref{eq:hnorm} と
+\eqref{eq:joint-height} により $\htw_{K_X+D}(x)$ を得る。
+
+$\lambda_D$ を \eqref{eq:cutoff} の局所 Weil 関数とする。
+$c\notin D$ なら全座標が単元であり $b_a=0$。
+$c\in D$ なら $\lambda_D(x,\xi)>0$ で、これも一段以上だから
+$b_a\le\min\{\lambda_D,\gamma\}$ が成立する。$D$ が空なら $\lambda_D=0$ とする。
+よって
+\[
+       g(\xi)-\min\{\lambda_D,\gamma\}
+         \le\max_a\{\log|J_a|_\xi-b_a(\xi)\}.
+\]
+ここで一点ごとの最大が必要だった理由が分かる。全ての場所の中心が
+一つのアフィンチャートに入る保証はない。$\htw$ と $\nw^{(1)}$ は高さと切断計数を
+$H_\nu$ で割った $\omega$ 極限である。
+以上を積分し、\eqref{eq:cutoff} を使えば
+\begin{equation}\label{eq:final-fiber}
+\begin{aligned}
+ \htw_{K_X+D}(x)
+ &\le \int_{X_\omega}\left((e(\xi)-1)\gamma(\xi)
+           +\min\{\lambda_D(x,\xi),\gamma(\xi)\}\right)\dd\mu(\xi)\\
+ &=\limw\frac{d(F_\nu)}{H_\nu}+\nw^{(1)}_{S,F_\bullet}(D,x).
+\end{aligned}
+\end{equation}
+これは命題\ref{prop:asymptotic}を反例列上に再現する。
+
+\subsection{反例列を排除し、固有 NC 対へ戻る}\label{ss:proper}
+\begin{proof}[主定理の証明の結び]
+$A$ は巨大直線束、$\eps>0$ は誤差係数である。射影 SNC の場合、反例列 \eqref{eq:counter} では
+$H_\nu=h_A(x_\nu)+\nu/\eps$ と選んだので
+\[
+ \limw\frac{h_{K_X+D}(x_\nu)-N^{(1)}_{S,F_\nu}(D,x_\nu)-d(F_\nu)}{H_\nu}\ \ge\ \eps .
+\]
+一方、\eqref{eq:asymp} と \eqref{eq:final-fiber} のどちらからも左辺は $0$ 以下となり矛盾する。
+
+\step{解消と押し下げ}
+一般の滑らかな固有整多様体 $X/K$ と幾何的正規交叉（NC）境界 $D$ をとる。
+標数零の射影的な双有理解消を使い、$f:Y\to X$ を固有双有理射で
+$Y$ が滑らかな整射影多様体、$E=(f^{-1}D)_{\red}$ が SNC となるように取る。
+$D$ に写らない例外因子を $E$ に加える必要はない。
+$K$ 上の幾何学的整性は最初から仮定しなかったので、定数体を取り直す必要もない。
+
+正規交叉はエタール局所で調べられる。境界の各局所方程式の引き戻しは
+$E$ の局所方程式の単項式と単元の積である。その対数微分を取れば
+$f^*\Omega^1_{X/K}(\log D)\to\Omega^1_{Y/K}(\log E)$ を得る。
+最高外積は生成点で同型なので、差 $K_Y+E-f^*(K_X+D)$ は有効因子で表せる。
+同型開集合の上で $x$ の持ち上げ $y$ を取ると $K(y)=K(x)=F$ で、
+その有効因子の台の像を避ける。$S'$ を、射とモデルを拡げるため $S$ を有限個の素点だけ拡大した集合とすると
+\[
+ h_{K_X+D}(x)\le h_{K_Y+E}(y)+O(1),\qquad
+ N^{(1)}_{S,F}(D,x)=N^{(1)}_{S',F}(E,y)+O(1).
+\]
+前者は高さの関手性と有効性である。後者については、有限個の素数を除いて
+射を拡げ、境界の逆像の台が同じになるようにできる。各点の延長は固有性と
+分離性で一意なので還元での接触が同値になる。除いた素数の寄与は
+各 $p$ で $\sum_{w\mid p}c_w\le\log p$ である。
+
+$f^*A$ は巨大であり、$h_{f^*A}(y)=h_A(x)+O(1)$ である。
+射影 SNC の結論をこの直線束と元の $\eps$ に適用する。
+例外集合の像、避けた台の像、同型開集合の補集合、$D$ の和集合は
+固有性と次元により真閉集合である。従って \eqref{eq:target} を得る。
+
+\step{例外集合を先に決める}
+ここまでは一組の高さと、境界の閉包を使う一つのモデルを選んだ。
+同じ直線束の Weil 高さの代表を替えると差は有界である。
+固定された二つのモデルは、有限個の素数をさらに除けば比較でき、
+閉包への計数の差はやはり一様に有界である。
+また境界を延長する任意の閉集合はその閉包を含むから、計数は増える側にしか動かない。
+従って一度決めた $Z$ が全ての高さ、モデルで使え、モデルを固定すれば
+垂直成分の付け方にもよらない $C$ を取れる。
+$d(F)$ から固定定数 $\delta$ を引く規約には $C$ を $\delta$ だけ増やせばよい。
+
+\step{加法定数を指定する場合}
+$\dim X>0$ ならまず $\eps/2$ で示す。
+加法定数の差を $\eps h_A/2$ に吸収できない点は $h_A$ が上に有界である。
+先の射影モデルで $f^*A$ に Kodaira の補題を使い、有効因子の台の像をさらに除けば
+それらの射影高さも有界になる。次数が有界なので Northcott の定理から有限個である。
+その閉点を $Z$ に加えればよい。この段階では指定した高さと定数に応じて
+$Z$ を取り直す。以上で非有効版の証明を終える。
+\end{proof}
+
+\subsection{最小定義体より上で数えるとどうなるか}\label{ss:extension}
+\begin{cor}[評価体の変更]\label{cor:extended}
+$x$ の最小定義体 $F=K(x)$ に対する次数制限を保ち、$F'/F$ を任意の有限拡大とする。
+$d(E)=\log|\Disc E|/[E:\Q]$ とする。モデルと境界の閉集合は固定し、$N_F,N_{F'}$ は同じ点の切断計数を各体の素点で
+計算した値とする。このとき
+\[
+                 0\le N_F-N_{F'}\le d(F')-d(F).
+\]
+従って \eqref{eq:target} の右辺で $N_F+d(F)$ を $N_{F'}+d(F')$ に取り替えてもよい。
+この変更のために $Z,C$ を選び直す必要はない。
+\end{cor}
+\begin{proof}
+$w$ を $F$ の有限素点、$u$ をその上の $F'$ の素点として、
+$e_{u/w}, f_{u/w}$ を相対分岐指数と剰余次数とする。
+固有モデルへの延長の一意性から、$u$ で接触することと $w$ での接触は同値である。
+$[F':F]=\sum_{u\mid w}e_{u/w}f_{u/w}$ と
+$\log\#\kappa(u)=f_{u/w}\log\#\kappa(w)$ を使うと
+\[
+ N_F-N_{F'}=\frac1{[F':\Q]}
+        \sum_{w\text{ で計数}}\ \sum_{u\mid w}(e_{u/w}-1)\log\#\kappa(u).
+\]
+各項は非負で、右辺が零になるのは数える全ての場所で不分岐のときに限る。
+相対不同イデアルの $u$ での指数は $e_{u/w}-1$ 以上である。
+そのノルムの対数を $[F':\Q]$ で割ると、判別式の塔の公式により
+$d(F')-d(F)$ になる。
+\end{proof}

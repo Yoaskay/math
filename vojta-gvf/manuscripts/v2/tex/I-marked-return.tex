@@ -1,0 +1,121 @@
+\subj{動く標点の定理へ戻る}\label{sec:marked-return}
+\notn{$H_\nu\to\infty$ を高さの尺度、$\omega$ を $\N$ 上の非単項超フィルターとする。
+有理数列を $\omega$ に沿う一致で割り、$\htw(1,x)=\limw h(1,x_\nu)/H_\nu$ が有限なものの体を $L$、
+零になるものの体を $k$ とする。$(V,\mu)$ は \Sect{sec:measure} の極限の素点の空間。
+$\tau_v$ は完備剰余体の正の対数付値の下限 $\gamma(v)$ で、$\gamma(v)=+\infty$ のときだけ $0$ とする。}
+\subsection{純超越性の仮定を外す}\label{ss:best}
+\begin{prop}\label{prop:best-rational}
+$\Q$ 上有限生成の部分体 $E\subset L$ をとり、$b$ を $\Omega^1_{E/\Q}$ の基底、$s=\dim_E\Omega^1_{E/\Q}$ とする。
+対数微分の基底 $(\dlog f_{ai})_{i=1}^s$ の有限非空リストに対し $J_a=\det_b(\dlog f_{ai})_i$ とおくと、
+$\int_V\max_a\{\log|J_a|_v-\tau_v\one_{\exists i:\,|f_{ai}|_v\ne1}\}\,\dd\mu(v)\le0$ である。
+\end{prop}
+\begin{proof}
+各添字で、いずれかの $f_{ai}$ の代表が単元でない素数全ての積 $t_\nu$ を取る。
+$\log t_\nu\le2\sum_{a,i}h(1,f_{ai,\nu})$ なので、$t=[t_\nu]$ は $L$ の元である。
+$M=E(t)$ として \Sect{sec:measure} の測度を取り直す。
+拡大前後で測度は変わり得るが、\eqref{eq:logjac} の積分値は共通の
+\eqref{eq:rat-all} の左辺の正規化極限である。ここで使ったのは積分表示だけである。
+
+$b_1\wedge\cdots\wedge b_s$ を $M$ の導分 $s$ 本に作用させるテンソルを $w$ とする。
+微分空間の単射により $w\ne0$ である。$s$ は $M$ の超越次数より小さいかもしれない。
+$D_i\in B_v$ を任意に選ぶ。これは単元 $u$（$\tau_v=0$ なら全ての $u\in M^\times$）で
+$|D_i(u)/u|_v\le1$ を満たす $\Q$ 導分である。各 $a$ に対して
+\[
+    J_a\,w(D_1,\ldots,D_s)
+      =\det\left(\frac{D_i f_{aj}}{f_{aj}}\right)_{i,j}.
+\]
+$\tau_v=0$、またはこの枠の全ての座標が単元なら、右辺の絶対値は $1$ 以下である。
+
+それ以外なら $\tau_v>0$ で、少なくとも一つの $f_{aj}$ は非単元である。
+\Sect{ss:normalize-line}の \eqref{eq:marker} と同じ計算で $|t|_v=e^{-\tau_v}$。
+一段が正なので各 $f_{aj}$ は $t^{m_j}u_j$（$m_j\in\Z,\ |u_j|_v=1$）と書ける。
+よって各列は
+\[
+      \left(\frac{D_i u_j}{u_j}\right)_i+
+                       m_j \left(\frac{D_i t}{t}\right)_i .
+\]
+第一項は整である。$1+t$ は単元だから $|D_i t|_v\le1$。
+第二項に現れる列が全て共通であることから、行列式の展開で残る分母は
+高々一つの $t$ であり、絶対値は $e^{\tau_v}$ 以下となる。
+
+この上界を $|J_a|_v$ で割り、全ての $a$ に対して最良のものを取れば、
+$|w(D_1,\ldots,D_s)|_v\le e^{g(v)}$、ただし
+\[
+ g(v)=-\max_a\left\{\log|J_a|_v-
+               \tau_v\one_{\exists j:\,|f_{aj}|_v\ne1}\right\}.
+\]
+費用は有限個の $|\log|f_{aj}|_v|$ の和で抑えられるから可積分である。
+$M$ 内の純超越部分体には系\ref{cor:logjac}が使える。
+従って定理\ref{thm:slope}が $0\le\int g$ を与える。これが求める不等式である。
+\end{proof}
+
+\subsection{係数の微分を別の列に置く}\label{ss:marked-det}
+\begin{proof}[定理\ref{thm:marked}の証明]
+$y_1,\ldots,y_r\in L$ は $k$ 上代数的独立で、$\cM_i\subset\PP^1(k)$ は相異なる $d_i\ge2$ 個の標点の集合である。
+$x_i=y_i$ と書く。$\cM_i$ の各標点 $[\alpha:\beta]$ を消す一次形式 $\beta X-\alpha Y$ の
+アフィン表示を $L_{ij}(X)=a_{ij}X+b_{ij}$（$0\le j<d_i$）とする。
+$\infty$ の標点は非零定数になる。零でない係数を一つ $1$ に規格化できるから、
+係数は全て $k$ に属する。$M$ をその有限個の係数から $\Q$ 上生成した部分体とする。
+異なる標点では
+$\Delta_{ij}=a_{ij}b_{i0}-a_{i0}b_{ij}\ne0$（$j\ne0$）である。
+
+$M$ の $\Q$ 上の超越基底を $t_1,\ldots,t_h$ とする。
+$x_i$ は $k$ 上代数的独立だから $M$ 上も独立であり、
+$E=M(x_1,\ldots,x_r)$ の絶対微分には
+\[
+                  \dd x_1,\ldots,\dd x_r,\ \dd t_1,\ldots,\dd t_h
+\]
+という基底がある。各 $i$ で $j_i\ne0$ を選ぶ全ての選択 $\mathbf j$ に対し
+\[
+        \left(\frac{L_{ij_i}(x_i)}{L_{i0}(x_i)}\right)_{i=1}^r,
+                        \quad t_1,\ldots,t_h
+\]
+を座標とする。この対数ヤコビアンは
+\begin{equation}\label{eq:mixed-jac}
+             J_{\mathbf j}=
+             \prod_i\frac{\Delta_{ij_i}}{L_{ij_i}(x_i)L_{i0}(x_i)}
+                            \prod_{\ell=1}^h t_\ell^{-1}.
+\end{equation}
+実際、係数の微分は $\dd t_\ell$ の線形結合なので、行列は対角ブロックの一方が
+$\diag(t_\ell^{-1})$ の三角行列になる。これで係数が動いても絶対微分を使える。
+特に高さが零であることだけを理由に係数の微分を零と置いてはいない。
+
+\step{一つの場所でどの標点を選ぶか}
+係数体 $M\subset k$ は可算で全元の正規化高さが零なので、共通の零集合を除けば
+$M$ 上で絶対値は自明である。$v$ をそのような場所とし
+\[
+       h_i=\log\max(1,|x_i|_v),\qquad
+       \lambda_{ij}=h_i-\log|L_{ij}(x_i)|_v\ge0
+\]
+とする。二つの異なる標点の係数行列と逆行列は整だから、その二つの形式の絶対値の
+最大は $\max(1,|x_i|_v)$ に等しい。従って各 $i$ で正の $\lambda_{ij}$ は高々一つである。
+$j_i\ne0$ の中で $|L_{ij_i}(x_i)|_v$ が最小のものを選ぶ。
+正の $\lambda_{ij}$ は、存在すれば $j=0$ または $j=j_i$ で生じる。
+残る $d_i-2$ 個はすべて対数絶対値が $h_i$ である。従って \eqref{eq:mixed-jac} から
+\[
+ \max_{\mathbf j}\log|J_{\mathbf j}|_v=
+       \sum_i \left((d_i-2)h_i-\sum_{0\le j<d_i}\log |L_{ij}(x_i)|_v\right).
+\]
+
+\step{費用は和集合の一回で足りる}
+座標 $L_{ij_i}(x_i)/L_{i0}(x_i)$ の対数絶対値の絶対値は $|\lambda_{i0}-\lambda_{ij_i}|$ だから、
+$\max_{i,j}\lambda_{ij}$ 以下である。$t_\ell$ は単元である。
+従って各枠の費用は
+$\min\{\gamma(v),\max_{i,j}\lambda_{ij}\}$ 以下である。
+命題\ref{prop:best-rational}で全ての費用をこの共通上界に増やし、最大値の式を積分する。
+$L_{ij}(x_i)$ の積公式で内側の和は消える。よって
+\[
+    \sum_i(d_i-2)\htw(1,x_i)
+      \le\int_V\min\{\gamma(v),\max_{i,j}\lambda_{ij}\}\,\dd\mu(v).
+\]
+原始整数対で還元すると、行列式が $p$ で消えることは射影点の一致と同値である。
+この接触を表す $(\nu,p)$ の集合を $T_i$ とする。\eqref{eq:cutoff} の一次形式版で、
+係数の最大ノルムを含めた局所関数は上の全測度集合で $\lambda_{ij}$ である。従って右辺は
+$\mu_B(\bigcup_i\widehat T_i)$、すなわち接触した素数の $\log p$ を一度ずつ足し、$H_\nu$ で割った
+$\omega$ 極限である。これが \eqref{eq:joint} である。
+\end{proof}
+
+\step{どこまで独立性が要るか}
+同じ証明では、標点を定義する小さい有限生成体 $M$ 上の独立性だけで足りる。
+また全ての標点が $\Q$ 上定義されていれば $h=0$ としてよい。
+したがって \Sect{sec:marked} の例と固定三標点の評価には矛盾がない。

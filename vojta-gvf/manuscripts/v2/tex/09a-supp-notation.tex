@@ -1,0 +1,34 @@
+\clearpage
+\pdfbookmark[0]{補篇　同時計数を支える算術}{arithpart}
+\markboth{補篇　同時計数を支える算術}{}
+\section*{補篇の記号と読み方}\label{sec:supp-notation}
+\tagline{同時計数に反する列から整数行列を作り、そのような行列は存在しないことを示す。}
+
+\Sect{sec:finite} の定理\ref{thm:obs}が二つの議論の接点になる。
+\Sect{sec:witt}--\Sect{sec:probes} で行列を作り、
+\Sect{sec:transport}--\Sect{sec:errors} で矛盾を導く。
+行列乗算との接点から読み始めるなら \Sect{sec:tensors} の \eqref{eq:mm} へ進めばよい。
+
+\groupname{整数と三種類の素数}{\Sect{sec:finite}--\Sect{sec:probes}}
+\notationrow{$q,\ \ell,\ p$}{$q$ は標点への接触を数える素数、$\ell$ は標的を合同で近似する素数、$p$ は最後に選ぶ検査用の素数。}
+\notationrow{$H,\ w_u,\ k$}{$H=H_\nu$ は反例列の尺度。非零整数列 $u$ の重みは $w_u=\limw(\log|u_\nu|)/H_\nu$。
+$k$ は高さ $\ow(H)$ の有理数列の体。}
+\notationrow{$W_s,\ Z_j,\ P$}{長さ $s$ の $p$ 典型 Witt ベクトル。座標 $Z_j$ の重みは $p^j$（$0\le j<s$）、最大は $P=p^{s-1}$。}
+\notationrow{$g_\lambda,\ e_{\lambda i}$}{複数の一次形式の値を同時に割る共通因子と、その冪の指数。\eqref{eq:P1} が重複度の余剰を表す。}
+\notationrow{$B,\ K,\ z_*$}{$B$ は $X=nB$ を通じて合同の精度を調節する整数、$K$ は桁数を調節する整数。桁を並べた標的 $z_*$ は整数ベクトル。}
+
+\groupname{行列とそのラベル}{定理\ref{thm:obs}、\eqref{eq:taylor}、\eqref{eq:trconst}}
+\notationrow{$H_*,\ T,\ X$}{$H_*$ は一組の整数行列の大きさを測る尺度。$H_*\le T\le2H_*$ とし、$X=nB$。
+$n$ は \Sect{sec:transport} で使う因子数。}
+\notationrow{$r,\ d,\ f$}{行列の行数、列数、ラベルの長さ。\Sect{sec:probes} では $r_{\mathrm{mat}},d_{\mathrm{mat}},f_{\mathrm{lab}}$ と書き、直線の因子数 $r$ などと区別する。}
+\notationrow{$S_1,\ S_2,\ D_*$}{$S_1,S_2$ は標的で作る $r\times d$ 整数行列。差 $D_*=S_1-S_2$ を補助行列で近似する。}
+\notationrow{$z_i,\ D_i,\ I_\ell$}{補助ラベルと行列。$i\in I_\ell$ では $z_i\equiv z_*\bmod\ell^s$。
+行列の合同 \eqref{eq:sim} の法は $\ell^{b_{\mathrm{sim}}}$、$b_{\mathrm{sim}}=\floor{e^{-10X}T}$。}
+\notationrow{$G,\ \rho,\ \zeta$}{$G$ は標的を識別する $d\times r$ 多項式行列。$\rho$ は一致させる重み、$\zeta$ は必要な節約量を決める。}
+
+\notationrow{$R_{ij},\ D,\ m^\pm$}{ラベル $i$ の第 $j$ チャネルの輸送行列は $D$ 次。$m^-,m^+$ は列と行にそれぞれ入力・出力のマスクを割り当てる写像（命題\ref{prop:transport}）。}
+
+\groupname{配置したテンソル}{\Sect{sec:tensors}--\Sect{sec:errors}、\ref{sec:spectrum}--\ref{sec:prices}}
+\notationrow{$K_{\mathrm t},\ Y,\ w$}{$K_{\mathrm t}=\Q(\sqrt{-1})$。$Y$ は添字を平面に配置したテンソル、$w$ は配置の幅。$v$ を素点とする。}
+\notationrow{$\cH(Y),\ P_v(Y),\ H_p$}{順に大域値、場所 $v$ での局所値、剰余体上で近似的に使う値。比較の二式は \eqref{eq:ach} を参照。}
+\notationrow{$q$ の読み替え}{\Sect{sec:transport} では次数の配分を表す整数。\eqref{eq:mm} の $q$ は行列の一辺の長さである。}

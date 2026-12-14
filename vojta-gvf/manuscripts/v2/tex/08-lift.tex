@@ -1,0 +1,159 @@
+\subj{有限拡大と分岐を保つ合同}\label{sec:lift}
+\notn[数体と列]{尺度 $H_\nu\to\infty$ と非単項超フィルター $\omega$ を固定する。
+$F_\nu$ は $[F_\nu:\Q]\le b_0$ の数体で、$L(F_\bullet)$ は高さ $\Ow(H)$ の列を
+$\omega$ に沿う一致で割った体である。$v$ は $\Q$ の場所、
+$w\mid v$ は $F_\nu$ の場所。$w\mid p$ なら付値環、極大イデアル、分岐指数を
+$R_w,\mf_w,e_w=\ord_w p$ と書く。}
+\notn[微分]{$\mathscr K\subset L(F_\bullet)$ は $\Q$ 上有限生成で
+$n=\trdeg_\Q\mathscr K$ とし、$T=(T_i)_{i=1}^n$ を $\Omega^1_{\mathscr K/\Q}$ の基底とする。
+ここでの $T$ は余接側の基底である。}
+\subsection{有界次数の問題をどう表すか}\label{ss:desc-goal}
+典型例は $\mathscr K=K(X)$ で、一般的な代数点の列に有理関数を評価して得られる。
+有限個の $y_a\in\mathscr K^\times$ の対数微分を
+\begin{equation}\label{eq:desc-data}
+       \dlog y_a=\sum_{i=1}^n L_{ai}T_i,\qquad
+       Y_{a,\nu}\in F_\nu^\times,\quad L_{ai,\nu}\in F_\nu
+\end{equation}
+と書く。後の二つは $y_a,L_{ai}$ の代表列である。
+接ベクトル $u\in F_\nu^n$ に対し、各対数微分の特殊化した値は
+$L_{a,\nu}u=\sum_i L_{ai,\nu}u_i$ である。
+
+\begin{thm}[有界次数の短い基底、関数体での形]\label{thm:desc-basis}
+素数を分ける閾値の下限 $S_0$ を先に指定してよい。ある固定整数 $S\ge S_0$ と
+$0\le Z_\nu=\ow(H)$ があり、ほとんど全ての $\nu$ で $F_\nu^n$ の基底
+$v^{(1)},\ldots,v^{(n)}$ を次のように選べる。
+$V_{ia}=L_{a,\nu}v^{(i)}$ と置く。全ての $i,a$ について
+\begin{align}
+ |V_{ia}|_w&\le e^{Z_\nu} &&(w\mid\infty),\notag\\
+ V_{ia}&\in R_w &&(w\mid p,\ p\le S),\notag\\
+ pV_{ia}&\in R_w,\qquad
+ pV_{ia}\equiv c_{i,p}\,\ell_w(Y_{a,\nu})\pmod{pR_w}
+                   &&(w\mid p,\ p>S).\label{eq:desc-cong}
+\end{align}
+$\ell_w:F_\nu^\times\to R_w/pR_w$ は \eqref{eq:raw} で構成する対数微分で、
+$\ell_w(p)=1$ とする。$c_{i,p}\in\Z$ は $a$ にも $w\mid p$ の選び方にもよらない。
+$S$ は $p>S$ なら $e_w=e(w/p)<p$ となるように取る。
+\end{thm}
+対数微分のリストは空でもよい。
+
+まず有理数列の体からの有限拡大を作り、対数微分の枠を $v$ ごとに選んで全ての $w\mid v$ で
+係数を抑える。微分関係を $p$ を法とする合同に移した後に、定理\ref{thm:short-rat}の基底を使う。
+
+\subsection{共役を係数にまとめる}\label{ss:base}
+$L(\Q)$ は有理数列の体であり、$\mathscr K$ の元は各項で次数が $b_0$ 以下の代数的数で表される。
+\begin{lem}\label{lem:finite-base}
+$\Q$ 上有限生成の $M\subset L(\Q)$ と有限拡大 $E/M$ を
+$L(F_\bullet)$ 内で取って、$\mathscr K\subset E$ とできる。
+\end{lem}
+\begin{proof}
+$\mathscr K$ の体としての生成元 $a$ を一つ取り、代表 $a_\nu$ の $\Q$ 上の
+モニック最小多項式 $P_\nu$ を考える。次数 $d_\nu\le b_0$ はほとんど全ての
+$\nu$ で一定にしてよい。係数は有理数で
+\[
+ h(1,\text{$P_\nu$ の全係数})\le d_\nu\bigl(h(1,a_\nu)+\log2\bigr).
+\]
+実際、分解体で基本対称式を評価すると、各場所での係数最大値は
+$\prod_\sigma\max(1,|\sigma a_\nu|_w)$ 以下で、無限素点だけさらに
+$2^{d_\nu}$ を掛ければよい。積の添字は相異なる共役を走る。積分した高さでは
+共役の高さが等しいことを使った。
+従って係数の列は $L(\Q)$ に入り、$a$ はその上で代数的である。
+生成元全てに対する有限個の係数列を $\Q$ に添加して $M$ を作り、
+$E=M\mathscr K$ とすればよい。
+\end{proof}
+
+\begin{ex}[二点をまとめる意味]
+二次点の座標 $a_\nu$ が $X^2-u_\nu X+v_\nu$ を満たす場合、
+$u_\nu,v_\nu$ は二つの共役の和と積である。$u,v\in M$ として
+\[
+                 (2a-u)\,\dd a=a\,\dd u-\dd v
+\]
+が $E$ で成立する。この等式だけで、$2a-u$ が小さい場所でも一様に計算できるとは言えない。
+二共役の距離に当たるこの分母の問題を、次の枠の選択で処理する。
+\end{ex}
+$M$ と $\mathscr K$ の間に包含関係は仮定しない。$E/M$ が有限分離的であるため
+\[
+ \Omega^1_{\mathscr K/\Q}\otimes_{\mathscr K}E
+       \lhook\joinrel\longrightarrow \Omega^1_{E/\Q}
+       \ \simeq\ \Omega^1_{M/\Q}\otimes_M E .
+\]
+左の射が単射なのは標数零であることによる。
+$m=\trdeg_\Q M$ とすれば $m\ge n$ であり、余分な接方向を最後に取り除く。
+特に一つの数体拡大の次数と、ここでの微分空間の次元を混同しないようにする。
+
+\subsection{全ての場所に通用する有限個の表示}\label{ss:expansions}
+$M\subset L(\Q)$ は $\Q$ 上有限生成、$E=M\mathscr K$ は $M$ の有限拡大で、
+$m=\trdeg_\Q M$ とする。$y\in E^\times$ を固定する。対数微分の表示とは
+\begin{equation}\label{eq:expansion}
+          \dlog y=\sum_{x\in I} a_x\,\dlog x,\qquad
+          I\subset M^\times\text{ 有限},\quad a_x\in E
+\end{equation}
+をいう。表示自体は分離性から取れる。問題は特殊化した $a_{x,\nu}$ の大きさである。
+
+\begin{prop}\label{prop:expansions}
+有限個の表示と $C\ge1$ を固定でき、ほとんど全ての $\nu$ で、
+$F_\nu$ の任意の場所 $w$ に対しその中に
+$\sum_x|a_{x,\nu}|_w\le C$ のものがある。無限素点も含む。
+\end{prop}
+\begin{proof}
+場所も動かし、対 $(\nu,w)$ の集合上で $\omega$ に射影する任意の超フィルター
+$\xi$ を取る。ここでは規格化前の絶対値に関して
+\[
+  R_\xi^{\mathrm b}=\{a\in E:\ \exists C_a<\infty,\quad
+                         |a_\nu|_w\le C_a\ \text{が $\xi$ に沿って成立}\}
+\]
+とする。これは $\Q$ を含む付値環である。和と積では上界を足し、掛ければよく、
+$x$ が有界でなければ $x^{-1}$ は有界である。固定有理数は全場所で一様有界である。
+この環の付値は一般には実数値とは限らない。
+
+\ref{sec:isometry}の \eqref{eq:dlog-inter} をこの付値環で $M\subset E$ に使う。
+$E/M$ は代数的なので部分空間は $\Omega^1_{E/\Q}$ 全体である。
+よって $a_x\in R_\xi^{\mathrm b}$ の表示があり、この表示には $\xi$ に沿って
+一つの上界を置ける。
+
+有限個で足りないと仮定する。各「表示と上界」の組について、
+その上界が破れる対 $(\nu,w)$ の集合を取る。
+これらと $\omega$ の元の逆像は有限交叉性を持つ。そうでなければ、
+有限個の表示で一つの $\omega$ 大集合上の全場所を覆えてしまう。
+全てを含む超フィルターへ延長すると直前の結論に矛盾する。
+有限個の上界の最大を $C$ としてよい。
+\end{proof}
+
+\begin{prop}[下の場所で選ぶ一つの枠]\label{prop:maxframe}
+\eqref{eq:desc-data} の $y_a$ 全てに対し、$\Omega^1_{M/\Q}$ の有限個の枠
+$B_j=(\dlog x_{jk})_{k=1}^m$（$j\in J$）と定数 $C\ge1$ がある。
+$B_j$ を $E$ 上の基底としても使い、
+\begin{equation}\label{eq:desc-row}
+              \dlog y_a=\sum_{k=1}^m R_{jak}\,\dlog x_{jk}
+\end{equation}
+と書く。ほとんど全ての $\nu$ で、$\Q$ の各場所 $v$ に一つずつ $s(v)\in J$ を選び、
+\begin{equation}\label{eq:all-w}
+       |R_{s(v)ak,\nu}|_w\le C\qquad(\forall w\mid v,\ \forall a,k)
+\end{equation}
+とできる。
+\end{prop}
+\begin{proof}
+命題\ref{prop:expansions}で得た全表示の $x$ を集め、$M$ の超越基底を加えた
+有限集合を $I$ とする。$\dlog x\ (x\in I)$ の中から取れる基底を全て列挙する。
+実際に超越基底の対数微分が一つある。
+一つの固定基底で各行列式を計算し、特殊化した有理数の $v$ での絶対値が最大の
+基底を選ぶ。零となる行列式は恒等的に零、非零のものは全て非零であるように、
+あらかじめ $\nu$ を一つの $\omega$ 大集合に制限しておく。
+
+Cramer の公式から、全ての $\dlog x$ の選んだ基底での係数は特殊化後に
+絶対値が $1$ 以下である。これらは有理数なので、同じ上界が全ての $w\mid v$ で使える。
+各 $w$ では $y_a$ ごとに前の命題による表示を一つ取り、その中の $\dlog x$ を
+この基底で書き直す。得る係数は一意性により \eqref{eq:desc-row} のものに一致する。
+有限個の恒等式なので特殊化の後でも同じである。三角不等式で \eqref{eq:all-w} を得る。
+\end{proof}
+
+\step{大きい素数では整になる}
+$e_w$ は分岐指数、$b_0$ は $[F_\nu:\Q]$ の上限である。
+$w\mid p$ で $|p|_w=p^{-1}$ と規格化したから、
+非整な数の絶対値は少なくとも $p^{1/e_w}\ge p^{1/b_0}$。
+従って $p>C^{b_0}$ なら \eqref{eq:all-w} の全ての係数が整になる。
+この議論の前に $C$ が $\nu,w$ によらず固定されたことが重要である。
+
+\input{tex/08a-tame}
+\input{tex/08b-relation}
+\input{tex/08c-descent}
+\input{tex/08d-geometric}

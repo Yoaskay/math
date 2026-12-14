@@ -1,55 +1,37 @@
 # 高さの退化と Vojta の切断高さ不等式
 
-[PDF を読む](vojta-gvf.pdf) ／ [単一ファイル版の LaTeX](vojta-gvf.tex) ／ [分割版の親ファイル](main.tex)
+[**第二版 PDF**](manuscripts/v2/output/pdf/vojta-gvf-2.pdf)　[第二版と Lean の対応表](manuscripts/v2/guide.md)　[検証する定理の一覧](VojtaGVF.lean)　[Lean の実行方法](LEAN.md#実行方法)
 
-[OpenAI の Vojta 原稿](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf)（2026年12月11日版）の Theorem A から、有界次数の点に対する切断高さ不等式の存在部分を取り出した日本語の研究ノートです。一般の固有対への降下と、正次元で加法定数を指定できることまで扱います。例外集合を計算する手続き、証明探索、強い Bombieri–Lang 予想は対象外です。
+[OpenAI の Vojta 原稿](../preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf)の Theorem A のうち、有界次数の代数点に対する切断高さ不等式の存在部分を扱います。例外集合の計算と強い Bombieri–Lang 予想は範囲外です。
 
-## 最初に読む場所
+## 日本語原稿
 
-| 関心 | 本稿の箇所 | 内容 |
-|---|---|---|
-| 全体の見取り図 | 冒頭と付録 G | 三標点の例、論証の順序、原論文の番号との対応 |
-| GVF と退化 | §§1–2 | 高さが有界な列の体、定数体、素点の有界直積、完備剰余体による切断 |
-| 原論文の定理 2.3 | 定理 3.1、例 3.2、付録 C | 一つの素数を一回だけ数えること、小さい係数での独立性、有限次数での定式化 |
-| 一般の多様体 | §§4–9 | 対数ヤコビアン、傾きと留数、双対格子、共役点、判別式 |
-| 整数と Witt ベクトル | §§10–14 | 同時整除、非消滅、二つのジェットの比較 |
-| 行列乗算との接点 | §16.1–16.2、§17 末尾 | 三角形と共有添字、二点の例、四点で標的の位置を復元する議論 |
-| 有限行列の障害定理 | §§15–17、付録 A–B | 合同を保つ輸送、局所値、剰余体、偏極と凸性 |
-| テンソルの比較定理 | 付録 D–F | 算術的な平面、正方形上の拡大、局所汎関数の分布 |
+| 版 | 読む | 編集する | 配布用 |
+|---|---|---|---|
+| [第二版](manuscripts/v2/README.md)　Lean の証明順 | [PDF](manuscripts/v2/output/pdf/vojta-gvf-2.pdf) | [親ファイル](manuscripts/v2/main.tex) ・ [各節](manuscripts/v2/tex/) | [単一 TeX](manuscripts/v2/output/vojta-gvf-2.tex) ・ [ZIP](manuscripts/v2/output/vojta-gvf-2.zip) |
+| [初版](manuscripts/v1/README.md)　幾何的な再構成 | [PDF](manuscripts/v1/vojta-gvf.pdf) | [親ファイル](manuscripts/v1/main.tex) ・ [各節](manuscripts/v1/tex/) | [単一 TeX](manuscripts/v1/vojta-gvf.tex) ・ [ZIP](manuscripts/v1/vojta-gvf.zip) |
 
-本文では非単項超フィルターを選び、Berkovich スペクトルのファイバーで高さと切断計数を表します。式 (2.9) の切断の閾値は周囲の完備剰余体の値群から求めます。点が生成する部分体の GVF 構造だけでは切断計数を復元できません。式 (9.4) は判別式の寄与まで含めた表示です。付録 C.3–C.5 では反例列を通常の部分列だけで扱う経路も示しました。
+原稿は `manuscripts/` に版ごとにまとめています。編集元は各版の `main.tex` と `tex/` です。単一 TeX は分割版をまとめた生成物です。組版と再生成の手順は各版の README にあります。ZIP には組版に必要なファイルと PDF を収録しています。
 
-原論文、同じ論文集の補助論文と本稿の議論の区別は付録 G に記しました。特に算術的な漸近スペクトルにおける平面の存在、符号テンソルの評価、葉層の代数的可積分性などは外部定理として使います。原稿に記載した外部定理と、次の Lean 版で実際に使う入力には違いがあります。
+### 第二版を読む順序
+
+[共通の記号と規約](manuscripts/v2/output/pdf/vojta-gvf-2.pdf#page=3) ・ [列の体と定理 3.1](manuscripts/v2/output/pdf/vojta-gvf-2.pdf#page=14) ・ [補篇の記号](manuscripts/v2/output/pdf/vojta-gvf-2.pdf#page=53) ・ [式と記号の索引](manuscripts/v2/output/pdf/vojta-gvf-2.pdf#page=112)
+
+- **§§1–2** で GVF と素点の退化を導入し、同じファイバーで高さと切断計数を測ります。
+- **§§3–5** では三つの固定標点についての同時計数から、対数ヤコビアンの不等式を導きます。
+- **§6** では傾きの正の部分を取り、Wronskian を使って葉層の代数的可積分性を証明します。[傾き](manuscripts/v2/tex/06-slopes.tex) ・ [多重線形形式](manuscripts/v2/tex/06a-multilinear.tex) ・ [Wronskian](manuscripts/v2/tex/06b-wronskian.tex) ・ [計量の移し替え](manuscripts/v2/tex/06c-polar-metric.tex)
+- **§§7–8** では[動く余接直線](manuscripts/v2/tex/07-vectors.tex)から短い基底を作り、[有限拡大](manuscripts/v2/tex/08-lift.tex)と[分岐を保つ合同](manuscripts/v2/tex/08b-relation.tex)を経て[対数接空間](manuscripts/v2/tex/08d-geometric.tex)に戻ります。
+- **§9** で[二つの証明](manuscripts/v2/tex/09-end.tex)を比較できます。補篇 §§10–17 は算術入力の背景を Witt 多項式やテンソルの比較からたどるための読み物です。
 
 ## Lean で検査する
 
-OpenAI-math のチェックアウトで、次を実行してください。
+リポジトリのルートで次を実行します。
 
 ```sh
 cd vojta-gvf
 ./check.sh
 ```
 
-[検証一覧と主張の型](VojtaGVF.lean) ／ [実行方法・原稿との対応・検証範囲](LEAN.md) ／ [原稿の (V)](VojtaGVF/BoundaryModel.lean) ／ [積分公式を使う証明](VojtaGVF/TheoremA.lean) ／ [短い接ベクトルを使う証明](VojtaGVF/GeometricTheorem.lean)
+[検証一覧と主張の型](VojtaGVF.lean) ・ [検証範囲と初版の索引](LEAN.md) ・ [境界モデルを変えた主定理 (V)](VojtaGVF/BoundaryModel.lean) ・ [積分公式による証明](VojtaGVF/TheoremA.lean) ・ [接基底による証明](VojtaGVF/GeometricTheorem.lean)
 
-Lean 版では、退化空間とその測度を構成し、有界次数の切断高さ不等式を証明します。§12.1 の余剰公式、整数座標の不等式 (P1) への帰着、そこから定理 3.1 を導く別証明も検査します。主定理の二つの証明をそれぞれ OpenAI 版 Theorem A の型と照合します。原稿と証明経路が異なる箇所があります。以下の組版用 ZIP には Lean プロジェクトを含めていません。
-
-## 組版と編集
-
-単一ファイル版には図と文献も含まれています。TeX Live 2023 の LuaLaTeX、LuaTeX-ja、ltjsarticle、TikZ、原ノ味フォントで組版を確認しました。BibTeX や画像ファイルは使いません。
-
-```sh
-latexmk -lualatex -halt-on-error -interaction=nonstopmode vojta-gvf.tex
-```
-
-latexmk を使わない場合は、相互参照が収束するまで `lualatex vojta-gvf.tex` を繰り返してください。分割版は同じ手順で `main.tex` を組版します。
-
-分割版を編集する場合は `main.tex` と `tex/` を変更し、次の手順で単一ファイル版と ZIP を再生成できます。`python3 bundle.py` は `vojta-gvf.tex` を上書きします。単一ファイル版だけを編集した場合は実行しないでください。
-
-```sh
-python3 bundle.py
-latexmk -lualatex -halt-on-error -interaction=nonstopmode vojta-gvf.tex
-python3 bundle.py --zip
-```
-
-`python3 bundle.py --check` では、単一ファイル版が分割版を展開した内容と一致するか、書き換えずに確認できます。
+Lean ファイル内の原稿番号と検査時の表示は初版に対応します。第二版は主定理を実際に導く宣言の順に組み直しています。番号の変わった箇所は[第二版と Lean の対応表](manuscripts/v2/guide.md)から探せます。

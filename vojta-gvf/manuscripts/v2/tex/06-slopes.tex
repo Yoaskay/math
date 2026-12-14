@@ -1,0 +1,194 @@
+\subj{傾きと Wronskian による第一積分}\label{sec:slopes}
+\notn[体と微分]{$k_0\subset M$ は標数零、$M$ は可算、$n=\trdeg_{k_0}M<\infty$ とする。
+$\Omega=\Omega^1_{M/k_0}$ は余接空間、$T=\Der_{k_0}(M,M)=\Omega^\vee$ は接空間で、どちらも $n$ 次元である。
+応用では $k_0=\Q$、$M$ は有理数列の体 $L$ の有限生成部分体である。
+微分の基礎体 $k_0$ と高さ零の体 $k$ は区別する。}
+\subsection{なぜ葉層が現れるか}\label{ss:why-foliation}
+曲面の関数体を例にとろう。二つの独立な関数 $x,y$ があれば、
+$\dd x\wedge\dd y$ と $\dlog f\wedge\dlog g$ の比を
+\Sect{sec:rat} のヤコビアンで調べられる。ところが双対格子の最短ベクトルとして
+次節に現れるのは、ある一つの
+\[
+                 \eta=a\,\dd x+b\,\dd y
+\]
+である。これをある $z$ の $\dd z$ の倍数として調べたくなる。
+実際にそう書けるとしたら、$\eta$ が消える方向に沿って $z$ は一定である。
+従って $z$ を探す問題は、一次の微分方程式が非定数の\emph{有理}第一積分を持つか
+という問題になる。一般の $\eta$ でそんなことは期待できない。
+
+ここで証明の目標を変える。高さの不等式を破る方向があれば、
+その方向から傾きの符号で選んだ部分空間を作る。
+この特別な部分空間だけに第一積分を作れれば、既知のヤコビアン評価に抵触する。
+その際に効くのが、導分を一回作用させるごとに正の傾きが一つずつ加わることである。
+
+\notn[場所と符号]{$v$ は測度空間 $(V,\mu)$ の点、$|\cdot|_v$ は $M$ の非アルキメデス絶対値で、
+$k_0$ 上自明とする。$v\mapsto|a|_v$ は可測とし、$a\in M^\times$ に積公式を課す。}
+\begin{equation}\label{eq:prod-M}
+  \log|a|_v\in L^1(\mu),\qquad \int_V\log|a|_v\,\dd\mu(v)=0 .
+\end{equation}
+絶対値に関する以下の条件は共通の零集合を除いて課す。
+$\cO_v=\{a\in M:|a|_v\le1\}$ と書く。
+切断の一段 $\tau_v\ge0$ は可測で、
+$|a|_v>1$ なら $\log|a|_v\ge\tau_v$ とする。
+正である場所でも、$\tau_v$ が $M$ 自身の値群の最小正元である必要はない。
+
+\step{結論を先に書く}
+検査する元の集合を $A_v$、その対数微分と整に対をなす導分の集合を $B_v$ とする。
+\[
+  A_v=\{a\in M^\times:\tau_v=0\ \text{または}\ |a|_v=1\},\qquad
+  B_v=\{D\in T:|D(a)/a|_v\le1\ (a\in A_v)\}.
+\]
+一段の費用を払う場所では単元だけを試す。$\tau_v=0$ では全てを試す。
+この違いは最後に $p$ で割る方向を一つ許すために必要になる。
+
+\begin{thm}[対数接空間上のテンソル評価]\label{thm:slope}
+$M$ 内の全ての純超越部分体 $E=k_0(x_1,\ldots,x_s)$ で
+\eqref{eq:logjac} が成り立つとする。ここでは $\Omega^1_{E/k_0}$ の基底を使い、
+対数微分の枠の行列式を $J_a$、枠の座標に非単元があるときの費用を $\tau_v$ とする。
+$M$ 上の非零多重線形形式 $t:T^l\to M$ と $g\in L^1(\mu)$ に対し
+\begin{equation}\label{eq:tensorbound}
+ |t(D_1,\ldots,D_l)|_v\le e^{g(v)}
+       \quad(D_1,\ldots,D_l\in B_v)\qquad\Longrightarrow\qquad
+                 0\le\int_V g\,\dd\mu .
+\end{equation}
+左の評価はほとんど全ての $v$ で仮定する。$l=0$ は非零定数に関する積公式である。
+\end{thm}
+
+$l=1$ で任意の余接ベクトルを扱える。$l>1$ では例えば
+$\eta_1\wedge\cdots\wedge\eta_l$ を導分 $l$ 本に評価できる。
+まず次数から正傾き部分を作り、次に多重線形の傾き不等式と Wronskian で第一積分を得る。
+最後に $B_v$ を単位球とする計量に戻る。不変式論の補足は\ref{sec:invariant}に置いた。
+
+\subsection{アデール計量を持つベクトル空間}\label{ss:degree}
+$(V,\mu)$ を上の場所の空間とする。有限次元 $M$ ベクトル空間 $E$ の各 $v$ にノルム $p_v$ を置く。
+ここでは完備化を取らず
+\[
+ p_v(ax)=|a|_v p_v(x),\qquad
+ p_v(x+y)\le\max(p_v(x),p_v(y))
+\]
+を要求する。基底 $e=(e_i)$ に対し $|x|_{e,v}=\max_i|x_i|_v$ と書く。
+使うアデール計量の条件は、各 $x$ での可測性と、ある $0\le u\in L^1(\mu)$ により
+\begin{equation}\label{eq:good}
+  e^{-u(v)}|x|_{e,v}\le p_v(x)\le e^{u(v)}|x|_{e,v}\qquad(x\in E)
+\end{equation}
+となることである。基底変換と逆変換の有限個の非零成分の対数絶対値は可積分なので、
+この条件は基底によらない。零集合上でノルムの値を変更してよい。
+
+\begin{defn}[直線の次数と行列式のノルム]\label{def:adeg}
+直線 $E=Me$ の次数を $-\int\log p_v(e)\,\dd\mu$ とする。
+一般の次元 $s$ では基底 $e=(e_i)$ を固定し、$b$ を全ての基底にわたらせる。
+\begin{align}
+ p_{\det,v}(e_1\wedge\cdots\wedge e_s)
+   &=\inf_b|\det_b(e)|_v\prod_{j=1}^s p_v(b_j),\label{eq:detmetric}\\
+ \adeg E&=-\int_V\log p_{\det,v}(e_1\wedge\cdots\wedge e_s)\,\dd\mu,\qquad
+ \mu(E)=\frac{\adeg E}{s}\quad(s>0).\label{eq:adegree}
+\end{align}
+$\det_b(e)$ は列を $e_j$ とし座標を $b$ で書いた行列の行列式。
+零空間では空積を $1$ とし、次数を $0$ とする。
+傾き $\mu(E)$ と測度 $\mu$ は引数で区別できる。
+\end{defn}
+実際、$p_{\det,v}(e)$ は $e^{\pm su(v)}$ の間にある。上は $b=e$ とし、
+下は非アルキメデス性による $|\det_e b|_v\le\prod_j|b_j|_{e,v}$ を使う。
+可算個の基底の下限なので可測であり、基底変換の行列式に \eqref{eq:prod-M} を
+適用すれば次数が定まる。
+
+\begin{ex}[負号を確かめる]\label{ex:slope-sign}
+標準最大ノルムの $M^2$ に直線 $S_x=M(1,x)$ を取る。
+高さを $\htw(1,x)=\int\log^+|x|_v\,\dd\mu$ と書くと、後で示す加法性により
+\[
+ \adeg S_x=-\int\log\max(1,|x|_v)\,\dd\mu=-\htw(1,x),\qquad
+ \adeg(M^2/S_x)=\htw(1,x).
+\]
+部分空間で負の次数が現れても、商の次数は全て非負ということが起こる。
+別の例として $\Q(t)$ の $\PP^1_\Q$ 上の各閉点 $P$ で
+$|a|_P=\exp(-\ord_P a)$、質量を $[\kappa(P):\Q]$ とすると
+$\htw(1,t)=1$。$M(1,t)$ の次数は $\cO_{\PP^1}(-1)$ の次数そのものである。
+\end{ex}
+
+\step{部分空間と商}
+$S\subset E$ には制限、$E/S$ には
+\[
+             \bar p_v(\bar x)=\inf_{s\in S}p_v(x+s)
+\]
+を入れる。$S$ に適合する基底で \eqref{eq:good} を書けば、両者についても
+同じ型の評価が成り立つ。特に商の非零ベクトルのノルムは正で、可算個の関数の下限として可測である。
+下限の達成は仮定しない。
+
+\begin{lem}[加法性と部分空間の和]\label{lem:supermodular}
+部分空間 $S,U\subset E$ に対し
+\begin{align}
+ \adeg E&=\adeg S+\adeg(E/S),\label{eq:degexact}\\
+ \adeg S+\adeg U&\le\adeg(S\cap U)+\adeg(S+U).\label{eq:super}
+\end{align}
+\end{lem}
+\begin{proof}
+固定した場所で $\det E=\det S\otimes\det(E/S)$ のノルムが一致することを示す。
+$S$ と商で \eqref{eq:detmetric} の下限に近い基底を取り、商の各元をそのノルムに
+いくらでも近く持ち上げて連結すれば、左のノルムは右以下である。
+
+逆向きを余次元一で示す。任意の基底 $(b_i)$ から
+$\bar p(\bar b_j)/p(b_j)$ が最大の $j$ を取る。
+$\bar b_i=\lambda_i\bar b_j$ と書けば
+$|\lambda_i|p(b_j)\le p(b_i)$ であり、$i\ne j$ について
+$b_i-\lambda_i b_j$ はノルムを増やさず $S$ の基底を作る。
+外積は符号以外変わらない。$\bar p(\bar b_j)\le p(b_j)$ を合わせ、
+全ての基底にわたって下限を取ればよい。一般の余次元では中間の旗を通す。
+二回の商の下限は一回で取った下限と一致し、商の部分空間での制限も
+逆像で先に制限してから商を取ったノルムと一致する。
+これで \eqref{eq:degexact} が従う。
+
+自然な同型 $S/(S\cap U)\to(S+U)/U$ は各場所でノルムを増やさない。
+右辺では $U$ 全体を使って下限を取れるからである。従って右辺の次数の方が大きい。
+\eqref{eq:degexact} を二度使うと \eqref{eq:super} となる。
+\end{proof}
+
+\subsection{傾きゼロで切る}\label{ss:positive}
+$\adeg E$ は行列式ノルムの負の対数の積分である。$E\ne0$ の傾きを
+$\mu(E)=\adeg E/\dim E$ と書く。積分の $\mu$ は引き続き場所の測度を指す。
+$\mumin(E)\ge r$ は全ての非零商の傾きが $r$ 以上、$\mumax(E)\le s$ は
+全ての非零部分空間の傾きが $s$ 以下という意味に使う。
+例えば $\mumin(E)\ge r$ は
+\begin{equation}\label{eq:minge}
+ \adeg E-\adeg U\ \ge\ r(\dim E-\dim U)\qquad(U\subset E)
+\end{equation}
+と同じである。極値が存在することを記号の定義に含めない。
+
+\begin{prop}[正傾き部分]\label{prop:positive}
+ある $P\subset E$ と $\rho>0$ で
+\[
+ \adeg S\le\adeg P\quad(S\subset E),\qquad
+ \mumin(P)\ge\rho,\qquad\mumax(E/P)\le0
+\]
+となるものがある。$P=0$ も許す。これは Harder--Narasimhan 濾過で
+正の傾きに属する部分だけを取り出す操作に当たる。
+\end{prop}
+\begin{proof}
+$d(S)=\adeg S$ と書く。真部分空間 $U\subsetneq P$ の全てに対し
+$d(U)\le d(P)-\delta$ となる一つの $\delta>0$ が存在する $P$ を考える。
+$0$ はこの条件を満たす。その中で次元最大の $P$ を選ぶ。
+次数の取り得る値が離散であるという仮定は使わない。
+
+ある $S$ で $d(S)>d(P)$ とすると、\eqref{eq:super} と $d(S\cap P)\le d(P)$ から
+$d(S+P)>d(P)$。そこで $P\subset C,\ d(C)>d(P)$ を満たす次元最小の $C$ を取る。
+$Y\subsetneq C$ に対し二通りある。
+\begin{itemize}
+ \item $P+Y=C$ なら $P\cap Y\subsetneq P$。従って
+ $d(Y)\le d(C)+d(P\cap Y)-d(P)\le d(C)-\delta$。
+ \item $P+Y\subsetneq C$ なら $d(P+Y)\le d(P)$ なので
+ $d(Y)\le d(P\cap Y)\le d(P)$。
+\end{itemize}
+よって $C$ でも $\min(\delta,d(C)-d(P))>0$ が使える。$P$ の選び方に反する。
+従って $P$ は全ての部分空間のうち次数最大である。
+$\rho=\delta/(\dim P+1)$ とすれば \eqref{eq:minge} が $P$ について成り立つ。
+$E/P$ の部分空間の次数は、その逆像の次数から $d(P)$ を引いたものなので非正である。
+\end{proof}
+
+\step{ここでの狙い}
+欲しい $\mumin(E)\ge0$ は $\adeg S\le\adeg E$ が全ての $S$ で成り立つことである。
+そこでただ一つの不等式 $\adeg P\le\adeg E$ に帰着した。
+以下では $E=T=\Der_{k_0}(M,M)$ とし、$P$ を実際に関数の共通核として書く。
+その前に、傾きをブラケットや高階微分に使うための準備をする。
+
+\input{tex/06a-multilinear}
+\input{tex/06b-wronskian}
+\input{tex/06c-polar-metric}

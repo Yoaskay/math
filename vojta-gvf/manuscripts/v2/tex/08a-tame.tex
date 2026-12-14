@@ -1,0 +1,76 @@
+\subsection{分岐の厚みを残した Euler の対数微分}\label{ss:tame}
+\notn[この小節]{$F$ は一つの数体、$w\mid p$ は有限素点とする。$R=\cO_{F,w}$ は付値環、
+$\mf_w=(\pi)$ は極大イデアル、$\kappa=R/\mf_w$ は剰余体とする。$e=\ord_w p<p$ と仮定する。
+バーは $B=R/pR=R/(\pi^e)$ への還元を表す。完備化してもこの商環は変わらない。}
+
+\begin{ex}[二重の厚み]\label{ex:thick}
+$p$ を奇素数とし $\pi^2=p$ の場合を考える。
+$B\simeq\kappa[t]/(t^2)$、$t=\bar\pi$ と書けるとき
+$\partial=\frac12 t\frac{\dd}{\dd t}$ とすれば
+\[
+       \partial\log(1+\pi)=\frac{\partial(1+t)}{1+t}=\frac{t}{2}.
+\]
+これは剰余体では零だが $B$ では零でない。
+$\pi/p$ は $\pi$ を法とした分子だけを見れば零に見えても、実際には位数 $-1$ の極を持つ。
+$p$ で割ったときの整性を判定するには、分子を $p$ まで見なければならない。
+\end{ex}
+
+\step{係数体を作る}
+一般の $\pi$ を取り、$\pi^e=p$ は仮定しない。
+$B$ は標数 $p$ で、$x\mapsto\bar x^p$ は $\pi R$ を殺す。$e<p$ による。
+従って $\kappa$ から $B$ へ写像ができ、剰余体に戻した合成は Frobenius である。
+有限体ではこれが自己同型なので逆 Frobenius と合成して切断
+$\kappa\hookrightarrow B$ を得る。この像は $B^p$ と一致する。
+任意の $x\in R$ を $x=a^p+\pi y$ と書いて $e$ 回繰り返すと
+\[
+       B=\kappa[t]/(t^e),\qquad t=\bar\pi .
+\]
+実際、次数 $e$ 未満の表示に非自明な関係があれば、最小の非零次数 $j$ の項だけが
+位数 $j<e$ を持ち、和が $pR$ に入ることはない。
+$D_0=t\,\dd/\dd t$ はイデアル $(t^e)$ を保つので $B$ 上の導分を与える。
+
+\begin{prop}[正規化された対数微分]\label{prop:logw}
+$x=\pi^m u\in F^\times$（$u\in R^\times$、$m\in\Z$）に対し
+\begin{equation}\label{eq:raw}
+   L_0(x)=m+\frac{D_0\bar u}{\bar u},\qquad
+   \ell_w(x)=\frac{L_0(x)}{L_0(p)}\quad\text{in }B,\qquad \ell_w(0)=0 .
+\end{equation}
+これは $\pi$ によらず、次の性質を持つ。
+\begin{align}
+ \ell_w(xy)&=\ell_w(x)+\ell_w(y)\quad(xy\ne0),\qquad \ell_w(p)=1,\notag\\
+ \overline{x+y}\,\ell_w(x+y)&=\bar x\ell_w(x)+\bar y\ell_w(y)\qquad(x,y\in R),
+ \label{eq:symbrules}\\
+ \ell_w(x)\bmod\mf_w&=\ord_w(x)/e\quad(x\ne0).\label{eq:ell-res}
+\end{align}
+ここで $\mf_w=(\pi)$ の像で割っている。
+$F'/F$ の上の場所 $w'\mid w$ でも $e_{w'}<p$ なら、
+$\ell_{w'}|_F$ は自然写像 $R/pR\to R_{w'}/pR_{w'}$ による $\ell_w$ の像である。
+特に $a\in\Q^\times$ なら $\ell_w(a)=\ord_p a$ の像である。
+\end{prop}
+\begin{proof}
+$L_0(p)\equiv e\bmod(t)$ は単元である。非零元の積の公式は単元部分の
+Leibniz 則から出る。$x\in R$ なら $\bar x L_0(x)=D_0\bar x$ なので、
+正規化して \eqref{eq:symbrules} を得る。\eqref{eq:ell-res} も $D_0 B\subset(t)$ から従う。
+
+\step{値域を拡げても一意であること}
+$B=R/pR$ から可換環 $C$ への準同型を $\beta$ とし、$\lambda:F\to C$ が
+$\lambda(0)=0$ と、$\bar x$ を $\beta(\bar x)$ で読み替えた
+\eqref{eq:symbrules} と積の公式、$\lambda(p)=1$ を満たすとする。
+$d(x)=\beta(\bar x)\lambda(x)$ と置けば、$R$ 上で加法的かつ Leibniz 則に従う。
+$d(p)=0$ より $d(pR)=0$、従って $B$ 上の $C$ 値導分である。
+$p$ 乗を殺すから係数体を殺し、$d(t)=\beta(t)\lambda(\pi)$ である。よって
+\[
+                d(x)=\beta(D_0\bar x)\lambda(\pi)\qquad (x\in R).
+\]
+単元 $u$ で $\beta(\bar u)$ を割り、積の公式で任意の $x=\pi^m u$ に移ると
+$\lambda(x)=\beta(L_0(x))\lambda(\pi)$。
+$x=p$ を代入して $\lambda(\pi)=\beta(L_0(p))^{-1}$ が決まる。
+この一意性を $C=B$ に使えば素元からの独立性が、
+$C=R_{w'}/pR_{w'}$ に使えば拡大との両立性が出る。
+$\Q$ の場所では $\pi=p$、$B=\F_p$ で $D_0=0$ だから最後の主張も従う。
+\end{proof}
+
+\step{注意すべき二種類の微分}
+$B$ 上の導分 $\bar x\mapsto \bar x\ell_w(x)$ は $p=0$ を零に送る。
+対数の値 $\ell_w(p)=1$ と両立するのは、$p$ を掛けてから還元しているためである。
+$\Omega^1_{F/\Q}=0$ という事実に反する点はない。

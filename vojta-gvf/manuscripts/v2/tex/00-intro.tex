@@ -1,0 +1,178 @@
+\thispagestyle{plain}
+\pdfbookmark[0]{表題と主定理}{title}
+\noindent{\gtfamily\small\color{sea}ディオファントス幾何\quad ／\quad Lean の証明を読む\hfill 第二版\quad 2026 年 12 月 14 日}\par
+\vspace{5mm}
+{\noindent\LARGE\gtfamily\bfseries\color{ink}高さの退化と Vojta の切断高さ不等式\par}
+\vspace{2mm}
+{\noindent\large\gtfamily\color{slate}対数ヤコビアン、導分の傾き、分岐を保つ短い接基底\par}
+\noindent{\color{sea}\rule{\linewidth}{.75pt}}\par
+\medskip
+境界の二本の枝に同時に接しても、素点を一度だけ数えるにはどうすればよいか。
+接空間の基底をうまく選び、各素点で分母が現れる方向を一本に揃える。
+すると行列式を展開したとき、分母を二つ使う項は交代性で消える。
+この基底の存在を、数の列から作った関数体上で導分の傾きを調べて証明する。
+
+\begin{goal}[有界次数、非有効版]\label{thm:main}
+数体 $K$ 上の滑らかな固有整多様体 $X$、幾何的に正規交叉を持つ被約因子 $D$、
+巨大直線束 $A$ をとる。$D=\varnothing$ も許す。$K$ の無限素点を含む有限集合
+$S$、整数 $b\ge1$、実数 $\eps>0$ を固定する。
+$D$ を含む真の $K$ 閉部分集合 $Z\subset X$ が存在し、次が成り立つ。
+二つの高さの代表、$S$ を含む有限集合 $S_0$ とその外での固有モデルを選ぶと、
+定数 $C$ がとれる。$D$ の台を延長する任意の閉集合 $\widetilde D$ と
+任意の $x\in(X\setminus Z)(\ol K)$, $F=K(x)$, $[F:K]\le b$ に対して
+\begin{equation}\tag{V}\label{eq:target}
+ h_{K_X+D}(x)\ \le\ N^{(1)}_{S,F}(D,x)+d(F)+\eps h_A(x)+C .
+\end{equation}
+ここで高さは絶対対数高さ、$\widetilde x_w$ は固有モデル上での還元とし
+\[
+ N^{(1)}_{S,F}(D,x)=
+ \frac{1}{[F:\Q]}
+ \sum_{\substack{w\nmid S_0\\ \widetilde x_w\in\widetilde D}}
+       \log\#\kappa(w),\qquad
+ d(F)=\frac{\log|\Disc(F)|}{[F:\Q]} .
+\]
+境界の何本の枝に、何次で接しても、一つの $w$ の寄与は一回である。
+モデルや $S_0$ の変更、$d(F)-d(K)$ への変更は固定したデータごとに $O(1)$ に収まる。
+$\dim X>0$ なら、$Z$ を拡げることで $C$ は任意に指定できる。
+\end{goal}
+
+\step{証明の流れ}
+三標点の算術評価から、最高次の微分形式の高さを抑える。これを一次の微分形式の
+評価に移すのが \Sect{sec:slopes} の役割である。正の傾きを持つ導分を集め、
+Wronskian を使って、その方向に沿って一定の有理関数を作る。
+\footnote{OpenAI \vv\ の Theorem A の存在部分を Lean の証明に沿って扱う。
+入力と検証範囲は\ref{sec:audit}、宣言名は別添の \LK{guide.md} を参照。}
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,
+ b/.style={draw=linecol,fill=ink!2,align=center,rounded corners=2pt,minimum height=1.01cm,text width=3.75cm,inner sep=3pt},
+ a/.style={->,semithick,draw=sea}]
+ \node[b] (g) at (0,0) {高さと切断の極限\\\Sect{sec:limit}--\Sect{sec:measure}};
+ \node[b] (z) at (5,0) {三標点からヤコビアンへ\\\Sect{sec:marked}--\Sect{sec:rat}};
+ \node[b,draw=sea,fill=pale] (w) at (10,0) {傾きと Wronskian\\\Sect{sec:slopes}};
+ \node[b] (m) at (10,-1.55) {余接直線と双対格子\\\Sect{sec:vectors}};
+ \node[b] (l) at (5,-1.55) {有限拡大と合同\\\Sect{sec:lift}};
+ \node[b,draw=sea,fill=pale] (v) at (0,-1.55) {外積と判別式\\\Sect{sec:finish}\quad \eqref{eq:target}};
+ \draw[a] (g)--(z);
+ \draw[a] (z)--(w);
+ \draw[a] (w)--(m);
+ \draw[a] (m)--(l);
+ \draw[a] (l)--(v);
+\end{tikzpicture}
+\end{center}
+\medskip
+\step{数体と列の体}
+基礎数体 $K$ と、定理\ref{thm:marked} の二つの体 $k\subset L$ を区別する。
+例えば尺度を $H_\nu=\nu$（$\nu\ge1$）とすると、有理数列 $(\nu)$ と $(2^\nu)$ はどちらも $L$ の元を定める。
+高さを $\nu$ で割った極限は順に $0$ と $\log 2$ だから、$k$ に入るのは前者だけである。
+\hyperref[sec:notation]{p.\,\pageref*{sec:notation} の記号表}に全体の規約をまとめた。
+\clearpage
+\pdfbookmark[0]{目次}{content}
+\hypertarget{contents-page}{}%
+\input{tex/00a-contents}
+\clearpage
+\input{tex/00b-notation}
+\clearpage
+\pdfbookmark[0]{一つの例で見る証明の構造}{guide}
+\hypertarget{guide-text}{}%
+\markboth{一つの例で見る証明の構造}{}
+\section*{一つの例で見る証明の構造}
+\tagline{三つの標点をもつ射影直線から始めると、極限に何を残すべきかがわかる。}
+
+互いに素な整数 $0<a<b$ について $x=[a:b]$、$D=\{0,1,\infty\}$ とする。
+$\deg(K_{\PP^1}+D)=1$ だから \eqref{eq:target} の左辺は $\log b+O(1)$ である。
+$p$ での $x$ の還元を調べると、次の表が得られる。
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+還元先 & 条件 & 重複度を含む寄与 & 切断した寄与 \\ \midrule
+$0$      & $p\mid a$     & $\ord_p(a)\log p$     & $\log p$\\
+$1$      & $p\mid (b-a)$ & $\ord_p(b-a)\log p$   & $\log p$\\
+$\infty$ & $p\mid b$     & $\ord_p(b)\log p$     & $\log p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+三条件は排反である。従って右端を足すと $\log\rad(ab(b-a))$ になる。
+$D$ が複数の座標から来る場合には、同じ素数でいくつもの条件が起こりうる。
+それでも数えるのは一回である。これが定理\ref{thm:fixed}で扱う問題である。
+
+\step{極限をとると何が残るか}
+$x_\nu=[a_\nu:b_\nu]$ の高さ $H_\nu=\log b_\nu$ が発散するとする。
+数 $a_\nu/b_\nu$ を極限の体の元とみなすことができる。高さを $H_\nu$ で割れば
+その元には高さ $1$ が残る。この手続きを有限個の元の任意の組について行い、
+体上の高さとして使えるようにしたものが \Sect{sec:limit} の GVF である。
+一方、ある $p$ で $a_\nu$ の位数がいくら大きくなっても、右端に入るのは
+$\log p/H_\nu$ だけである。そこで、どの素点で接触したかも記録する。
+図では数体 $E_\nu$（この例では $\Q$）の全素点を $M_{E_\nu}$、列の超極限の取り方を $\omega$ と書く。
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,
+ b/.style={draw=linecol,fill=ink!2,align=center,rounded corners=2pt,minimum height=1.22cm,text width=4.05cm,inner sep=3pt},
+ a/.style={->,semithick,draw=sea}]
+ \node[b] (i) at (0,0) {各項の全素点\\$\coprod_\nu\{\nu\}\times M_{E_\nu}$};
+ \node[b,draw=sea,fill=pale] (s) at (5.1,0) {有界直積のスペクトル\\極限ファイバー $(X_\omega,\mu)$};
+ \node[b] (h) at (10.35,.84) {対数最大値の積分\\射影高さ \eqref{eq:joint-height}};
+ \node[b] (r) at (10.35,-.84) {値群の一段で切った積分\\切断計数 \eqref{eq:cutoff}};
+ \draw[a] (i)--(s);
+ \draw[a] (s.east)--(h.west);
+ \draw[a] (s.east)--(r.west);
+\end{tikzpicture}
+\end{center}
+$X_\omega$ は $\omega$ を固定したときの素点の空間で、二つの積分を同時に計算できる。
+切断用の密度には、離散付値の一段の重みが入る。
+その密度を忘れると何が起きるかは \Sect{sec:measure} 冒頭の例で確認できる。
+
+\step{読み進める順序}
+最初に \Sect{sec:limit}--\Sect{sec:measure} で二つの積分を確認する。
+次に \eqref{eq:logjac} を認めて \Sect{sec:slopes}--\Sect{sec:finish} を読み、
+その後で \Sect{sec:marked}--\Sect{sec:rat} に戻るとよい。
+Witt ベクトルから算術入力までの背景は補篇、行列乗算との接点は
+\Sect{sec:tensors}、定理\ref{thm:marked}の有限次数版は\ref{sec:finitetest}で扱う。
+\clearpage
+\pdfbookmark[0]{短い基底を探す理由}{guide2}
+\hypertarget{guide2-text}{}%
+\markboth{短い基底を探す理由}{}
+\section*{短い基底を探す理由}
+\tagline{目標から三つの問いを逆にたどる。}
+
+\step{一つ目の問い。なぜ高さが行列式になるのか}
+$K$ は数体、$X$ は滑らかな射影多様体、$D$ は単純正規交叉因子とする。
+$B=\Omega^1_{X/K}(\log D)$ と書けば $\det B=\cO_X(K_X+D)$ である。
+$x\notin D$ で非零の $q\in\det B_x$ を選ぶ。各場所 $w$ で局所的な枠と比べ、
+その大きさの負の対数を足せば左辺の高さになる。
+接空間の基底 $v_1,\ldots,v_n$ に対して $q(v_1,\ldots,v_n)$ は非零の数なので、
+積公式でその対数絶対値の和は消える。このため各場所では
+\[
+                 \log |q(v_1,\ldots,v_n)|_w-\log\|q\|_w
+\]
+を上から評価すればよい。右側の二項は $q$ の取り替えで同じだけ変わる。
+
+\step{二つ目の問い。どのような基底ならよいのか}
+簡単のため $K=\Q$、$x$ は有理点とする。大きい素数 $p$ で局所的な対数接枠に関して整な $u_i,\theta$ と
+$c_i\in\Z_p$ を取り、$v_i=u_i+(c_i/p)\theta$ と書けたとする。曲面なら
+\[
+    v_1\wedge v_2=u_1\wedge u_2+
+        \frac{c_1}{p}\theta\wedge u_2+\frac{c_2}{p}u_1\wedge\theta .
+\]
+さらに非接触なら $\theta$ が $p$ で割れるとすれば、この外積の寄与は
+接触する素点だけで高々 $\log p$ になる。
+分岐する場所で何を変えるかが \Sect{sec:lift} の主題である。
+有限素点の条件だけなら十分大きい整数倍で簡単に達成できる。
+だが無限素点での長さの対数は高さの尺度 $H$ に比べて無視できる必要がある。
+
+\step{三つ目の問い。どうやって小さいベクトルを見つけるのか}
+格子の転移不等式で、独立な短い接ベクトルが足りないことは、
+非常に短い一つの双対ベクトルの存在を意味する。
+これは点とともに動く一次微分形式である。
+一方、三標点の算術から得られるのは最高次の対数微分の評価である。
+最高次から一次へ移るには、関数体上で特に傾きの大きな導分方向を集め、
+その方向に沿って一定の有理関数が十分あることを示す。
+正の傾きが何回の微分まで許すかを数えるのが
+\Sect{ss:wronskian}--\Sect{ss:wr-cost} の Wronskian の計算である。
+
+\aim{予備知識}{
+射影高さと積公式、スキームの関数体・局所環、Kähler 微分、線形代数を用いる。
+アデール計量と傾きは \Sect{ss:degree} から定義する。
+複素解析による葉の構成、Nevanlinna 理論、モデル理論の移行原理は使わない。
+Witt 多項式は補篇 \Sect{sec:witt} で導入する。}

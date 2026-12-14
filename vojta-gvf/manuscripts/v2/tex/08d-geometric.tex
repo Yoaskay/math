@@ -1,0 +1,182 @@
+\subsection{対数接空間の単位球}\label{ss:geom-norm}
+ここからはスキームの言葉に戻る。$X$ を数体 $K$ 上滑らかな整射影多様体、
+$D$ を被約単純正規交叉（SNC）因子とし、
+\[
+     B=\Omega^1_{X/K}(\log D),\qquad T_X(-\log D)=B^\vee,\qquad n=\dim X
+\]
+と書く。数体 $F\supset K$ と $x\in(X\setminus D)(F)$ に対し $B_x^\vee$ を $T_x$ と略す。
+$w\mid v$ は $F$ の場所とその下の $\Q$ の場所、$n_w=[F_w:\Q_v]/[F:\Q]$ とする。
+境界から離れたこの点では通常の接空間と一致する。違いが生じるのは整構造を入れるときである。
+例えば $t=0$ が境界なら、$t\partial_t$ を整な基底ベクトルとする。
+$|\partial_t(t)|_w=1$ でも、$|t(x)|_w<1$ のとき
+$|(\dlog t)(\partial_t)|_w=|t(x)|_w^{-1}>1$ である。
+
+\step{高さを計算できるノルム}
+十分高い豊富な直線束の冪 $P$ を選び、
+$P$, $B\otimes P$, $B^\vee\otimes P$ をそれぞれ有限個の大域切断
+$(a_j)$, $(s_i)$, $(t_k)$ で生成する。$P_x$ を一時的に自明化し、
+$u\in T_x$, $q\in\det B_x$ に対し
+\begin{equation}\label{eq:norms}
+ \|u\|_w=\frac{\max_i|s_i(u)|_w}{\max_j|a_j(x)|_w},\qquad
+ \|q\|_w=\frac{\max_{k_1,\ldots,k_n}|q(t_{k_1},\ldots,t_{k_n})|_w}
+                {(\max_j|a_j(x)|_w)^n}
+\end{equation}
+とする。各分数の上下で自明化に由来する因子が消える。
+有限素点では $T_w^0=\{u\in T_x:\|u\|_w\le1\}$ とする。
+これは $R_w$ 上の格子である。$n=0$ の外積は空積とする。
+
+\begin{lem}[行列式の高さ]\label{lem:norms}
+$0\ne q\in\det B_x$ を任意に選ぶと
+\begin{equation}\label{eq:hnorm}
+            h_{\det B}(x)=-\sum_w n_w\log\|q\|_w+O(1).
+\end{equation}
+さらに $\Q$ の場所 $v$ に依存する $C_v\ge1$ があり、有限個を除き $C_v=1$ で、
+点と数体によらず $w\mid v$ に対して
+\[
+          |q(u_1,\ldots,u_n)|_w\le C_v\|q\|_w\prod_i\|u_i\|_w .
+\]
+\end{lem}
+\begin{proof}
+$t_k$ の $n$ 個ずつの外積は $(\det B)^\vee\otimes P^n$ を生成する。
+実際、各点で $n$ 本を基底として選べる。従って分子の対数の重み付き和は
+$h_{(\det B)^\vee\otimes P^n}$、分母のそれは $nh_P$ を有界差で与える。
+差は $-h_{\det B}$ である。$q$ の取り替えは積公式で消える。
+評価不等式は直後に示す局所枠との比較から従う。局所枠では通常の行列式の評価であり、
+無限素点でだけ $n!$ が要る。
+\end{proof}
+
+\step{対数微分でできた局所枠}
+$X$ の有限開被覆を取り、各開集合上で、境界を与える正則関数
+$y_1,\ldots,y_r$ と単元 $y_{r+1},\ldots,y_n$ により
+\begin{equation}\label{eq:logframe}
+                  (\dlog y_1,\ldots,\dlog y_n)
+\end{equation}
+が $B$ の枠になるようにする。通常の微分で補う変数は定数を足して単元にできる。
+これは SNC の局所方程式と滑らかさから従う。被覆の全ての枠に現れる関数を
+$K(X)^\times$ の元として一つの有限リスト $(y_a)$ に入れる。
+
+各 $w\mid v$ で枠を適切に選ぶ。$u\in T_x$ の枠座標
+$((\dlog y_j)(u))_j$ の最大絶対値と $\|u\|_w$ は両側から定数倍以内であり、
+$q$ の外積座標でも同様である。定数は $v$ だけで決まり、ほとんど全ての有限 $v=p$ で
+次の三条件を同時に満たせる。
+\begin{enumerate}[label=(\roman*)]
+\item 二つの比較は等長である。特に $T_w^0$ は枠座標が全て整なベクトルからなる。
+\item $|y_j(x)|_w\le1$ で、$j>r$ なら等号である。
+\item $x$ が $D$ に接触することと、ある $j$ で $|y_j(x)|_w<1$ であることは同値である。
+\end{enumerate}
+この三条件を満たす枠を、以下この場所で使える枠と呼ぶ。
+
+\begin{proof}[比較の証明]
+各開集合をさらに細かくし、$P$ を自明化し、$a_j$ の一つと、
+$s_i,t_k$ から取り出した各一つの基底の行列式を単元にしておく。
+この有限個のデータと被覆を整数環の開部分上に広げる。モデルの固有性から
+$x$ の還元が属する開集合を選べる。そこでは変換行列とその逆が整であり、
+$\max_j|a_j|_w=1$ なので (i) を得る。境界の局所方程式から (ii), (iii) も従う。
+
+残した有限個の場所には次の射影的な議論が使える。
+上の被覆を同次式 $f_\alpha$ の標準開集合で細分する。
+射影座標を最大絶対値 $1$ に揃えると、どれか一つの $|f_\alpha(x)|_w$ は
+点や拡大体に依存しない正定数以上である。実際、各座標のある冪を
+$f_\alpha$ の同次線形結合で表す射影零点定理の恒等式に代入し、
+最大の座標を使えばよい。選んだ開集合では、有限個の正則関数を
+$f_\alpha$ の冪を分母に持つ式で表せるから、係数も逆行列の成分も有界である。
+これで両側の評価を得る。$K$ の $v$ 上の場所は有限個なので最大の定数を使える。
+\end{proof}
+
+\subsection{Euler 類と短い接基底}\label{ss:geom-euler}
+\notn{点列 $x_\nu\in (X\setminus D)(\ol K)$ は各固定真閉集合を $\omega$ に沿って避けるとする。
+$F_\nu=K(x_\nu)$、$[F_\nu:\Q]\le b_0$ とし、射影高さは $h_0(x_\nu)=\Ow(H)$ とする。
+$x=x_\nu,\ F=F_\nu$ と略す。$T_w^0$ は \eqref{eq:norms} の対数接空間の単位球である。}
+被覆の枠の全ての $y_a$ について $y_a(x)\ne0$ としてよい。
+$w\mid p$ では $R_w$ を付値環、$\mf_w$ を極大イデアルとする。$e_w=\ord_w p<p$ なら
+\eqref{eq:raw} の $\ell_w:F^\times\to R_w/pR_w$ を使う。
+
+\begin{lem}[Euler 類]\label{lem:euler}
+ある固定の下限より大きい $p$ と $w\mid p$ に対して、ほとんど全ての添字で一斉に、
+次の条件によって一意に
+$\theta_w\in T_w^0/pT_w^0$ が定まる。
+リスト中の $\dlog y_a$ で $T_w^0$ 上整なもの全てについて
+\begin{equation}\label{eq:eulerdef}
+                 (\dlog y_a)(\theta_w)=\ell_w(y_a(x))\quad\text{in }R_w/pR_w .
+\end{equation}
+使える枠で境界の枝を $y_1,\ldots,y_r$ と書き、$n_{j,w}=\ord_w(y_j(x))$ とし、$\res_j$ を
+$j$ 番目の対数微分の係数を読む汎関数の還元とする。このとき
+\begin{equation}\label{eq:euler}
+                 \theta_w\bmod\mf_w
+                 =e_w^{-1}\sum_{j=1}^r n_{j,w}\res_j .
+\end{equation}
+\end{lem}
+\begin{proof}
+使える枠では $T_w^0/pT_w^0\simeq(R_w/pR_w)^n$ なので、
+その枠で \eqref{eq:eulerdef} を満たす元が一意にある。
+他のテストをこの枠で書いた係数は、テストが $T_w^0$ 上整なら全て整である。
+枠変換の有限個の恒等式に命題\ref{prop:uniform-relation}を使うと、
+選んだ元が他の全ての整なテストでも条件を満たす。
+ここで下限を一度大きくすれば十分である。最後に \eqref{eq:ell-res} を各座標に使う。
+単元の座標は消え、正の位数を持つ座標で読む係数はその枝での留数である。
+\end{proof}
+
+\step{二つの合同を区別する}
+非接触なら \eqref{eq:euler} は零である。接触しても全ての位数が $p$ の倍数なら零になる。
+一方、非接触でも $\theta_w$ 自身は零とは限らない。
+例\ref{ex:thick}のような単元の微分は $\mf_w/pR_w$ に残る。
+次節で分母の指数を $e_w$ から $e_w-1$ に一つ下げる際には剰余体での零が効き、
+分母の本数を一本に抑える際には $pR_w$ を法とする共通の類が効く。
+
+\begin{thm}[短い対数接基底]\label{thm:short}
+以上の点列と Euler 類 $\theta_w\in T_w^0/pT_w^0$ に対し、
+十分大きい固定整数 $S_*$ と $0\le T_\nu=\ow(H)$ があり、
+ほとんど全ての添字で $T_{x_\nu}$ の $F_\nu$ 基底 $v_1,\ldots,v_n$ を選べて
+\begin{enumerate}[label=(\roman*)]
+\item 全ての無限素点で $\|v_i\|_w\le e^{T_\nu}$。
+\item $w\mid p,\ p\le S_*$ で $v_i\in T_w^0$。
+\item $p>S_*$ なら各 $i$ に対し一つの $c_{i,p}\in\F_p$ があり、
+全ての $w\mid p$ で同時に
+\begin{equation}\label{eq:theta-cong}
+           pv_i\in T_w^0,\qquad [pv_i]=c_{i,p}\theta_w\quad\text{in }T_w^0/pT_w^0 .
+\end{equation}
+\end{enumerate}
+$S_*$ の下限はあらかじめ指定できる。
+\end{thm}
+\begin{proof}
+$\mathscr K=K(X)$ を $x_\nu$ による評価で $L(F_\bullet)$ に入れる。
+$K/\Q$ が代数的分離的なので
+$\Omega^1_{\mathscr K/\Q}=\Omega^1_{\mathscr K/K}$ であり、これは $B=\Omega^1_{X/K}(\log D)$ の生成点でのファイバーである。
+固定した一つの枠を基底として、その双対座標で $T_x$ を $F_\nu^n$ と同一視する。
+全ての $y_a$ を定理\ref{thm:desc-basis}に入れる。各場所で使う枠を事前に決める必要はない。
+$S_*$ の下限には比較の例外、補題\ref{lem:euler}の下限、小さい素数での比較定数を全て含める。
+
+得た基底をさらに固定整数 $D_{S_*}=(S_*!)^{S_*+1}$ 倍する。
+小さい素数では比較定数をこの倍数で吸収できる。無限素点では
+定理\ref{thm:desc-basis} の上界の指数 $Z_\nu$ に固定定数を加えたものを $T_\nu$ とすればよい。大きい素数では使える枠を一つ取り、
+\eqref{eq:desc-cong} をその枠の各座標で読む。
+係数を $D_{S_*}$ 倍して $\F_p$ に落とせば \eqref{eq:eulerdef} により
+\eqref{eq:theta-cong} である。次元零のときは空基底でよい。
+\end{proof}
+
+\begin{ex}[同じ二次分岐で、接触するときとしないとき]\label{ex:ramified-det}
+$\pi^2=p$、$p$ は奇素数、$t=\bar\pi\in R_w/pR_w\simeq\kappa(w)[t]/(t^2)$ という一つの場所で
+定理の合同を試す。曲面の座標を $y_1,y_2$ とし、$y_1=0$ が境界で $y_2$ は単元とする。
+$\dlog y_1,\dlog y_2$ に双対な基底を $e_1,e_2$ と書く。
+$\theta_w$ の整な持ち上げを $u=(u_1,u_2)^t$ とし、
+$v_1=e_1+u/p,\ v_2=e_2+2u/p$ と取れば、合同の係数は $1,2$ であり
+\[
+ \det(v_1,v_2)=
+ \left(1+\frac{u_1}p\right)\left(1+\frac{2u_2}p\right)
+              -\frac{2u_1u_2}{p^2}=1+\frac{u_1+2u_2}{p}.
+\]
+\eqref{eq:raw} で $\ell_w(\pi)=1/2$, $\ell_w(1\pm\pi)=\pm t/2$ だから、次のように取れる。
+\par\smallskip\begingroup\centering
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$(y_1(x),y_2(x))$ & $(u_1,u_2)$ & $u_1+2u_2$ & $\ord_w\det(v_1,v_2)$\\ \midrule
+$(\pi,1+\pi)$   & $(1/2,\pi/2)$ & $1/2+\pi$ & $-2$\\
+$(1+\pi,1-\pi)$ & $(\pi/2,-\pi/2)$ & $-\pi/2$ & $-1$\\
+\bottomrule
+\end{tabular}
+\par\endgroup\smallskip
+非接触の第二行でも $\theta_w$ は零でなく一位の極が残る。これが次節の判別式の分である。
+接触する第一行に加わるもう一位が切断計数の分である。定理\ref{thm:short}はこの局所条件を
+全ての場所で同時に満たす短い基底を与える。
+\end{ex}

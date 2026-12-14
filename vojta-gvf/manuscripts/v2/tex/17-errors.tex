@@ -1,0 +1,288 @@
+\subj{剰余体で位置を検出して矛盾を得る}\label{sec:errors}
+\notn[体と値]{$K_{\mathrm t}=\Q(\sqrt{-1})$、$p\equiv1\bmod4$ は検査に使う素数。
+配置テンソル $Y$ の大域値と局所値を $\cH(Y),P_v(Y)$ と書く。$F_v(Y)$ は有限素点で
+成分の最大絶対値、無限素点で Euclid ノルム。$o(1)$ は整数データを固定し $p\to\infty$ としたときの誤差である。}
+\notn[配置]{四点 $A,L,M,T_0$ は \eqref{eq:four} の位置に置く。$|ab|$ は距離、
+$s_A=|AT_0|$、$w$ は凸包の半周長、$e_{\mathrm{gap}}=w-s_A>0$ とする。}
+\subsection{剰余体への移行で階数を保つ方法}
+$\F_p$ 上の行列を標数零に持ち上げると階数が上がり得る。そこで階数を使う操作は剰余体上で行う。
+
+\begin{lem}\label{lem:residue}
+$K_{\mathrm{t}}$ 上の固定有限個の非零テンソルのリストと、幅・成分数の上界
+$W',p^{D'}$ を指定する。$p\equiv1\bmod4$ を無限大に向かわせると、
+上界内の $\F_p$ 上の配置テンソルに、次の性質を持つ値 $H_p$ を与えられる。
+\begin{enumerate}[label=(\roman*)]
+\item リストの還元では $H_p(\bar Y)=\cH(Y)+o(1)$。
+\item 積、局所操作、直和、通常の和、ワイヤと行列の階数の規則は、上界を満たす
+固定有限回の演算で $o(1)$ の加法誤差まで成立する。零の値は $-\infty$ とする。
+\item $a,b$ の二点の添字が同じ $1,\ldots,m$ の値で支えられるとき、それをさらに
+$z$ に複製する増分は $(|az|+|zb|-|ab|)\log m+o(1)$ 以下。
+幅 $\lambda_h$、高さ $t$ の長方形の四隅に置いた非零テンソルの、左対右、下対上の
+行列階数をそれぞれ $r_h,r_v$ とすれば
+\begin{equation}\label{eq:rectangle}
+ H_p(Y)\le\lambda_h\log r_h+t\log r_v+o(1).
+\end{equation}
+このときに使う配置も上界内に含める。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$p$ は $K_{\mathrm{t}}$ で分解するから不分岐で剰余体 $\F_p$ の $v\mid p$ を選べる。
+$\theta$ は $P_v(c)=\theta\log|c|_v$ を与える係数で、$\theta>W'D'+1$ とする。
+固定した非零の大域テンソル $Y$ は有限個を除き $F_v(Y)=1$ である。
+そのような素点で $\cH(Y)-P_v(Y)$ は非負で、\eqref{eq:ach} から
+その期待値の加重和は $\theta\sum_v n_v\log^+F_v(Y)$ 以下。
+局所次数の重み $n_v=[(K_{\mathrm t})_v:\Q_p]/2$ は $v\mid p$ で $1/2$ なので、
+選んだ素点列でリストの差の総和の期待値は零に収束する。
+各 $p$ で総和が期待値の二倍以下の共通の $P_v$ を一つ選べる。
+期待値が零ならほとんど確実に零である。
+
+非零の剰余テンソルに対し任意の整な持ち上げでの $P_v$ を $H_p$ とする。
+単元成分の抽出によりこの値は非負である。二つの持ち上げの差は各成分が $p$ の倍数で、
+座標テンソルに展開して \eqref{eq:soft} を使うと値は
+$-\theta\log p+W'D'\log p\le-\log p$ 以下。
+両方向に和の評価を使えば、幅 $w>0$ で持ち上げ間の差の絶対値は
+$w\log(1+p^{-1/w})\le W'\log(1+p^{-1/W'})=o(1)$。幅零なら両方とも零である。
+従って (i) が成り立つ。剰余体上の局所線形操作の行列を整に持ち上げると、
+結果は剰余体での結果の持ち上げになる。行列は剰余体で階数だけのワイヤに双方向に
+変換してから、その操作を持ち上げる。$\operatorname{soft}_w$ は各入力の変化の最大値で
+変化が抑えられる。これで (ii) が従う。
+
+(iii) には \ref{sec:convex} の二つの不等式を、固定した $p$ の $P_v$ に対し
+持ち上げ上で使う。複製には等値の台以外で零の持ち上げを使う。
+長方形では各点 $(u,v')$ を $(2u,0)$ と $(0,2v')$ の中点として配置の同時凸性を使う。
+両端は二点の行列なので (ii) より
+$\tfrac12(2\lambda_h\log r_h+2t\log r_v)+o(1)$ が上界となる。
+付録の証明中の大きな冪は $P_v$ 上の厳密な計算であり、ここでの成分数制限を受けない。
+\end{proof}
+
+$U$ は補助ブロックを重ねたテンソル、$W_*$ は標的の輸送テンソルとする。
+$X_m$ は $U$ を並べた $m$ 箇所の一つを $C=W_*\otimes S_1$ に替え、位置を $M$ に記録した
+\eqref{eq:word} の和である。$X=nB$、$m_*=\ceil{e^{100X}}$ とし、
+$U,X_{m_*},X_{m_*-1},W_*$ をリストにとる。還元にも同じ記号を使う。
+$m_*$ は固定済みで、以下の次元 $b,d_V$ は $p$ の多項式で抑えられるから、$W',D'$ は先に選べる。
+
+\subsection{一因子の検査}
+\notn[検査の入出力]{チャネル数は $n$、輸送行列 $R_{ij}$ は $D$ 次、$S_1,D_i$ は $r\times d$。
+入出力のマスク $\alpha,\delta$ は成分ごとに $m_-,m_+$ 通りある。
+命題\ref{prop:transport}の $V$ は $d_V$ 次元、$F^-,F^+$ は $\pi:V\to\F_p^b$ の切断、
+$\cD_\delta$ は \eqref{eq:decode} の復号写像である。}
+検査 $\operatorname{Act}$ は $A,T_0$ の間に次元 $d_V^n$ のワイヤ（恒等行列）を一本加える。
+$A$ では $\alpha$ に応じてその端に $\bigotimes_j F^-_{\alpha_j}$ の転置を作用させる。
+従って $A$ のパケット添字が $a=(a_j)$ なら $T_0$ の端では
+$\bigotimes_j F^-_{\alpha_j} e_{a_j}$ が得られる。ここに行列の行添字と共に
+$\cD_\delta$ を施す。両マスクは残す。ブロック番号を省略した次元は
+\[
+ \begin{array}{c|cccc}
+  & A & L & M & T_0\\ \hline
+  \text{検査前}&m_-^n&D^n&D^nd&m_+^nr\\
+  \text{検査後}&m_-^n b^n&D^n&D^nd&m_+^nb^nd
+ \end{array}
+\]
+となる。理想的には $U$ は零、$C$ は $W_*$ に固定番号、$MT_0$ の $d$ ワイヤ、
+$AT_0$ の $b^n$ ワイヤを掛けた $C_{\mathrm{id}}$ に移る。
+次を、理想的な検査結果の値を測る基準とする。
+\[
+ P_{\mathrm{id}}=\underbrace{|AL|n\log m_-+\lambda_h n\log D+
+ |MT_0|(n\log m_++\log d)}_{P_{\mathrm{ref}}}+s_A n\log b .
+\]
+ここで $\lambda_h=|LM|$ である。\eqref{eq:reference} より
+\begin{equation}\label{eq:ideal}
+ H_p(C_{\mathrm{id}})\ge P_{\mathrm{id}}-5e_{\mathrm{gap}}X+o(1).
+\end{equation}
+
+$\beta$ は復号で自由な因子の割合、$\lambda,\kappa$ は \eqref{eq:leak} の減衰率、
+$C_{\mathrm{dim}}$ は $d_V/b$ の上界である。$G_0,t,c_0$ は配置 \eqref{eq:four} の定数とする。
+\begin{lem}\label{lem:twoerrors}
+$B\ge1$, $\log4<\beta\lambda B/4$、
+$G_0\log C_{\mathrm{dim}}+|MT_0|<19c_0B$ なら
+\[
+ \max\{H_p(\operatorname{Act}(U)),\
+        H_p(\operatorname{Act}(C)-C_{\mathrm{id}})\}
+ \le P_{\mathrm{id}}-c_0X+o(1).
+\]
+\end{lem}
+\begin{proof}
+$B_{ij}=\mathbf F^+_{ij}(R_{ij}\otimes I_b)$ とおく。
+入力の切断を輸送した写像は $B_{ij}+\Delta_{ij}$ で、$Db$ 次元から $Dd_V$ 次元への写像である。
+各ブロックで
+\[
+ (R_{ij})_{y_j,x_j}F^-_{\alpha_j}
+ =(R_{ij})_{y_j,x_j}F^+_{ij,\delta_j}+\Delta_{ij}[y_j,x_j].
+\]
+$n$ チャネルで積を展開し、行列の指定列と共に復号する。
+$\Delta_{ij}$ が $\beta n$ 個以下なら \eqref{eq:decode} により補助ラベルは零になる。
+標的では各因子で $\pi$ による射影が行われ、両切断が $\pi$ を分裂させるので
+$\Delta_{ij}$ が一個でもあれば零、なければ正確に $C_{\mathrm{id}}$ が出る。
+
+残りから検査行列、マスクの複製、復号を一旦外し、
+\[
+ \cE_i=\sum_{|I|>\beta n}\bigotimes_{j=1}^n B_{ij}(I),\qquad
+ B_{ij}(I)=
+ \begin{cases}\Delta_{ij}&j\in I,\\ B_{ij}&j\notin I\end{cases}
+\]
+とする。$U$ 側では $\cE_i$ を $M$ に全補助ラベルについて重ね、$C$ 側では
+$\cE_*$ 一つを用いる。そのどちらかを $\cE$ と書く。
+$J=1000$、$N=\ceil{e^{JX}}$ はラベル数の上界とした。
+ラベルごとの値を先に足すと $w\log N$ の損失が出るので、重ねたまま評価する。
+$x,y$ を $L,M$ に保ち、各パケット添字はその直下に置く。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,pt/.style={circle,inner sep=1.9pt,fill=ink}]
+\draw[ink,thick] (0,0) rectangle (4.6,1.75);
+\draw[dashed,thick,sea] (2.3,-.36)--(2.3,2.04) node[above] {$r_h$};
+\draw[dashed,thick,sea] (-.5,.87)--(5.1,.87) node[right] {$r_v$};
+\node[pt,label=above:{$L\ (x)$}] at (0,1.75) {};
+\node[pt,label=above:{$M\ (y,i)$}] at (4.6,1.75) {};
+\node[pt,label=below:{$b^n$}] at (0,0) {};
+\node[pt,label=below:{$d_V^n$}] at (4.6,0) {};
+\node[below] at (1.1,0) {$\lambda_h$};\node[left] at (0,1.32) {$t$};
+\draw[->,ink,thick] (-.08,0)--node[above] {$1$} (-2.4,0) node[left] {$A$};
+\draw[->,ink,thick] (4.68,0)--node[above] {$G_0$} (7.3,0) node[right] {$T_0$};
+\end{tikzpicture}
+\end{center}
+$\cE=0$ なら結論は明らか。以下では同じ非零テンソルを二方向に切る。
+
+\step{左対右}
+$r_h$ を左右に分けた行列の階数とする。
+$\cE$ を $(\F_p^{Db})^{\otimes n}$ からラベル別の出力の直和への写像とみる。
+$\Delta_{ij}=E_{ij}+E'_{ij}$ に展開する。$E$ が $u$ 個、$E'$ が $v$ 個、残りが $B$
+という各固定配置の階数は
+\[
+ (Db)^n e^{-\lambda Bu}\min\{1,N e^{-\kappa Bv}\}
+\]
+以下である。実際、$E_{ij}$ はそのチャネルの $\bigcap_i\ker E_{ij}$ による商を通るので
+初めの因子は共通である。個々のラベル内では $E'$ の分も小さくなるので、こちらは
+ラベル数を掛けてもよい。$u+v>\beta n$ なので $u\ge\beta n/2$ または
+$N e^{-\kappa Bv}\le2e^{-4JX}$。高々 $3^n$ 通りを足し
+$\log r_h\le n\log(Db)-\beta\lambda X/4$ を得る。
+
+\step{下対上}
+$r_v$ は上下に分けた行列の階数である。今度は誤差 $\Delta_{ij}$ を分解する前に戻る。
+$i,x,y$ を固定したパケット添字のスライスは、各 $j$ で記号全体にわたる
+$F^-_\alpha,F^+_{ij,\delta}$ の張る空間のテンソル積に入る。
+$\Delta_{ij}$ のブロックが二つの切断の差のスカラー倍だからである。
+この性質は $E_{ij}$ と $E'_{ij}$ には別々には要求していない。
+一チャネルの次元は $m_-+m_+$ 以下で $x,y,I$ に依存しない。従って
+$r_v\le N(m_-+m_+)^n$、
+$t\log r_v\le t(J+C_{\mathrm{mask}}+5)X\le c_0X$。
+$\lambda_h\beta\lambda/4=25c_0$ と \eqref{eq:rectangle} から
+\[
+ H_p(\cE)\le\lambda_h n\log(Db)-20c_0X+o(1).
+\]
+
+パケット添字を $A,T_0$ に移し、$L,M$ からそれぞれマスクのコピーを送る。
+$M$ で一つの写像
+$e_{i,y}\mapsto\sum_{k=1}^d\sum_{v=1}^r(D_i)_{v,k}e_{i,y,k,v}$ により行列を挿入する。
+標的では $S_1$ と固定番号を使う。ラベル、$y$ と列 $k$ は $M$ に保ち、
+行 $v$ だけを $T_0$ に送って復号する。線形性から求める誤差そのものが得られ、
+増分は高々
+\[
+ n\log b+G_0n\log d_V+|AL|n\log m_-+|MT_0|n\log m_+
+       +|MT_0|\log r+o(1).
+\]
+$\lambda_h n\log(Db)$ を足したものは
+$P_{\mathrm{id}}+G_0 n\log(d_V/b)+|MT_0|\log(r/d)+o(1)$。
+仮定により超過分は高々 $19c_0X+o(1)$ なので補題を得る。
+\end{proof}
+
+\subsection{挿入位置の回復}
+\notn[挿入位置と検査位置]{$X=nB$、$m=m_*=\ceil{e^{100X}}$ とする。
+$X_m$ で標的 $C$ を入れた位置を $k$、検査する位置を $j$ とする。$H_0=\cH(U)$、
+$L_c$ は補題\ref{lem:insertion}の挿入費用の上界。
+$e_{\mathrm{gap}}=w-s_A$ は四点の半周長と両端の距離の差である。}
+\begin{proof}[定理\ref{thm:obs} の証明の完結]
+$B$ に最後の条件
+\begin{equation}\label{eq:Bcond}
+ L_c+|MT_0|+s_A\log C_{\mathrm{dim}}+(2w+e_{\mathrm{gap}})\log2<85e_{\mathrm{gap}}B
+\end{equation}
+を課す。$e_{\mathrm{gap}}>0$ でこの式の他の定数は $B$ の前に確定している。
+
+$k$ は $M$ だけが記録している。
+$A,T_0$ に $m$ ワイヤで検査位置 $j$ を共通に与え、$d_V^n$ ワイヤを一本使って
+$j$ 番目の因子に $\operatorname{Act}$ を施す。両点で $j$ を残し、$T_0$ では
+未使用の行添字を順に並べ、その後に復号出力を置く。結果を $Y$ とし
+$C_{\mathrm{id}}$ の基準値 $P_{\mathrm{id}}=P_{\mathrm{ref}}+s_A n\log b$ を使い、
+$Z=(m-1)H_0+P_{\mathrm{id}}+s_A\log m$ とおく。
+補題\ref{lem:insertion} と \eqref{eq:reference} より
+\begin{align}
+ H_p(Y)&\le mH_0+L_c+s_A\log m+s_A n\log d_V+o(1)\notag\\
+       &\le Z+L_c+n\big(|MT_0|+s_A\log C_{\mathrm{dim}}\big)+o(1).
+       \label{eq:testactual}
+\end{align}
+
+各 $(j,k)$ の操作を理想出力に替えたものを $Y_*$ とする。
+$j=k$ のときだけ生き残り、そこが $C_{\mathrm{id}}$、他は $U$ となる。
+番号は $A,M,T_0$ に共通になった。$A,M$ の番号をさらに $L$ に複製すると
+\eqref{eq:detours} より増分は $(e_{\mathrm{gap}}/10)\log m+o(1)$ 以下。
+すると全四点でブロックが分かれ、直和なので値は $w\log m$ だけ増えた形で計算できる。
+\eqref{eq:ideal} と複製の上界を使い
+\begin{equation}\label{eq:testideal}
+ H_p(Y_*)\ge Z-5e_{\mathrm{gap}}X+\tfrac9{10}e_{\mathrm{gap}}\log m+o(1)
+        \ge Z+85e_{\mathrm{gap}}X+o(1).
+\end{equation}
+
+\step{誤差を $2m$ 項にまとめる}
+実際の検査結果 $Y$ と、$\operatorname{Act}(U)$ を零、$\operatorname{Act}(C)$ を
+$C_{\mathrm{id}}$ に置き換えた $Y_*$ の差を評価する。
+$m^2$ 個のまま足すと $2w\log m$ の費用となる。
+検査位置 $j$ を固定して $k$ についてまとめると、固定番号と局所的な並べ替えを除き
+\[
+ \begin{array}{c|l}
+ k=j&U^{\otimes(m-1)}\otimes(\operatorname{Act}(C)-C_{\mathrm{id}})\\
+ k\ne j&X_{m-1}\otimes\operatorname{Act}(U).
+ \end{array}
+\]
+第二行は、検査位置を除いた語が $X_{m-1}$ の全項であることによる。
+$M$ で $j$ を飛ばす順序保存の付け替えをすれば元に戻る。
+補題\ref{lem:insertion}, \ref{lem:twoerrors} と和の評価により
+\begin{align*}
+ H_p(Y-Y_*)&\le Z+L_c-c_0X+e_{\mathrm{gap}}\log m+w\log2+o(1)\\
+            &\le Z+L_c+(w+e_{\mathrm{gap}})\log2+o(1).
+\end{align*}
+最後は $\log m\le100X+\log2$、$100e_{\mathrm{gap}}\le c_0$ を使った。
+$Y_*=Y-(Y-Y_*)$ に再度和の評価を使い、\eqref{eq:testactual} と
+\eqref{eq:testideal} を合わせる。$p$ に依存する $b$ を含め $Z$ が消える。
+$p\to\infty$ とすると
+\[
+ 85e_{\mathrm{gap}}nB\le L_c+n\big(|MT_0|+s_A\log C_{\mathrm{dim}}\big)
+                          +(2w+e_{\mathrm{gap}})\log2 ,
+\]
+これは $n\ge1$ と \eqref{eq:Bcond} に反する。
+\end{proof}
+
+\step{「十分大きい」の依存関係}
+$s,C_*,\rho,\zeta$ が決まると \eqref{eq:trconst} の $q$ 以外の定数と
+\eqref{eq:boxes} の $r_0,\lambda,C_{\mathrm{mask}}$、四点の配置は確定する。
+$B$ は \eqref{eq:patherror} の $\eta$ を除く部分、補題\ref{lem:twoerrors}、
+\eqref{eq:Bcond} に十分大きくする。$K$ は $\log D/H_*$ と標的側の
+\eqref{eq:Rheight} の $1/K$ の項を小さくするためにとる。任意の $Q$ の後、
+$n$ は $Q^2$ の倍数で、$X=nB$ の指数減衰が固定定数と $n,X$ の多項式を吸収するようにとる。
+特に $L_b/H_*=O_s(e^{-300X})$、修正の誤差は $O_s(Xe^{-X})$ の項と
+$H_*$ に関して消える項からなる。最後に $H_*$ を大きくすると、箱の丸めと
+\eqref{eq:interpars}、$\log^2 H_*/H_*$ の誤差、模倣用素数 $\ell$ が補間の節点数を超える条件、成分数から来る誤差の全てを
+処理できる。中間の $H_*$ の下界は $p$ に依存しない。
+これで定理\ref{thm:obs}が証明され、\Sect{sec:probes}の構成から動く標点の定理\ref{thm:marked}が従う。
+本文で主定理の出発点としたのは、固定三標点の定理\ref{thm:fixed}である。
+
+\step{行列乗算に由来する量が効く箇所}
+検査位置の番号を二点 $A,T_0$ から四点に広げると、
+番号の係数が距離 $s_A=|AT_0|$ から半周長 $w$ に変わる。
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+操作 & 番号を置く点 & 番号に由来する値の増分 \\ \midrule
+標的を一回挿入 & $M$ & 高々 $L_c$（補題\ref{lem:insertion}）\\
+検査位置を供給 & $A,T_0$ & $s_A\log m$\\
+理想的な検査後に複製 & $A,M,T_0$ から四点へ & 高々 $e_{\mathrm{gap}}\log m/10+o(1)$\\
+全点に同じ番号がある直和 & $A,L,M,T_0$ & $w\log m+o(1)$ \\ \bottomrule
+\end{tabular}
+\end{center}
+直和の一項を基準にして上の三行と最終行を比べると、番号だけで $(9/10)(w-s_A)\log m$ の差が生じる。
+四点を一直線に置けばこの差は消える。$\log m\simeq100X$ としたので、二種類の行列化の階数で
+検査の誤差を見積もっても差が残る。
+
+\step{算術への戻り方}
+第一行には多数の $\ell$ での合同と、共通因子がもたらす \eqref{eq:local-min} の負の上界が効いた。
+こうして \eqref{eq:excess-integral} で接触素数の密度 $\ell_B$ を一度だけ引いた余剰が抑えられる。
+多様体上でこの係数 $1$ を保つのが \eqref{eq:cost} の外積である。

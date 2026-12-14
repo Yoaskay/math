@@ -1,5 +1,9 @@
 # Lean で読む「高さの退化と Vojta の切断高さ不等式」
 
+**第二版から読む方へ**　[PDF](manuscripts/v2/output/pdf/vojta-gvf-2.pdf) ・ [共通の記号と規約](manuscripts/v2/output/pdf/vojta-gvf-2.pdf#page=3) ・ [節別の Lean 対応表](manuscripts/v2/guide.md) ・ [分割版の親ファイル](manuscripts/v2/main.tex) ・ [各節のソース](manuscripts/v2/tex/)
+
+このページと `VojtaGVF.lean` の検査表示で「原稿」と呼ぶのは[初版](manuscripts/v1/vojta-gvf.pdf)です。[初版の各節](manuscripts/v1/tex/)と[第二版の各節](manuscripts/v2/tex/)で命題の番号や並びが異なります。とくに第二版 §§6–8 は下記の依存関係に沿って書き直しています。
+
 最初に開くファイルは [VojtaGVF.lean](VojtaGVF.lean) です。節ごとの宣言一覧、証明の依存先の検査、主要な定理の型を一か所に集めました。各宣言の名前からエディタの「定義へ移動」で証明に進めます。原稿の番号が分かっている場合は[番号別の索引](#原稿の番号から証明を探す)も使えます。以下では先頭の `VojtaGVF.` を省くことがあります。
 
 冒頭には三つの主張を Lean の式でそのまま書き出しています。いずれも本文と同じ仮定で使えることを、下の各実装から証明します。
@@ -76,6 +80,7 @@ cd vojta-gvf
 | §9 行列式 | [ShortJacobian](VojtaGVF/ShortJacobian.lean#L194)、[FiniteDet](VojtaGVF/ShortJacobian.lean#L16)、[SumDet](VojtaGVF/ShortJacobian.lean#L100) | 短い基底の行列式に積公式を適用。有限素点での一段分の費用と分岐の費用を足し、係数 1 を保つ。 |
 | §§7–8 短い基底 | [ShortBasis](VojtaGVF/ShortBasis.lean#L334)、[Admissible](VojtaGVF/Euler.lean#L234)、[Euler](VojtaGVF/Euler.lean#L15) | 有理数列からの有限拡大に移し、同じ有理素数の上で係数が共通になる合同と、基底の階数を同時に保つ。 |
 | §7 格子 | [Short](VojtaGVF/Short.lean#L383)、[MovingLine](VojtaGVF/MovingLine.lean#L327)、[CancelledPole](VojtaGVF/CancelledPole.lean#L151) | 動く余接直線の評価、留数の打ち消し、双対格子と逐次極小を経て有理点の場合を得る。 |
+| 第二版 §6 傾きと葉層 | [テンソル評価](../lean/OAI/NumberTheory/Vojta/Geometry/Slope/TangentTensorBound.lean)、[正の部分](../lean/OAI/NumberTheory/Vojta/Geometry/Slope/PositivePart.lean)、[傾きの移行](../lean/OAI/NumberTheory/Vojta/Geometry/Foliation/SlopeTransfer.lean)、[Wronskian](../lean/OAI/NumberTheory/Vojta/Geometry/Foliation/Wronskian.lean) | 対数ヤコビアンの評価から任意の余接直線の評価へ移る。ここに OAI の代数的可積分性の証明が入る。 |
 | 退化 | [`measuredLimit`](VojtaGVF/Spectral.lean#L38)、[Adelic](VojtaGVF/Adelic.lean#L17)、[ValueGroup](VojtaGVF/Residue.lean#L140) | 有理チャートの評価を、素点の退化と切断を記録する同じ測度に移す。 |
 | §4 有理チャート | [Generated](VojtaGVF/Switch.lean#L279)、[Switch](VojtaGVF/Switch.lean#L170)、[PrecisionChoice](VojtaGVF/CRT.lean#L264) | 三標点の同時計数から始め、各場所で選ぶ座標変換を一つの整数で近似。補間を経て対数ヤコビアンを評価する。 |
 | 算術入力 | [OAI の線形形式評価](../lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) | `LinearForms.jointRadicalBound` は $0,1,\infty$ を各座標に置く評価。証明項を Witt 多項式、有限障害、テンソルの比較までたどる。 |
@@ -278,12 +283,12 @@ $$
 
 §§10–17 と付録 A–B、D–F の算術入力には、[線形形式評価](../lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) の依存先にある [有限障害](../lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/FiniteObstruction/Lists.lean) と [輸送に対する評価](../lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/TransportPrice/Obstruction.lean) を使います。ここでの有限障害は、Witt ベクトルの長さやパラメータを用途に合わせたリスト版です。原稿の定理 10.1 の全パラメータでの主張、付録の算術スペクトルや全素点にわたる確率分布を一度に与える ACH の一般形は検査対象に含めていません。
 
-## 原稿と経路の違い
+## 初版と経路の違い
 
 `Marked.joint`、`Marked.joint_by_preparation`、`Charts.jacobian`、`SmallField.rational_base` は、[`Joint.bestRational`](VojtaGVF/Spectral.lean#L120) が共通の出発点です。対象となる素数の積を一つ添加して、余接空間の最高次外積にテンソル評価を使い、拡大前の積分に戻します。有界次数の結論を有理点に特殊化する循環が生じないよう、これらから `shortJacobian` と `Model.closed` に依存していないことを検査しています。
 
 主定理の §4 の帰納法は固定三標点の OAI 版の評価から出発します。従って、定理 3.1 を証明したうえで、これを引用して原稿の順番どおりに主定理を得る構成とは異なります。主定理と定理 3.1 の両方が使うのは `Switching.rational` です。
 
-§6 の Harder–Narasimhan フィルトレーションと葉層の代数的可積分性、§8 の対称積の解消経由での持ち上げは使いません。対数微分の行列式、テンソル評価、有限拡大の基底変換、分岐を保つ合同で証明しました。§7 では、座標での `MovingLine.uniform` を先に使って短い基底を得てから、動く部分束に対する `LogFibre.movingHeight` を導きます。
+初版 §6 は多様体上の層と葉層の定理を使います。Lean の両経路は関数体上で計量を入れた導分空間に移り、OAI の `tensorBound` の内部で傾きの正の部分と Wronskian による代数的可積分性を使います。[第二版 §6](manuscripts/v2/tex/06-slopes.tex) と [Wronskian の証明](manuscripts/v2/tex/06b-wronskian.tex) がこの部分です。§7 は座標での `MovingLine.uniform` から短い基底を得ます。動く部分束に対する `LogFibre.movingHeight` はそこから得る別の帰結です。初版 §8 の対称積の解消を経る段階は、[第二版 §8](manuscripts/v2/tex/08-lift.tex) の有限拡大の基底変換と分岐を保つ合同に置き換わります。
 
 有効な例外集合の計算、強い Bombieri–Lang 予想、プレプリント全体の認証はこの検証の対象外です。

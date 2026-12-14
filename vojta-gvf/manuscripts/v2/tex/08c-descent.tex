@@ -1,0 +1,73 @@
+\subsection{基底を移し、余分な方向を除く}\label{ss:make-basis}
+\notn[二つの次元]{$\mathscr K\subset E=M\mathscr K$ で、$M$ は有理数列の体の部分体、$E/M$ は有限。
+$T$ は $\mathscr K$ の微分の基底で $n$ 本、$B_j=(\dlog x_{jk})_k$ は $M$ の微分の基底で $m$ 本。
+$\dlog y_a$ の係数行は順に $L_a,R_{ja}$ である。
+各場所 $v$ で $j=s(v)$ を選ぶと、全ての $w\mid v$ で $R_{ja,\nu}$ の各成分は絶対値 $C$ 以下になる。}
+\begin{proof}[定理\ref{thm:desc-basis}の証明]
+$n=0$ なら $S\ge b_0$ と空基底でよい。$n>0$ とする。
+命題\ref{prop:maxframe}の全ての有限個の関係式 \eqref{eq:desc-row} に
+命題\ref{prop:uniform-relation}を適用する。
+その下限、指定された $S_0$、次数の上限 $b_0$、$C,C^{b_0}$ の全てを超える整数 $S$ を取る。
+$j=s(p)$、$X_{jk,\nu}\in\Q^\times$ を $x_{jk}$ の代表とし、
+$\theta_p=(\ord_p X_{jk,\nu})_k$ とする。
+$w\mid p,\ p>S$ で全係数は整であり、有理数に対する命題\ref{prop:logw}から
+\begin{equation}\label{eq:theta-change}
+             \overline{R_{ja,\nu}}\,\theta_p
+                     =\ell_w(Y_{a,\nu})\qquad\text{in }R_w/pR_w
+\end{equation}
+となる。右辺は $w$ によって変わるが、左辺の $\theta_p$ は一つで済む。
+
+\step{有理数上で $m$ 本作る}
+$\nu$、$s$ を固定し、無限素点の枠を $j_*=s(\infty)$ とする。
+定理\ref{thm:short-rat}を除外集合が空の場合に使い、長さ $e^{\eta H_\nu}$ 以下の基底 $z^{(i)}$ を得る。
+$B_j=B C_j$、$P_j=C_j^{-1}$ と書いたとき、枠 $j$ での表示は
+$z_j^{(i)}=A_j z^{(i)}$、$A_j=(P_{j_*}C_j)^t$ である。添字 $\nu$ を省く。
+同じ微分とベクトルのペアリングを二つの枠で計算すると
+\begin{equation}\label{eq:push}
+               R_{j_*a} z^{(i)}=R_{ja} z_j^{(i)} \qquad\text{in }F_\nu .
+\end{equation}
+これは $p$ を法とした等式よりも先に、厳密な等式である。
+実際、$B_j=B_{j_*}P_{j_*}C_j$ なので
+$R_{j_*a}=R_{ja}(P_{j_*}C_j)^t$ であり、特殊化する等式は有限個である。
+
+\step{全ての局所条件を一度に確認する}
+固定整数 $D_S=(S!)^{S+1}$ を用い
+$W_{ia}=D_S R_{j_*a}z^{(i)}$ とする。
+\begin{itemize}
+ \item 無限素点では \eqref{eq:all-w} と \eqref{eq:short-rat} から
+ $|W_{ia}|_w\le D_S m C e^{\eta H_\nu}$ である。$D_S,m,C$ は固定されている。
+ \item $w\mid p,\ p\le S$ では $p z_{s(p)}^{(i)}$ が整なので、
+ \eqref{eq:push} から $|W_{ia}|_w\le |D_S|_w C p\le p^{-S}C\le1$。
+ \item $w\mid p,\ p>S$ では $p z_j^{(i)}\equiv c_{i,p}\theta_p\bmod p$ だから、
+ \eqref{eq:push} と \eqref{eq:theta-change} より $pW_{ia}$ は整で
+ \[
+                  pW_{ia}\equiv D_S c_{i,p}\ell_w(Y_{a,\nu})\pmod{pR_w}.
+ \]
+ $D_S c_{i,p}$ は $a$ と $w\mid p$ の双方に共通の整数である。
+\end{itemize}
+
+\step{$m$ 本から $n$ 本への選択}
+基底 $T$ の各要素の $B_j$ による表示を行に並べた $n\times m$ 行列を $U_j$ とする。
+体上の微分の単射から $\rank U_j=n$ である。
+右逆行列 $U_j U'_j=1_n$ と、各 $a$ についての
+$R_{ja}=L_a U_j$ を同時に特殊化する。全ての $j$ でこれらの等式が成り立つ
+$\omega$ 大集合を取れる。従って
+\[
+      v^{(i)}=D_S U_{j_*} z^{(i)}\in F_\nu^n\quad(1\le i\le m)
+\]
+は $F_\nu^n$ を張り、$L_a v^{(i)}=W_{ia}$ となる。
+これらのうち一次独立な $n$ 本をそのまま取る。
+新しい線形結合を作る必要がないため、係数の高さも合同条件も損なわない。
+各 $\eta$ での無限素点の上界を $\S\ref{ss:slow}$ の方法で一つの $e^{Z_\nu}$ にまとめる。
+$S$ を $\eta$ の前に固定したので、同じ $S$ で \eqref{eq:desc-cong} が成立する。
+\end{proof}
+
+\begin{ex}[一次元に二本から戻すとき]
+$\mathscr K=\Q(a)$ が超越次数一、$u,v$ が代数的独立で $a^2-ua+v=0$ なら、
+$E=\Q(u,v,a)$ は $M=\Q(u,v)$ の有限拡大である。
+$T=\dd a$、枠を $(\dlog u,\dlog v)$ とした場合の行は
+$U=(au,-v)/(2a-u)$。長さ二の二本の基底にこの行を掛けると、少なくとも一つは
+非零となる。先の証明では $U$ そのものを全場所で小さく保つ要求をしていない。
+抑えるべき値は指定された対数微分の行 $L_a U$ を使ったペアリングであり、
+そのために場所ごとに枠を変えた。
+\end{ex}
